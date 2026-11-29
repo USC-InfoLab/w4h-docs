@@ -41,6 +41,7 @@ This directory contains ADRs for the W4H wearables toolkit. Each file captures t
 | [ADR-029](ADR-029-visualization-component-and-reports.md) | Generic visualization component and published reports | Accepted |
 | [ADR-030](ADR-030-project-report-drafts-rich-text.md) | Project report drafts in a rich-text editor; platform Help edited in git only | Accepted |
 | [ADR-031](ADR-031-builtin-database-install-mode.md) | Built-in database pilot package with one-command install and update (amends ADR-015, ADR-028) | Draft |
+| [ADR-032](ADR-032-project-analyses-add-extend-export.md) | Project analyses: add what you use, producers, duplicate & customize, notebook export, AI-drafted statistics (amends ADR-019, ADR-022) | Draft |
 
 ## What is an ADR?
 
