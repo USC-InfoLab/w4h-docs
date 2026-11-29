@@ -18,7 +18,7 @@ Structural map of `w4h-docs` for agents and humans. **Index only** — not a sub
 | Docs screenshots / fake users | `dev/docs-fixtures.md` |
 | Guides | `guide/` |
 
-ADRs in tree: **32**. Prefer MVP + relevant ADR before inventing product rules.
+ADRs in tree: **33**. Prefer MVP + relevant ADR before inventing product rules.
 
 ## Root
 
@@ -65,6 +65,7 @@ ADRs in tree: **32**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/ADR-029-visualization-component-and-reports.md` | ADR-029 — Generic visualization component and published reports |
 | `dev/ADR-030-project-report-drafts-rich-text.md` | ADR-030 — Project report drafts in a rich-text editor; platform Help edited in git only |
 | `dev/ADR-031-builtin-database-install-mode.md` | ADR-031 — Built-in database install mode for single-computer pilots |
+| `dev/ADR-032-project-analyses-add-extend-export.md` | ADR-032 — Project analyses: add what you use, extend, export, AI-drafted statistics |
 | `dev/ADR-README.md` | ADR Readme |
 | `dev/agentic-ai-roadmap.md` | Agentic AI roadmap (post-MVP) |
 | `dev/analytics-contributions.md` | Analytics contributions — RA handoff (METs & wear compliance) |

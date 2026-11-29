@@ -84,7 +84,7 @@ There is no in-app “submit” button. Send the git URL (issue, PR, or email) o
 After staging said yes. Platform Admin → **Contributions** is a **listing** control, not a QA lab.
 
 1. Paste the repo URL → **Fetch repo info** → save as **published** (production users can browse `/contributions`). Pin a GitHub **`vMAJOR.MINOR.PATCH` tag** when the repo has one; **Check for updates** later to promote a newer tag. Do not leave published runnable rows on `main`.
-2. Optionally mark **runnable** so Admins get **Run import…** / **Run analysis…**. That flag is not a checkbox in the admin form yet; the platform team sets it in the database after staging proved `run.sh`.
+2. Optionally mark **runnable** so Admins get **Run import…** or a **Run** button on the analysis card. That flag is not a checkbox in the admin form yet; the platform team sets it in the database after staging proved `run.sh`.
 3. If it must come out: **deprecated** or delete the row. The git repo stays the author’s.
 
 Super admin does **not** ingest into a PI’s project and does **not** re-run the author’s pytest as their day job.
