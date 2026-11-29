@@ -62,7 +62,7 @@ Your data, accounts, API keys and mail settings are kept. W4H backs up the datab
 ## Testing and sharing feedback
 
 - **Start test** and **End test** in the top bar time a task the W4H team asked you to try.
-- **Profile → Usage export** downloads your usage log, or sends it to the W4H team. It holds no names, emails, dataset names or participant data.
+- **Profile → Usage export → Send to W4H team** sends your installation's complete usage log, after showing you exactly what will be sent. Send it when the W4H team asks, usually after a test session. It holds no names, emails, dataset names or participant data.
 
 ## Do not
 

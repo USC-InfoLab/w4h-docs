@@ -119,6 +119,8 @@ Operations: [Pilot mail relay runbook](pilot-mail-relay-runbook.md). Tester view
 - The header carries the random `install_id`, the W4H version and the install type.
 - No emails, names, dataset names, raw paths or participant data. The pseudonym-to-person mapping is shown only on the local Usage page.
 
+**Send to W4H team sends everything** recorded up to the moment of the preview, not a recent window (revised 2026-11-29). The W4H team lines up scripted test runs with the times it coordinates with testers, so it needs the full history each time; successive sends overlap. Exports over 2 MB are gzipped so they fit the mail relay. Downloads keep a period choice, defaulting to everything. On a pilot install, the **install owner** exports the whole installation, like the Super admin; other Admins still export their own teams.
+
 The person previews exactly what will leave the install. Each action is audited (`usage.exported`, `usage.sent`). This is study-assessment data under D-18/D-19, not the HIPAA `audit_log`, which is never exported this way.
 
 ### 9. Updates preserve the database
