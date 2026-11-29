@@ -661,7 +661,7 @@ Explicitly **outside MVP §13.1** delivery. Do not block or redefine AI-01…AI-
 | M5 | Docker deployment, standalone version | Containerized release without Spark support, with a **built-in database** option for single-computer pilots (ADR-031) | October 2026 | October 2026 | `🚧 In progress` | 36% |
 | M6 | Docker deployment, Spark-enabled version | Scalable deployment with Spark support | November 2026 | November 2026 | `🚧 In progress` | 50% |
 | M7 | Interoperability and compliance testing | REDCap integration; HIPAA/FHIR checks | December 2026 | December 2026 | `🚧 In progress` | 20% |
-| M8 | Pilot evaluation with trial researchers | Usability and workflow feedback; descriptive metrics exported from `/admin/usage` (adoption, latency/reliability, task-completion / knowledge-transfer) aligned with protocol Study Assessments | January 2027 | January 2027 | `🚧 In progress` | 10% |
+| M8 | Pilot evaluation with trial researchers ([plan](sc-ctsi-pilot-plan.md), [facilitator guide](sc-ctsi-pilot-facilitator-guide.md)) | Usability and workflow feedback; descriptive metrics exported from `/admin/usage` (adoption, latency/reliability, task-completion / knowledge-transfer) aligned with protocol Study Assessments | January 2027 | January 2027 | `🚧 In progress` | 10% |
 | M9 | Community launch and dissemination | Open-source governance, documentation, tutorials, and public release | March 2027 | March 2027 | `🚧 In progress` | 10% |
 
 > **Proposal target** is the originally planned completion month; **Target** is the current plan. As of **October 4, 2026**, M1 (July), M2 (July), M3 and M4 (September) are **past their target** and still open — their remaining gaps are listed below.

@@ -81,6 +81,8 @@ ADRs in tree: **33**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/onboarding-report.md` | Onboarding report |
 | `dev/pilot-mail-relay-runbook.md` | Pilot mail relay runbook |
 | `dev/proposals/agentic-ai-proposal.md` | Proposal — Agentic AI first release and the SQL question |
+| `dev/sc-ctsi-pilot-facilitator-guide.md` | SC-CTSI pilot facilitator guide |
+| `dev/sc-ctsi-pilot-plan.md` | SC-CTSI pilot plan |
 
 ## `guide/`
 
@@ -93,6 +95,7 @@ ADRs in tree: **33**. Prefer MVP + relevant ADR before inventing product rules.
 | `guide/hipaa-compliance.md` | HIPAA Compliance |
 | `guide/install-on-your-computer.md` | Install W4H on your computer |
 | `guide/sample-packages.md` | Contributions |
+| `guide/sc-ctsi-pilot-tasks.md` | SC-CTSI pilot tasks |
 | `guide/setting-up-projects.md` | Setting Up Projects |
 | `guide/smpt-configuration.md` | SMPT Configuration |
 | `guide/welcome-admin.md` | Welcome — Admin |

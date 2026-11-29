@@ -27,7 +27,7 @@ The container relay in `w4h-docker/mail-relay/` follows the same contract (`READ
 4. In Apps Script: **Deploy → New deployment → Web app**. *Execute as:* **Me**. *Who has access:* **Anyone**. Deploy, and copy the **Web app URL** (ends in `/exec`). That is `W4H_MAIL_RELAY_URL` for every kit.
 
    *Anyone* means anyone can reach the URL, but every request needs a valid tester token.
-5. Add the W4H team mailbox that receives usage logs (`TELEMETRY_TO`) to **Allowed** as a single address.
+5. Add the W4H team mailboxes that installs send to on their own, as single addresses on **Allowed**: usage logs (`TELEMETRY_TO`) and **Report an issue** (`HELP_EMAIL`). Kits carry both addresses in their `.env`.
 
 **Updating the code later:** **Deploy → Manage deployments →** edit the deployment **→ Version: New version**. This keeps the same URL. A *new deployment* would change it and break every kit.
 
