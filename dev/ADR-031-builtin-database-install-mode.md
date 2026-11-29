@@ -82,18 +82,27 @@ This is limited to the install owner, **not every team admin**. Team admin is a 
 
 ### 7. Email through the W4H mail relay
 
-*Revised 2026-11-29. The first version had each tester enter their own Gmail app password in Settings. Pilot testers are PIs who should not have to set anything up, and the W4H team does not want to share its Gmail password with them.*
+*Revised 2026-11-29. The first version had each tester enter their own Gmail app password in Settings. Pilot testers are PIs who should not have to set anything up, and the W4H team does not want to share its Gmail credentials with them.*
 
 Email works on first start with no setup by the tester:
 
-- **The W4H team runs a small mail relay** (`w4h-docker/mail-relay/`). It is the only place the W4H Gmail app password lives. It always sends **from** the W4H address, only **to** allowed domains (default `usc.edu`) or listed addresses (the `TELEMETRY_TO` mailbox), with a per-install and a global daily cap under Gmail's ~500 a day, and an 8 MB limit. It logs metadata only. Subjects and bodies are never logged, because sign-in codes and invitation links pass through it.
-- **Each install gets its own relay token**, issued by the W4H team (`node tokens.mjs issue "<tester>"`). The token can only ask the relay to send mail. It can be revoked per tester without affecting the others. Only its hash is stored on the relay.
+- **The W4H team runs a mail relay.** The default is a free **Google Apps Script** web app inside the W4H Gmail account (`w4h-docker/mail-relay/apps-script/`). It sends as that account, so no Gmail password is stored anywhere. A container version (`w4h-docker/mail-relay/`) has the same contract, for when the pilot outgrows Gmail's limit.
+- **The relay holds the rules, in a Google Sheet the team edits.**
+  - It always sends **from** the W4H address.
+  - It only sends **to** allowed domains or addresses. The **Allowed** tab starts with `usc.edu`, and each tester can have extra addresses.
+  - It applies a per-tester daily limit and Gmail's own (100 recipients a day for a consumer account).
+  - Its **Log** tab holds metadata only. Subjects and bodies are never logged, because sign-in codes and invitation links pass through it.
+- **Each install gets its own token**, issued from the Sheet's **W4H relay** menu. The token can only ask the relay to send mail. Only its hash is stored, and it can be revoked per tester. The token travels in the request body, because Apps Script web apps can't read headers.
 - **The token ships in the tester's kit**, as a `.env` file next to the Compose file (`W4H_MAIL_RELAY_URL`, `W4H_MAIL_RELAY_TOKEN`). Compose reads that file on its own, so the install command doesn't change. These names differ from `SMTP_*`, so an empty value never hides saved settings.
-- **The API sends with saved SMTP settings first, then the relay, then nothing.** A Super admin can still save their own SMTP server in Settings, which replaces the relay for that install. The install owner sees "Email is set up for you" instead of a setup form.
+- **The API sends with saved SMTP settings first, then the relay, then nothing.**
+  - A lab can still use its own mail server (**Profile → Email → Use your own mail server instead**). **Switch back to W4H mail** (`DELETE /config/mailer-settings`) forgets it.
+  - Neither the token nor any password is stored in the database. A saved SMTP password lives in the install's config volume, as before.
 
-Mail enables invites, email-code sign-in, Report an issue and sending logs. **Sign in with email code** is hidden only when neither SMTP nor the relay is set (U-19). Invites are unchanged (U-13–U-16). No network-access option is added in this ADR, so an invitee opens the link on the same computer.
+Mail enables invites, email-code sign-in, Report an issue and sending logs. **Sign in with email code** is hidden only when neither SMTP nor the relay is set (U-19). Invites are unchanged (U-13–U-16). No network-access option is added in this ADR, so an invitee opens the link on the same computer, even when the relay allows their address.
 
-**Open points.** The relay needs an HTTPS host run by the W4H team (for example Cloud Run). If the Compose file is installed from `oci://`, check that Compose reads the `.env` from the folder the command runs in. Otherwise pass `--env-file`.
+Operations: [Pilot mail relay runbook](pilot-mail-relay-runbook.md). Tester view: [Install W4H on your computer](../guide/install-on-your-computer.md).
+
+**Open point.** If the Compose file is installed from `oci://`, check that Compose reads the `.env` from the folder the command runs in. Otherwise pass `--env-file`.
 
 ### 8. Team logs and timed test sessions
 

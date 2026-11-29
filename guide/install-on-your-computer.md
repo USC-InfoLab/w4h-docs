@@ -1,0 +1,73 @@
+---
+title: Install W4H on your computer
+description: For pilot testers. Install W4H with one command from the kit the W4H team sent you, sign up, and start. Email already works; there is nothing to set up.
+card_title: Install on your computer
+is_feature_card: false
+sort_order: 2
+updated_by: nocera@usc.edu
+updated_at: 2026-11-29T00:00:00.000Z
+---
+
+<p class="lead">
+  W4H runs on your own computer with its own database. You install it with one command from the kit the W4H team sent you. Email, the database and the sample packages are already set up.
+</p>
+
+Design: [ADR-031](../dev/ADR-031-builtin-database-install-mode.md).
+
+---
+
+## Before you start
+
+- **Docker Desktop**, installed and running. Get it from docker.com. Check that your organization's licence terms allow it.
+- About **8 GB of free disk space**, plus room for your data.
+- **The kit folder** from the W4H team. It holds `docker-compose.pilot.yml` and a hidden `.env` file made for you. Keep them together, and don't share the `.env`: it lets your installation send email through W4H.
+
+## Install
+
+1. Open a terminal (macOS: **Terminal**; Windows: **PowerShell**) in the kit folder.
+2. Run:
+
+   ```
+   docker compose -f docker-compose.pilot.yml up -d --wait
+   ```
+
+   The first time takes a few minutes while Docker downloads W4H.
+3. Open **http://127.0.0.1:5180** in your browser.
+
+## First sign-up
+
+The first screen, **Create your account**, asks for your **name, email and password**. You become the **Admin** of a new team and the owner of this installation.
+
+- The next screen shows your **recovery record**, including the password of a separate Super admin account that manages this installation. **It is shown only once.** Use **Download recovery record**, or copy it into your password manager, before you continue.
+- Use your own account for daily work. After that, sign in with your password, or with a code sent to your email.
+
+## Email
+
+Email already works through the W4H mail service. It sends invitations, sign-in codes and the logs you choose to share. You don't need to set anything up.
+
+- Email can go to `usc.edu` addresses. To invite someone elsewhere, ask the W4H team to allow their address.
+- **Invitations open on this computer only.** W4H runs on your computer at `127.0.0.1`, which other computers can't reach. A person you invite must open the invitation on your computer.
+- If your lab prefers its own mail server, **Profile → Email → Use your own mail server instead**. **Switch back to W4H mail** undoes it.
+
+## Updating
+
+When the W4H team announces a new version, run the same command again in the kit folder:
+
+```
+docker compose -f docker-compose.pilot.yml up -d --wait
+```
+
+Your data, accounts, API keys and mail settings are kept. W4H backs up the database before every update and keeps the last five backups. If an update fails, the new version doesn't start and your data is untouched: contact the W4H team.
+
+## Testing and sharing feedback
+
+- **Start test** and **End test** in the top bar time a task the W4H team asked you to try.
+- **Profile → Usage export** downloads your usage log, or sends it to the W4H team. It holds no names, emails, dataset names or participant data.
+
+## Do not
+
+- Run `docker compose down -v`, or delete the `w4h_*` volumes in Docker Desktop. **That deletes your data.**
+- Let your disk fill up. The database stops until space is freed, then recovers by itself.
+- Copy the kit's `.env` to someone else. Ask the W4H team for a kit of their own.
+
+Backups stay on this computer, so they don't protect against losing it. Use full-disk encryption, and follow your study's protocol for any data you load (HIPAA training, IRB).

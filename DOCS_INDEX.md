@@ -79,6 +79,7 @@ ADRs in tree: **33**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/mvp.md` | MVP |
 | `dev/notes.md` | notes |
 | `dev/onboarding-report.md` | Onboarding report |
+| `dev/pilot-mail-relay-runbook.md` | Pilot mail relay runbook |
 | `dev/proposals/agentic-ai-proposal.md` | Proposal — Agentic AI first release and the SQL question |
 
 ## `guide/`
@@ -90,6 +91,7 @@ ADRs in tree: **33**. Prefer MVP + relevant ADR before inventing product rules.
 | `guide/contribute-a-module.md` | Contribute a module |
 | `guide/docker-deployment.md` | Docker Deployment |
 | `guide/hipaa-compliance.md` | HIPAA Compliance |
+| `guide/install-on-your-computer.md` | Install W4H on your computer |
 | `guide/sample-packages.md` | Contributions |
 | `guide/setting-up-projects.md` | Setting Up Projects |
 | `guide/smpt-configuration.md` | SMPT Configuration |
