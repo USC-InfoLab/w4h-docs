@@ -6,6 +6,8 @@ updated_at: 2026-11-27T00:00:00.000Z
 sort_order: 99
 ---
 
+**Superseded for phasing by [ADR-034](ADR-034-agentic-ai-sql-agent.md#phasing) (2026-11-29).** Kept for history.
+
 Internal implementation roadmap. **Product requirements:** MVP §13.4, [ADR-025](ADR-025-phi-safe-agent-tools.md), [ADR-026](ADR-026-multi-provider-llm.md).
 
 ---

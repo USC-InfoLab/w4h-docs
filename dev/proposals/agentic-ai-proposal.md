@@ -3,7 +3,9 @@ title: "Proposal — Agentic AI first release and the SQL question"
 description: Team discussion draft. Not decided; no ADR or MVP effect. Fixed PHI-safe tools first, an optional view-scoped SQL tool later, and an open vendor/BAA question.
 ---
 
-> **Status: Proposal for team discussion. Not decided.** Nothing here changes the MVP, any ADR, or `AGENTS.md`. If the team agrees, the follow-up is a new ADR and §13.4 updates ([next steps](#next-steps-if-approved)).
+> **Decided 2026-11-29 in [ADR-034](../ADR-034-agentic-ai-sql-agent.md):** Proposal A adopted; Proposal B adopted with a per-project scoped database role. Vendor/BAA question still open.
+>
+> *Original status:* **Proposal for team discussion. Not decided.** Nothing here changes the MVP, any ADR, or `AGENTS.md`. If the team agrees, the follow-up is a new ADR and §13.4 updates ([next steps](#next-steps-if-approved)).
 
 ## What we need from the team
 

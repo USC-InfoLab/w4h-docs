@@ -18,7 +18,7 @@ Structural map of `w4h-docs` for agents and humans. **Index only** — not a sub
 | Docs screenshots / fake users | `dev/docs-fixtures.md` |
 | Guides | `guide/` |
 
-ADRs in tree: **34**. Prefer MVP + relevant ADR before inventing product rules.
+ADRs in tree: **35**. Prefer MVP + relevant ADR before inventing product rules.
 
 ## Root
 
@@ -67,6 +67,7 @@ ADRs in tree: **34**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/ADR-031-builtin-database-install-mode.md` | ADR-031 — Built-in database install mode for single-computer pilots |
 | `dev/ADR-032-project-analyses-add-extend-export.md` | ADR-032 — Project analyses: add what you use, extend, export, AI-drafted statistics |
 | `dev/ADR-033-redcap-connection.md` | ADR-033 — REDCap connection: any instance, mapped fields, sync into a dataset; write-back later |
+| `dev/ADR-034-agentic-ai-sql-agent.md` | ADR-034 — Agentic AI: tool loop, SQL agent on a scoped database role, derived signals, drafted contributions |
 | `dev/ADR-README.md` | ADR Readme |
 | `dev/agentic-ai-roadmap.md` | Agentic AI roadmap (post-MVP) |
 | `dev/analytics-contributions.md` | Analytics contributions — RA handoff (METs & wear compliance) |

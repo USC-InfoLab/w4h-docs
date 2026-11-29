@@ -28,6 +28,8 @@ The 2026-11 revision adds requests from the team to:
 
 This ADR scopes **agentic** behavior as an extension of the PHI-safe chat substrate, decides which of those ideas W4H pursues and in what form, and picks one **proof of concept that fits inside the MVP** without the tool loop. It must **not** delay or redefine MVP delivery of AI-01…AI-16, D-35 (ingest assistant), or AI-05…AI-08.
 
+**Amended by [ADR-034](ADR-034-agentic-ai-sql-agent.md) (2026-11-29):** the tool loop is no longer post-MVP, and SQL becomes a scoped tool (ADR-034 §5) instead of *never registered*.
+
 ## Decision
 
 ### 1. Tool loop is post-MVP; deterministic tool functions are not

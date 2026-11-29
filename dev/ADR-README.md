@@ -43,6 +43,7 @@ This directory contains ADRs for the W4H wearables toolkit. Each file captures t
 | [ADR-031](ADR-031-builtin-database-install-mode.md) | Built-in database pilot package with one-command install and update (amends ADR-015, ADR-028) | Draft |
 | [ADR-032](ADR-032-project-analyses-add-extend-export.md) | Project analyses: add what you use, producers, duplicate & customize, notebook export, AI-drafted statistics (amends ADR-019, ADR-022) | Draft |
 | [ADR-033](ADR-033-redcap-connection.md) | REDCap connection: any instance, mapped fields, sync into a dataset; write-back later (amends ADR-009) | Draft |
+| [ADR-034](ADR-034-agentic-ai-sql-agent.md) | Agentic AI: tool loop, SQL agent on a scoped database role (replaces "no free SQL"), derived signals, drafted contributions (consolidates ADR-025, the agentic proposal, ADR-032 §3/§4/§7) | Accepted |
 
 ## What is an ADR?
 

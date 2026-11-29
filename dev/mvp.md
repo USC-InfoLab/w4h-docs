@@ -574,10 +574,13 @@ Explicitly **outside MVP §13.1** delivery. Do not block or redefine AI-01…AI-
 | # | Requirement | Req Status | Impl Status |
 |---|-------------|------------|-------------|
 | AI-17 | **Multi-provider LLM**: provider adapter beyond Claude (OpenAI, OpenAI-compatible / TRE `base_url`); platform and team settings; server-side model allowlist. MVP remains Claude-only ([AI-02b](#131-chat-ai-helper-substrate--phi-safe-ai-chat)). | `⚠️ Draft` | `🚩 Todo` |
-| AI-18 | **Agent tool loop (read-only)**: server-orchestrated multi-step calls with PHI-safe metadata tools (Help docs, contributions catalog, dataset signals/summary). No row fetch. | `⚠️ Draft` | `🚩 Todo` |
-| AI-19 | **Agent confirmed actions**: deferred mutations (navigation, SQL contribution run, cohort preview, ingest mapping save) require explicit UI confirm + audit. | `⚠️ Draft` | `🚩 Todo` |
+| AI-18 | **Agent tool loop (read-only)** ([ADR-034](ADR-034-agentic-ai-sql-agent.md)): server-orchestrated multi-step calls with PHI-safe metadata tools (Help docs, contributions catalog, dataset signals/summary). No row fetch. | `✅ Stable` | `🚩 Todo` |
+| AI-19 | **Agent confirmed actions**: deferred mutations (navigation, SQL contribution run, cohort preview, ingest mapping save) require explicit UI confirm + audit. | `✅ Stable` | `🚩 Todo` |
 | AI-20 | **Per-conversation model override** from admin allowlist (optional). | `⚠️ Draft` | `🚩 Todo` |
-| AI-22 | **AI-drafted contributions**: the agent drafts a `kind: sql` contribution package (manifest + SQL template) privately in the author's project; server validation and aggregate-only dry run; **submit** to Super admin like ADR-024 packages. Never auto-catalogued; AI-generated `run.sh` is never executed. See [ADR-025 §6](ADR-025-phi-safe-agent-tools.md). | `⚠️ Draft` | `🚩 Todo` |
+| AI-22 | **AI-drafted contributions**: the agent drafts a `kind: sql` contribution package (manifest + SQL template) privately in the author's project; server validation and aggregate-only dry run; **submit** to Super admin like ADR-024 packages. Never auto-catalogued; AI-generated `run.sh` is never executed. See [ADR-025 §6](ADR-025-phi-safe-agent-tools.md). | `✅ Stable` | `🚩 Todo` |
+| AI-23 | **SQL agent on a scoped database role** ([ADR-034](ADR-034-agentic-ai-sql-agent.md) §5): user- or AI-written `SELECT` runs as a per-project read-only role that can read only the project's linked datasets, in a read-only transaction with time and row limits; result table to the user, schema and counts to the model; audited. Replaces "no free SQL" with "no SQL with the API's privileges". | `✅ Stable` | `🚩 Todo` |
+| AI-24 | **Save a query result as a derived signal** (ADR-034 §6): re-run as the scoped role, written by W4H into `derived_<name>` with GeoMTS roles and provenance (SQL, sources, author, AI or not); never overwrites imported signals; ingest rights, confirm and audit. | `✅ Stable` | `🚩 Todo` |
+| AI-25 | **Agent evaluations and answer provenance** (ADR-034 §8): golden questions plus ACL/PHI red-team cases in CI; each turn records tools, datasets, contribution versions and queries. | `✅ Stable` | `🚩 Todo` |
 
 ---
 

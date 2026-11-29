@@ -27,6 +27,8 @@ The exploratory memo [analytics-sql-engine-options.md](analytics-sql-engine-opti
 
 ---
 
+**Amended by [ADR-034](ADR-034-agentic-ai-sql-agent.md) §5 (2026-11-29):** catalogued SQL contributions are unchanged. Separately, user- and AI-written `SELECT` may run as a per-project read-only database role; the "no free SQL" rule becomes "no user or AI SQL with the API's privileges".
+
 ## Decision
 
 ### 1. New catalog kind `sql`
