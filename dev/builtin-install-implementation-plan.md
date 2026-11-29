@@ -59,8 +59,8 @@ Docker's documentation doesn't settle these points, so test them with a throwawa
 
 **Credential recovery**
 
-- [ ] `POST /config/install-credentials/reveal`: install owner only, re-checks the password with `verifyCurrentUserPassword`, and returns the Super admin email and password plus the database user and password.
-- [ ] Audit `install.credentials.reveal` and `install.credentials.reveal_denied`.
+- [x] `POST /config/install-credentials/reveal` (and `/reset-super-admin`): install owner only, re-checks the password with `verifyCurrentUserPassword`, and returns the Super admin email and password plus the database user and password.
+- [x] Audit `install.credentials.reveal` and `install.credentials.reveal_denied` (plus `reset_super_admin`).
 - [ ] Delete the stored encrypted copy when the Super admin password changes.
 
 **Migrations**
@@ -100,13 +100,13 @@ Docker's documentation doesn't settle these points, so test them with a throwawa
 - [ ] **First run** (`src/views/LoginView.vue`): on pilot installs, show only name, email, password and **Load sample data**. No database step and no built-in/external choice. External installs keep today's wizard.
 - [ ] **Gating** from `/config/status`: hide **Sign in with email code** unless `mail_configured`; hide **Request access** on pilot installs.
 - [x] **Mail relay** (ADR-031 §7): Apps Script relay in the W4H Gmail account with a Sheet for testers, allowed recipients and log (`w4h-docker/mail-relay/apps-script/`), plus a container version; API falls back to it when no SMTP is saved; **Switch back to W4H mail**; Compose passes `W4H_MAIL_RELAY_URL` / `W4H_MAIL_RELAY_TOKEN` from the kit `.env`. Set up per [the runbook](pilot-mail-relay-runbook.md) and issue one token per tester.
-- [ ] **Settings** (`src/views/admin/SettingsView.vue`): **Gmail** preset with app-password help and the existing send-test action. For the install owner, **Recover credentials** behind password re-entry.
+- [ ] **Settings** (`src/views/admin/SettingsView.vue`): **Gmail** preset with app-password help and the existing send-test action. For the install owner, **Recover credentials** behind password re-entry (built as Profile → Recovery record).
 - [ ] **Test session control:** **Start test** with a task picker, a visible running state, and **End test**.
 - [ ] **Usage page** (`/admin/usage`, opened to Admins with team scope): **Download**, **Email**, and **Send to W4H team**, each after a preview (row count, columns, first rows). Email actions are disabled with a tooltip when mail is off.
 
 ## 4. w4h-docs (when the feature is built)
 
-- [x] New guide `guide/install-on-your-computer.md` (first version 2026-11-29; credential recovery and screenshots to follow), for people who have never used Docker: install Docker Desktop, run the command, first sign-up, inviting someone on the same computer, updating, credential recovery, backups, and what not to do (`docker compose down -v`, deleting volumes).
+- [x] New guide `guide/install-on-your-computer.md` (first version 2026-11-29; screenshots to follow), for people who have never used Docker: install Docker Desktop, run the command, first sign-up, inviting someone on the same computer, updating, credential recovery, backups, and what not to do (`docker compose down -v`, deleting volumes).
 - [ ] `guide/docker-deployment.md`: pilot and external deployments, the release procedure, migrations, PostgreSQL major upgrades.
 - [ ] `guide/hipaa-compliance.md`: tester responsibility, full-disk encryption, credential recovery, what the log export contains and never contains.
 - [ ] Move ADR-031 to **Accepted**, and update the MVP rows to `🔁 In review`, or `✅ Done` once the verification below has been run. Recompute §17.

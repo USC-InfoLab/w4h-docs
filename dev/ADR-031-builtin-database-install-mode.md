@@ -76,9 +76,13 @@ Access requests (ADR-028) are unchanged for external installs and hidden on pilo
 
 ### 6. Credential recovery by the install owner
 
-The install owner can reveal the **database credentials and Super admin password** from Settings after re-entering their own password, like the existing API key reveal. The Super admin password is also stored encrypted under `TOKEN_SECRET`, and the stored copy is deleted if that password is later changed. Each reveal is audited (`install.credentials.reveal`, or `install.credentials.reveal_denied`).
+The install owner can download the **recovery record** (Super admin email and password, database user and password, W4H version) any time from **Profile → Recovery record**, after re-entering their own password, like the API key reveal. It is shown masked behind that step, can be copied or downloaded, and hides after two minutes.
 
-This is limited to the install owner, **not every team admin**. Team admin is a per-team role (R-09), and these credentials control the whole install.
+- At first run, the Super admin password is stored **encrypted under `TOKEN_SECRET`** (`install_settings.super_admin_password_enc`, AES-256-GCM). The database password is read from the install's secret file.
+- If the Super admin password was changed later, the stored copy no longer signs in. W4H detects that on the next reveal and deletes it. Installs set up before this was built have no copy. In both cases the owner can choose **Set a new Super admin password**, which sets a random one and stores it the same way.
+- Every reveal, reset and refusal is audited: `install.credentials.reveal`, `install.credentials.reset_super_admin`, and the same with `_denied`.
+
+Built 2026-11-29: `POST /config/install-credentials/reveal` and `/reset-super-admin`, both install owner only, with a password re-check.
 
 ### 7. Email through the W4H mail relay
 
