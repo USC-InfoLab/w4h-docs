@@ -6,7 +6,7 @@ updated_at: 2026-11-22T00:00:00.000Z
 ---
 
 **Status:** Draft  
-**Date:** 2026-11-13 (revised 2026-11-22)  
+**Date:** 2026-11-13 (revised 2026-11-22; §7 revised 2026-11-29)  
 **Amends:** [ADR-015](ADR-015-docker-deployment-packaging.md) (adds a packaged pilot install next to the external-database deployment), [ADR-028](ADR-028-platform-access-requests.md) (first-person bootstrap on pilot installs)  
 **Relates to:** ADR-004 (roles), ADR-007 (authentication), ADR-011 (audit), ADR-022 and ADR-023 (running contributions), MVP §14 (Dep-04, Dep-06–Dep-08), §6.3 (D-18, D-19, D-19f, D-31), §4.2 (U-13–U-16, U-19), §17 M5 and M8  
 **Implementation plan:** [Built-in install: implementation plan](builtin-install-implementation-plan.md)
@@ -80,11 +80,20 @@ The install owner can reveal the **database credentials and Super admin password
 
 This is limited to the install owner, **not every team admin**. Team admin is a per-team role (R-09), and these credentials control the whole install.
 
-### 7. Email through the tester's Gmail
+### 7. Email through the W4H mail relay
 
-Settings offers a **Gmail** preset (`smtp.gmail.com`, port 587, STARTTLS). The Admin enters **their own** address and a Google **app password**, which requires 2-Step Verification. No mail credential ships in the images. Mail enables invites, email-code sign-in, Report an issue and sending logs.
+*Revised 2026-11-29. The first version had each tester enter their own Gmail app password in Settings. Pilot testers are PIs who should not have to set anything up, and the W4H team does not want to share its Gmail password with them.*
 
-**Sign in with email code** is hidden while mail isn't configured (U-19). Invites are unchanged (U-13–U-16). No network-access option is added in this ADR, so an invitee opens the link on the same computer.
+Email works on first start with no setup by the tester:
+
+- **The W4H team runs a small mail relay** (`w4h-docker/mail-relay/`). It is the only place the W4H Gmail app password lives. It always sends **from** the W4H address, only **to** allowed domains (default `usc.edu`) or listed addresses (the `TELEMETRY_TO` mailbox), with a per-install and a global daily cap under Gmail's ~500 a day, and an 8 MB limit. It logs metadata only. Subjects and bodies are never logged, because sign-in codes and invitation links pass through it.
+- **Each install gets its own relay token**, issued by the W4H team (`node tokens.mjs issue "<tester>"`). The token can only ask the relay to send mail. It can be revoked per tester without affecting the others. Only its hash is stored on the relay.
+- **The token ships in the tester's kit**, as a `.env` file next to the Compose file (`W4H_MAIL_RELAY_URL`, `W4H_MAIL_RELAY_TOKEN`). Compose reads that file on its own, so the install command doesn't change. These names differ from `SMTP_*`, so an empty value never hides saved settings.
+- **The API sends with saved SMTP settings first, then the relay, then nothing.** A Super admin can still save their own SMTP server in Settings, which replaces the relay for that install. The install owner sees "Email is set up for you" instead of a setup form.
+
+Mail enables invites, email-code sign-in, Report an issue and sending logs. **Sign in with email code** is hidden only when neither SMTP nor the relay is set (U-19). Invites are unchanged (U-13–U-16). No network-access option is added in this ADR, so an invitee opens the link on the same computer.
+
+**Open points.** The relay needs an HTTPS host run by the W4H team (for example Cloud Run). If the Compose file is installed from `oci://`, check that Compose reads the `.env` from the folder the command runs in. Otherwise pass `--env-file`.
 
 ### 8. Team logs and timed test sessions
 
@@ -128,6 +137,8 @@ The build bundles every contribution with `runnable = true` in `w4h.contribution
 | PostgreSQL inside the `api` image | Every app update would also replace the database server, and a crash in one takes down both. |
 | PostgreSQL 19 now | Released 2026-11-19. PostgreSQL 18 is mature and supported to November 2030. |
 | Shared W4H Gmail account in the image | A shared credential in public images. |
+| W4H Gmail app password in each tester's kit `.env` | Every tester would hold the account's password, and revoking it cuts off all of them. The relay keeps it in one place behind per-install tokens. |
+| Each tester enters their own Gmail app password | Testers are PIs who should not have to configure mail. Still possible: Settings → Email overrides the relay. |
 | Super admin password shown only once | A lost record would need command-line recovery, which these testers can't be expected to do. |
 | In-app Update button | Needs the Docker socket inside `api`. |
 | Raw `usage_events` with emails | More than pilot evaluation needs, and harder to defend under IRB and HIPAA review. |

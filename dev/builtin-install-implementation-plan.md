@@ -99,13 +99,14 @@ Docker's documentation doesn't settle these points, so test them with a throwawa
 
 - [ ] **First run** (`src/views/LoginView.vue`): on pilot installs, show only name, email, password and **Load sample data**. No database step and no built-in/external choice. External installs keep today's wizard.
 - [ ] **Gating** from `/config/status`: hide **Sign in with email code** unless `mail_configured`; hide **Request access** on pilot installs.
+- [x] **Mail relay** (`w4h-docker/mail-relay/`, ADR-031 §7): per-install tokens, allowlist, daily caps; API falls back to it when no SMTP is saved; Compose passes `W4H_MAIL_RELAY_URL` / `W4H_MAIL_RELAY_TOKEN` from the kit `.env`. Host it on HTTPS and issue one token per tester.
 - [ ] **Settings** (`src/views/admin/SettingsView.vue`): **Gmail** preset with app-password help and the existing send-test action. For the install owner, **Recover credentials** behind password re-entry.
 - [ ] **Test session control:** **Start test** with a task picker, a visible running state, and **End test**.
 - [ ] **Usage page** (`/admin/usage`, opened to Admins with team scope): **Download**, **Email**, and **Send to W4H team**, each after a preview (row count, columns, first rows). Email actions are disabled with a tooltip when mail is off.
 
 ## 4. w4h-docs (when the feature is built)
 
-- [ ] New guide `guide/install-on-your-computer.md`, for people who have never used Docker: install Docker Desktop, run the command, first sign-up, Gmail app password, inviting someone on the same computer, updating, credential recovery, backups, and what not to do (`docker compose down -v`, deleting volumes).
+- [ ] New guide `guide/install-on-your-computer.md`, for people who have never used Docker: install Docker Desktop, run the command, first sign-up, inviting someone on the same computer, updating, credential recovery, backups, and what not to do (`docker compose down -v`, deleting volumes).
 - [ ] `guide/docker-deployment.md`: pilot and external deployments, the release procedure, migrations, PostgreSQL major upgrades.
 - [ ] `guide/hipaa-compliance.md`: tester responsibility, full-disk encryption, credential recovery, what the log export contains and never contains.
 - [ ] Move ADR-031 to **Accepted**, and update the MVP rows to `🔁 In review`, or `✅ Done` once the verification below has been run. Recompute §17.
@@ -122,6 +123,6 @@ Each step must be done for real (not just read in code) before its row moves to 
 5. **Failed update:** force a backup failure, then a migration failure. The new API doesn't start, and the data is intact. (Dep-07)
 6. **PostgreSQL major upgrade** rehearsed on a copy of real-shaped data, including `fft_approximate`. The old directory is kept until verified. (Dep-07)
 7. **Packages:** every runnable contribution runs in the container with outbound GitHub access blocked. (D-31)
-8. **Gmail:** an app password sends an invite, an email code and a log attachment, and still works after a restart. (U-19, D-19f)
+8. **Mail relay (ADR-031 §7):** with only the kit `.env` (relay URL and token), a fresh install sends an invite, an email code and a log attachment from the W4H address, and still works after a restart and an update. A revoked token stops mail on that install only. Saving SMTP in Settings takes over from the relay. (U-19, D-19f)
 9. **Logs and test sessions:** start and end a session. The export has no `@`, names, dataset IDs or raw paths, and an Admin sees only their team. Without SMTP, email actions are disabled and the API returns 503. (D-19f)
 10. **Tests:** `w4h-api` test suite including the new tests; `w4h-app` build and lint; docs index regenerated.
