@@ -25,7 +25,7 @@ Constraints:
 - **No shared secrets.** Each install has its own database password, `TOKEN_SECRET` and Super admin password. The images carry no credentials.
 - **Updates keep the data**, including across PostgreSQL major versions.
 - **Everything ships in the images.** Every package the app marks as runnable works without a GitHub checkout.
-- **Pilot evaluation (M8)** needs usage data and timed test sessions from each tester.
+- **Pilot evaluation (M8)** needs usage data from each tester, matched to scripted test times the W4H team coordinates.
 
 **Responsibility for data.** Testers load their own data, run their own installation, and are responsible for PHI handling under their HIPAA training and protocol. The W4H team has no access to a tester's data unless the tester grants it under IRB approval. Nothing leaves an install unless a person there chooses to send it (§8).
 
@@ -108,9 +108,9 @@ Operations: [Pilot mail relay runbook](pilot-mail-relay-runbook.md). Tester view
 
 **Open point.** If the Compose file is installed from `oci://`, check that Compose reads the `.env` from the folder the command runs in. Otherwise pass `--env-file`.
 
-### 8. Team logs and timed test sessions
+### 8. Team logs (and test sessions, removed)
 
-**Test sessions.** A tester can press **Start test**, choose a task from a fixed list, and press **End test**. Each session records user, task, start, end and how it ended (`completed`, `abandoned` or `timed_out`). Tasks are not free text, so PHI can't be typed into the log.
+**Test sessions.** *Removed from the interface 2026-11-29.* The first version had a **Start test** / **End test** control in the top bar. Testers found it confusing. The W4H team runs scripted tests, coordinates their start and end times with each tester, and finds them in the full usage log by timestamp (UTC). The `test_sessions` table and its API stay, unused by the interface, so the control can come back if needed. The export still includes any session rows, and there are none without the control.
 
 **Team logs.** Super admins (whole platform) and Admins (their teams) can **download** usage events and test sessions as CSV or JSON, **email** the file to any address they choose, or **send** it to the W4H team (`TELEMETRY_TO`). The export is per user but pseudonymous:
 

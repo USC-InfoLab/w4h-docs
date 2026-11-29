@@ -101,7 +101,7 @@ Docker's documentation doesn't settle these points, so test them with a throwawa
 - [ ] **Gating** from `/config/status`: hide **Sign in with email code** unless `mail_configured`; hide **Request access** on pilot installs.
 - [x] **Mail relay** (ADR-031 §7): Apps Script relay in the W4H Gmail account with a Sheet for testers, allowed recipients and log (`w4h-docker/mail-relay/apps-script/`), plus a container version; API falls back to it when no SMTP is saved; **Switch back to W4H mail**; Compose passes `W4H_MAIL_RELAY_URL` / `W4H_MAIL_RELAY_TOKEN` from the kit `.env`. Set up per [the runbook](pilot-mail-relay-runbook.md) and issue one token per tester.
 - [ ] **Settings** (`src/views/admin/SettingsView.vue`): **Gmail** preset with app-password help and the existing send-test action. For the install owner, **Recover credentials** behind password re-entry (built as Profile → Recovery record).
-- [ ] **Test session control:** **Start test** with a task picker, a visible running state, and **End test**.
+- [x] ~~**Test session control**~~: built, then removed from the interface on 2026-11-29 (testers found it confusing; the W4H team coordinates test times). The API and table stay.
 - [ ] **Usage page** (`/admin/usage`, opened to Admins with team scope): **Download**, **Email**, and **Send to W4H team**, each after a preview (row count, columns, first rows). Email actions are disabled with a tooltip when mail is off.
 
 ## 4. w4h-docs (when the feature is built)
@@ -124,5 +124,5 @@ Each step must be done for real (not just read in code) before its row moves to 
 6. **PostgreSQL major upgrade** rehearsed on a copy of real-shaped data, including `fft_approximate`. The old directory is kept until verified. (Dep-07)
 7. **Packages:** every runnable contribution runs in the container with outbound GitHub access blocked. (D-31)
 8. **Mail relay (ADR-031 §7):** with only the kit `.env` (relay URL and token), a fresh install sends an invite, an email code and a log attachment from the W4H address, and still works after a restart and an update. A revoked token stops mail on that install only. Saving SMTP in Settings takes over from the relay. (U-19, D-19f)
-9. **Logs and test sessions:** start and end a session. The export has no `@`, names, dataset IDs or raw paths, and an Admin sees only their team. Without SMTP, email actions are disabled and the API returns 503. (D-19f)
+9. **Logs:** run a scripted task at an agreed time and find it in the sent log by timestamp. **Send to W4H team** carries the full history. The export has no `@`, names, dataset IDs or raw paths, and an Admin sees only their team. Without SMTP, email actions are disabled and the API returns 503. (D-19f)
 10. **Tests:** `w4h-api` test suite including the new tests; `w4h-app` build and lint; docs index regenerated.
