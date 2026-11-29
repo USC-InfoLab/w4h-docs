@@ -23,7 +23,7 @@ This directory contains ADRs for the W4H wearables toolkit. Each file captures t
 | [ADR-011](ADR-011-hipaa-audit-logging.md) | HIPAA audit logging model | Draft |
 | [ADR-012](ADR-012-project-dataset-linking.md) | Project–dataset linking and shared-dataset projects | Accepted |
 | [ADR-013](ADR-013-brand-theming-white-label.md) | Brand theming: CSS tokens now, white-label / multi-brand later | Accepted |
-| [ADR-014](ADR-014-ai-assistant-claude.md) | PHI-safe AI chat (Claude): team keys, Cursor-like UX, egress filter | Accepted |
+| [ADR-014](ADR-014-ai-assistant-claude.md) | PHI-safe AI chat (Claude): team keys, Cursor-like UX, always-on egress filter | Accepted |
 | [ADR-015](ADR-015-docker-deployment-packaging.md) | Docker deployment packaging (standalone, non-Spark) | Draft |
 | [ADR-016](ADR-016-paired-sample-importer-repos.md) | Paired sample and importer git repositories | Draft |
 | [ADR-017](ADR-017-community-package-registry.md) | Community package registry (Samples sandbox) | Draft |
@@ -34,7 +34,7 @@ This directory contains ADRs for the W4H wearables toolkit. Each file captures t
 | [ADR-022](ADR-022-in-app-contribution-run-trigger.md) | In-app run trigger for runnable catalog contributions | Draft |
 | [ADR-023](ADR-023-sql-analytics-contributions.md) | SQL analytics contributions (YAML-bound SQL via the API) | Accepted |
 | [ADR-024](ADR-024-ingest-assistant.md) | Ingest assistant: obscured profiles, csv-batch, generated runnable package | Draft |
-| [ADR-025](ADR-025-phi-safe-agent-tools.md) | PHI-safe agent tools (post-MVP) | Draft |
+| [ADR-025](ADR-025-phi-safe-agent-tools.md) | PHI-safe agent tools: post-MVP tool loop, agent roles, AI-drafted contributions, MVP data-readiness proof of concept | Draft |
 | [ADR-026](ADR-026-multi-provider-llm.md) | Multi-provider LLM (post-MVP) | Draft |
 | [ADR-027](ADR-027-cross-org-project-collaboration.md) | Project membership is the collaboration unit (collaborating teams retracted) | Accepted |
 | [ADR-028](ADR-028-platform-access-requests.md) | Platform access requests (USC-verified) | Accepted |

@@ -2,7 +2,7 @@
 title: Agentic AI roadmap (post-MVP)
 description: Phased plan for PHI-safe agent tools and multi-provider LLM — explicitly outside MVP §13.1 delivery. Does not change AI-02b (Claude) or ADR-014 Accepted decisions.
 updated_by: nocera@usc.edu
-updated_at: 2026-08-26T00:00:00.000Z
+updated_at: 2026-11-27T00:00:00.000Z
 sort_order: 99
 ---
 
@@ -17,7 +17,7 @@ Internal implementation roadmap. **Product requirements:** MVP §13.4, [ADR-025]
 | Single-turn `POST /ai/chat` | Multi-step agent tool loop |
 | **Claude** via server proxy (AI-02b) | OpenAI, OpenAI-compatible / TRE |
 | Static context pack + indexes | Live tool fetch of docs/signals |
-| Streaming replies (AI-01a, in progress) | Tool-step streaming UI |
+| Streaming replies (AI-01a, in review) | Tool-step streaming UI |
 | Ingest assistant **app-orchestrated** (D-35, ADR-024) | Agent `confirm-tool` for writes |
 | Modes Help · Import · IRB · Analytics | Mode-scoped tool allowlists |
 
@@ -32,6 +32,12 @@ Internal implementation roadmap. **Product requirements:** MVP §13.4, [ADR-025]
 - ACL on context loading; `dataset_id` in UI context (supports AI-02, not agent-specific)
 - Optional internal `providers/anthropic.js` wrapper — **no new providers in UI**
 - `agent.js` skeleton behind feature flag (default off)
+
+### Phase 0a — Data readiness check (MVP proof of concept, AI-21)
+
+- Deterministic `GET /datasets/:id/readiness` profile from `w4h.tables`, A-08 metadata summary and `datasets.summary` (cohort fields only; drop `wear_compliance.subjects[]`; suppress counts <5)
+- Dataset-detail **Check readiness** button + table; optional Analytics-mode narration (single turn); **Save to project page** (ADR-030)
+- Becomes the first registered tool (`get_dataset_readiness`) in Phase 2 — see [ADR-025 §8](ADR-025-phi-safe-agent-tools.md)
 
 ### Phase 0b — Multi-provider (ADR-026)
 
@@ -60,6 +66,11 @@ Internal implementation roadmap. **Product requirements:** MVP §13.4, [ADR-025]
 ### Phase 5 — IRB / research guided flows (AI-05…AI-12)
 
 - Wizards on same substrate; not separate apps
+- Hypothesis sufficiency once the AI-09 sample-size calculator exists (deterministic; the model explains)
+
+### Phase 6 — AI-drafted contributions (AI-22)
+
+- `kind: sql` drafts only, private to the project, validated and dry-run on aggregates, submitted to Super admin (ADR-025 §6)
 
 ---
 

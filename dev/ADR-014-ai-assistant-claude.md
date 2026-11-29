@@ -2,7 +2,7 @@
 title: "ADR-014 — PHI-safe AI chat (Claude), team keys"
 description: Cursor-like multi-chat; per-team Anthropic keys; platform admin key; PHI-safe mode by default
 updated_by: nocera@usc.edu
-updated_at: 2026-08-25T00:00:00.000Z
+updated_at: 2026-11-28T00:00:00.000Z
 ---
 # ADR-014 — PHI-safe AI chat (Claude): team-paid keys, context, egress filter
 
@@ -38,12 +38,12 @@ Product name in the UI: **PHI-safe AI chat** (badge / mode label when the egress
 
 | Key scope | Who configures | Who pays | Used when |
 |-----------|----------------|----------|-----------|
-| **Team Claude key** | Admin → Project → Settings (lab key); Super admin → Settings or team edit | That team / PI | Chat from app shell while acting in that team context |
+| **Team Claude key** | Admin → Project settings (lab key); Super admin → Settings or team edit | That team / PI | Chat from app shell while acting in that team context |
 | **Platform Claude key** | Super admin (Platform Admin → Settings) | Institution / platform ops (optional) | Platform Admin shell only (ops, docs authoring help, deployment Q&A) |
 
 - Keys are stored **server-side only** (encrypted or secrets store); UI shows prefix/last-four, never plaintext after save.
 - No global shared “W4H project” Anthropic key for end-user trial traffic in MVP — avoids surprise bills and clarifies BAA / data-processing responsibility per team.
-- If neither team nor platform key is configured for the active context, chat shows a clear empty state (Admin: Project → Settings; Super admin: Settings); the rest of the app keeps working. Per-member chat usage is on Project → People.
+- If neither team nor platform key is configured for the active context, chat shows a clear empty state (Admin: Project settings; Super admin: Settings); the rest of the app keeps working. Per-member chat usage is on Project people.
 - Model id (e.g. Claude Sonnet/Opus family) is configurable per key scope with a safe default; each message stores `model` + prompt-pack version for reproducibility (pilot reporting).
 
 **CTSI pilot reflection:** Team-scoped keys match how CTSI-affiliated labs already buy cloud AI: each trial tenancy opts in and pays. The optional Super admin key lets platform operators use the same UX for admin tasks without charging a PI’s key. Pilot evaluation (M8) can treat assistant-assisted task time as a Knowledge Transfer / Usability measure without requiring a central LLM budget.
@@ -53,9 +53,9 @@ Product name in the UI: **PHI-safe AI chat** (badge / mode label when the egress
 - **Docked assistant** available from any authenticated page (both shells), plus optional **Open in tab** full-page route (`/assistant` or `/admin/assistant`).
 - **Multi-chat:** sidebar or tab strip of threads owned by the current user.
 - Per thread: **rename**, **pin**, **delete**, resume history, streaming replies.
-- **Context chips** (visible, removable before send): shell (admin | app), route, role, active team/project/dataset (ids + names), current Help doc slug / project-doc title when relevant.
-- Persistent **PHI-safe** indicator when `ai_phi_filter = strict` (default); clear warning when permissive.
-- **Modes** (same substrate): Help · Import · IRB · Analytics (API `analysis`) — map to AI-03…AI-08; research tools AI-09…AI-12 attach as guided flows later, not separate apps. Help is product how-to; Analytics is methods and notebook code for data already in W4H.
+- **Context pills** (visible, removable before send): page, project, current Help page or contribution. Shell, role and team are always sent and are **not** pills: they select the role rules and the API key, so a user cannot remove them.
+- **No PHI-safe badge or toggle.** The filter is mandatory, so there is no state to show.
+- **Topics, no mode picker:** one assistant covers using W4H, importing, IRB drafting and analysis (AI-03…AI-08) and infers the topic from the question. Research tools AI-09…AI-12 attach as guided flows later, not separate apps.
 - Chats are **private to the user** (no share-thread in MVP).
 
 ### 3. Context packing (docs / domain / shell aware)
@@ -69,23 +69,22 @@ Server builds a **context pack** for each turn:
 
 Answers should cite Help / project doc slugs where possible (“open in Help”).
 
-### 4. PHI-safe AI chat — egress filter (default ON)
+### 4. PHI-safe AI chat — egress filter (always on)
 
 **Product label:** PHI-safe AI chat.  
-**Goal:** No identifiable health data or raw wearable rows leave W4H toward Anthropic unless a Team admin explicitly relaxes policy **and** the user confirms.
+**Goal:** No identifiable health data or raw wearable rows leave W4H toward Anthropic. No role or setting relaxes this. Clear identifiers are blocked; unclear matches need the user's decision (below).
 
-**Default: `ai_phi_filter = strict` (team + platform) — this is PHI-safe mode.**
+**One policy for every team and the platform.** The former `ai_phi_filter` columns remain in the schema but are neither read nor written.
 
 | Layer | Behavior |
 |-------|----------|
 | **Allowlist context** | Route, role, non-PHI metadata (dataset name, schema column names/types, subject **counts**, date ranges as aggregates), Help/docs text, user question |
-| **Blocklist / redact** | Subject IDs, emails, MRNs, free-text that looks like identifiers, GPS tracks, raw timeseries samples, query result cells, file blobs |
+| **Blocklist / redact** | Subject IDs, emails, MRNs, free-text that looks like identifiers, GPS tracks, raw timeseries samples, query result cells, images, PDFs and data files. **Allowed attachments:** `.txt` / `.md` only, scanned like typed text, refused when they look like rows, not stored |
 | **Tools** | Default tools cannot `SELECT`/`export` row data into the prompt. Schema/catalog introspection only. |
-| **User paste** | Client + server scan outbound text; if high-risk patterns match, **block send** or require “I confirm no PHI” only when team policy is `ai_phi_filter = permissive` |
-| **Setting** | Team admin: team AI settings — **PHI-safe (strict)** (default) \| **Permissive** (metadata + confirmed paste; still no bulk row injection). Super admin: same for platform key. |
-| **Audit / usage** | `usage_events`: `ai.chat`, `ai.chat_blocked` (adoption). If a turn would include PHI-class tools under permissive mode, also write HIPAA `audit_log` (ADR-011). Chat transcripts are **not** the audit ledger. |
+| **User paste** | The server scans user turns and attachments before calling Claude and shows the user what matched. **Clear** identifiers (email, SSN, MRN, subject ID, coordinates): **blocked**. **Unclear** (long numbers, phrases such as “raw timeseries”): the user **edits or confirms**, per message; confirmation is audited (`ai.chat_phi_confirmed`, reasons only). Clear identifiers in earlier assistant turns are redacted before replay instead of blocking the chat |
+| **Audit / usage** | `usage_events`: `ai.chat`, `ai.chat_blocked` (adoption). Chat transcripts are **not** the audit ledger. |
 
-**PHI-safe (strict) is the CTSI / HIPAA-aligned default.** Permissive mode is for teams that have assessed third-party LLM risk (BAA / institutional policy) — W4H does not replace that assessment. The filter is heuristic and defense-in-depth; it is not a certification that every prompt is PHI-free.
+The filter is heuristic and defense-in-depth; it is not a certification that every prompt is PHI-free.
 
 ### 5. Security and ops boundaries
 
@@ -104,19 +103,21 @@ Answers should cite Help / project doc slugs where possible (“open in Help”)
 | Chat history in localStorage only | Lost across devices; no pilot metrics; weaker ACL |
 | Auto-include query result rows “for analysis” | Unacceptable PHI egress risk |
 | Shared team chat rooms | Cross-user PHI leakage; defer |
-| PHI filter as optional opt-in only | Rejected — default must be PHI-safe for CTSI / HIPAA pilots |
+| PHI filter as optional opt-in only | Rejected — PHI safety must not depend on a setting |
+| Permissive mode (warn and confirm) | Shipped August 2026, removed 2026-11-28: a setting must not let a click-through send clear identifiers to a third party. Per-message confirmation remains for unclear matches only |
+| Block every match with no override | Tried 2026-11-28: false positives dead-ended chats, including on the assistant's own wording |
 
 ## Consequences
 
 **Positive:**
 - Clear cost attribution (team pays for team chat; ops optional)
 - Cursor-like UX matches researcher expectations and supports CTSI knowledge-transfer metrics
-- **PHI-safe AI chat** is the named default — defensible for academic HIPAA-aligned pilots
+- **PHI-safe AI chat** is the only mode — defensible for academic HIPAA-aligned pilots
 - IRB / research tools reuse one substrate (modes) instead of many UIs
 
 **Negative / risks:**
 - Teams must obtain Anthropic access (and possibly a BAA) — document in Help
-- Filter is heuristic — not a substitute for institutional review; false negatives possible under permissive mode
+- Filter is heuristic — not a substitute for institutional review; false negatives remain possible, and a user can wrongly confirm an unclear match
 - Prompt/context size and cost need budgets and citation discipline
 - Dual keys (team vs platform) require careful context switching when Super admins also hold team memberships
 
@@ -136,3 +137,9 @@ See MVP §13.1 (AI-01a…AI-02c, AI-13…AI-16). AI-05…AI-12 remain modes/skil
 | 2026-08-16 | Chat mode **Process** renamed **Analytics** (Help = platform how-to; Analytics = methods/code). |
 | 2026-08-25 | Import mode may receive an **app-built, PHI-obscured file profile** (headers, types, sizes, redacted preview cells) as part of the ingest assistant ([ADR-024](ADR-024-ingest-assistant.md)). Claude still has no filesystem access and must not receive unredacted rows. |
 | 2026-08-25 | Lab Anthropic key + PHI filter live on **Project → Settings**; per-member chat usage stays on **Project → People**. |
+| 2026-11-28 | Implementation: the app uses **streaming replies** with **Stop**; stopped answers are stored and recorded as `ai.chat` with `stopped: true` and estimated tokens, so Stop cannot bypass the quota. Follow-up suggestion buttons (stripped from history before the PHI scan and the Claude call), per-question context pills, a context-change note (names only, PHI-scanned), and readable provider errors (detail for Super admin). The egress filter is unchanged. File attachments and voice dictation were first held back (see below). |
+| 2026-11-28 | **Mode picker removed** (Help · Import · IRB · Analytics). One prompt covers all topics; `mode` is no longer sent to or recorded by `POST /ai/chat`, and every reply has a 4096-token cap. Where ADR-024 and ADR-025 say *Import mode* or *Analytics mode*, read it as chat on that topic. |
+| 2026-11-28 | **PHI filter is mandatory.** Permissive mode, `PHI_CONFIRM` / `confirm_no_phi`, both settings controls and the PHI-safe badge are removed; rows previously set to permissive are now filtered strictly. Shell and team pills removed. |
+| 2026-11-28 | Project sections are labelled **Project home · datasets · documentation · analytics · people · settings** plus **JupyterLab** (a shared server, not a project section), to separate them from the team catalog, Help and Platform Admin pages of the same name. Older ADR text saying “Analytics tab” or “Project → Settings” means these. |
+| 2026-11-28 | **Text attachments and on-device dictation.** Attachments are `.txt`/`.md`, PHI-scanned (name and content) and row-checked **by the server**. Dictation requires on-device recognition (`processLocally`); the browser's cloud recognizer is never used. Both feed the same mandatory filter. |
+| 2026-11-28 | **Clear vs unclear matches.** Unclear matches are surfaced with the matched text for an edit-or-send decision (`PHI_REVIEW`, `confirm_not_phi`). Clear identifiers stay blocked with no override. |

@@ -15,7 +15,7 @@ The **W4H Toolkit** is a research platform for ingesting, organizing, and analyz
 At a glance, the platform provides:
 
 - **Projects** — scoped workspaces for a study or analysis effort, with members, datasets, and documentation
-- **Contributions** — curated tools (notebooks, CLI, scripts, SQL modules, Postgres extensions) with publisher and git README; importers use **Run import…** in the dataset **overview** pane; runnable SQL jobs use **Run analysis…** on the Analytics tab — both via `POST /contributions/:slug/run` ([ADR-022](dev/ADR-022-in-app-contribution-run-trigger.md), [ADR-023](dev/ADR-023-sql-analytics-contributions.md)). Notebooks may also call `POST /datasets/:id/contributions/:slug/sql` for a direct sync result.
+- **Contributions** — curated tools (notebooks, CLI, scripts, SQL modules, Postgres extensions) with publisher and git README; importers use **Select importer…** (empty dataset) or **Re-run import…** (loaded) in the dataset **overview** pane; runnable SQL jobs use **Run analysis…** on the Project analytics tab — both via `POST /contributions/:slug/run` ([ADR-022](dev/ADR-022-in-app-contribution-run-trigger.md), [ADR-023](dev/ADR-023-sql-analytics-contributions.md)). Notebooks may also call `POST /datasets/:id/contributions/:slug/sql` for a direct sync result.
 - **Datasets** — ingested collections of wearable signal tables (research catalogs; plus the Samples sandbox demos)
 - **Docs** — this documentation browser, initialized from the `w4h-docs` source repository
 - **PHI-safe AI chat** — docked assistant (⌘J) for Help how-to questions, plus import, analytics, and IRB; default filter keeps identifiers and raw rows out of Claude ([PHI-safe AI chat](guide/ai-chat.md))
@@ -113,14 +113,14 @@ In the workspace you can manage:
 Declaring a dataset (a name on the team or project) is not the same as loading it.
 
 1. Create or add the dataset on the **project** (declaration) or under **Datasets**.
-2. Ingest tables: open the project workspace → **Datasets**, select the **target catalog row**. On an empty dataset click **Select importer…**. **Your files** drops your export in the dialog (or loads the small bundled example). For an Empatica Cloud dump, choose **EmbracePlus CSV file importer**, then choose one zip for the whole site, one zip per participant (select them all at once), or the unzipped `participant_data` folder. All participants and days go into that one dataset. Avro and reports are ignored. The command line (`--data-dir`) is optional. **Sample package** (Fitbit or ICDE) copies that sample into **that row’s own schema**. If the sample is already loaded on the project, **Link … instead**. On a dataset that already has tables, **Run import…** offers **Update** or **Full** (**Full** empties and reloads only the tables that importer writes in this dataset). It preselects the importer that loaded the dataset; **Change importer** picks another. It runs on your personal API key ([ADR-022](dev/ADR-022-in-app-contribution-run-trigger.md)).
+2. Ingest tables: open the project workspace → **Project datasets**, select the **target catalog row**. On an empty dataset click **Select importer…**. **Your files** drops your export in the dialog (or loads the small bundled example). For an Empatica Cloud dump, choose **EmbracePlus CSV file importer**, then choose one zip for the whole site, one zip per participant (select them all at once), or the unzipped `participant_data` folder. All participants and days go into that one dataset. Avro and reports are ignored. The command line (`--data-dir`) is optional. **Sample package** (Fitbit or ICDE) copies that sample into **that row’s own schema**. If the sample is already loaded on the project, **Link … instead**. On a dataset that already has tables, **Re-run import…** offers **Update** or **Full** (**Full** empties and reloads only the tables that importer writes in this dataset). It preselects the importer that loaded the dataset; **Change importer** picks another. It runs on your personal API key ([ADR-022](dev/ADR-022-in-app-contribution-run-trigger.md)).
 3. Confirm **tables** on the dataset overview — that means it is loaded. Mapping details: [ADR-003](dev/ADR-003-dataset-table-model.md).
 
 Researchers only see datasets that are linked to projects they belong to. **Users** do not ingest.
 
 **First-party sample pairs** (Contributions → search “Fitbit” or “ICDE”):
 
-| Pair | Geo signal? | In-app **Run import…** |
+| Pair | Geo signal? | In-app import |
 |---|---|---|
 | **w4h-sample-fitbit-csv** + importer | No — Fitbit CSV exports have no GPS | Yes |
 | **w4h-sample-icde-demo-csv** + importer | Yes — `gps_track` (lat/lon) | Yes |
@@ -150,7 +150,7 @@ You are enrolled in the **W4H Samples** sandbox (synthetic demos). Super admin s
 3. Open the listing’s git repo (README is rendered in-app and lives in the repo). Query the canonical sandbox dataset; skip write/`replace` cells unless you are Super admin seeding.
 4. For **your** trial data, open **Projects**, issue a project token or use your key on datasets linked to that project.
 
-**Chart your data in the app.** Open a project → **Analytics** → *Explore signals* to chart any loaded dataset without code (time series, distributions, coverage, scatter, events), and export PNG or CSV. An Admin can also publish an interactive notebook as a **report**. See [Charts and Reports](guide/charts-and-reports.md).
+**Chart your data in the app.** Open a project → **Project analytics** → *Explore signals* to chart any loaded dataset without code (time series, distributions, coverage, scatter, events), and export PNG or CSV. An Admin can also publish an interactive notebook as a **report**. See [Charts and Reports](guide/charts-and-reports.md).
 
 Once you are assigned to a research project ([Welcome — User](guide/welcome-user.md)):
 
@@ -202,7 +202,7 @@ The assistant answers for your **role** (Super admin · Admin · User) and links
 
 Switch modes only when you need them: **Import** (load and map files), **IRB** (draft privacy / DMP language), **Analytics** (methods and notebook snippets for data already in W4H).
 
-Do **not** paste subject IDs, emails, GPS, CSV cells, or raw samples. If the panel says chat is not available, an Admin adds a lab key under **Project → Settings**, or Super admin configures a platform key (step 1 above). Full guide: [PHI-safe AI chat](guide/ai-chat.md).
+Do **not** paste subject IDs, emails, GPS, CSV cells, or raw samples. If the panel says chat is not available, an Admin adds a lab key under **Project settings**, or Super admin configures a platform key (step 1 above). Full guide: [PHI-safe AI chat](guide/ai-chat.md).
 
 ---
 
@@ -241,12 +241,12 @@ Documentation is organized into doc types — each type is a folder in the sourc
 | Create a project | App shell → Projects (Admin) · [Welcome — Admin](guide/welcome-admin.md) |
 | Work in a project as User | App shell → Project / Contributions · [Welcome — User](guide/welcome-user.md) |
 | Manage datasets | App shell → Datasets (Team admin) |
-| Load tables (runnable importer) | Project workspace → Datasets → select dataset → **Run import…** in overview ([ADR-022](dev/ADR-022-in-app-contribution-run-trigger.md)) |
-| Invite people | App shell → project → People (Admin) |
+| Load tables (runnable importer) | Project workspace → Project datasets → select dataset → **Select importer…** or **Re-run import…** in overview ([ADR-022](dev/ADR-022-in-app-contribution-run-trigger.md)) |
+| Invite people | App shell → project → Project people (Admin) |
 | Issue a data-access token | Project workspace → Database access |
 | Configure email | Platform Admin → Settings → Mail Server |
 | Refresh docs from source | Platform Admin → Settings → Documentation Management |
-| Ask how to use the platform | Chat icon in the nav (⌘J / Ctrl+J) · Help mode · [PHI-safe AI chat](guide/ai-chat.md) |
+| Ask how to use the platform | Chat icon in the nav (⌘J / Ctrl+J) · [PHI-safe AI chat](guide/ai-chat.md) |
 | Change Super admin password | Platform Admin → account menu → Profile |
 | Understand the architecture | [Architecture](dev/architecture.md) |
 | Review design decisions | ADR docs under **Developer** in the sidebar |
@@ -256,4 +256,4 @@ Documentation is organized into doc types — each type is a folder in the sourc
 
 ## Still have questions?
 
-Open **PHI-safe AI chat** (**⌘J** / **Ctrl+J**) in Help mode and ask in your own words. Check the [FAQ](faq/faq.md), or contact your platform administrator.
+Open **PHI-safe AI chat** (**⌘J** / **Ctrl+J**) and ask in your own words. Check the [FAQ](faq/faq.md), or contact your platform administrator.

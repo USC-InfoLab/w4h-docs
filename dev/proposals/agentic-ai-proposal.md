@@ -84,7 +84,7 @@ Scoped to a handful of tools, this is small and does not touch the free-SQL rule
 3. Is zero data retention available and enabled?
 4. Does the institution allow Claude (Anthropic) under an equivalent agreement?
 
-**Why this isn't blocking:** W4H sends no PHI to any model by design ([ADR-014](../ADR-014-ai-assistant-claude.md)). The answer decides what the egress filter's *permissive* mode may be used for, and which providers [ADR-026](../ADR-026-multi-provider-llm.md) should prioritize.
+**Why this isn't blocking:** W4H sends no PHI to any model by design ([ADR-014](../ADR-014-ai-assistant-claude.md)). The answer decides which providers [ADR-026](../ADR-026-multi-provider-llm.md) should prioritize.
 
 ## Out of scope
 

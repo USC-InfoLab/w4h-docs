@@ -82,7 +82,7 @@ Obscure at least:
 
 **Keep:** file names, sizes, headers, inferred types, delimiter, signal-count / null-rate hints that do not include identifiers.
 
-Unobscured cells may stay on screen for the human confirming the mapping. They must not be in the Anthropic request. Permissive mode does not skip this step for ingest profiles.
+Unobscured cells may stay on screen for the human confirming the mapping. They must not be in the Anthropic request. Nothing skips this step.
 
 ### 3. Three artifacts — do not mix them with Contributions verification
 

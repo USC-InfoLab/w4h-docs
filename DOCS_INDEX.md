@@ -3,7 +3,7 @@
 Structural map of `w4h-docs` for agents and humans. **Index only** — not a substitute for reading ADRs/MVP.
 
 - Regenerate: `node scripts/generate-docs-index.mjs`
-- Generated: 2026-11-22
+- Generated: 2026-11-29
 - Do not hand-edit the lists below; change docs, then re-run the script.
 
 ## Orientation
@@ -24,6 +24,7 @@ ADRs in tree: **32**. Prefer MVP + relevant ADR before inventing product rules.
 
 | File | Title |
 |------|-------|
+| `ADR-005-connection-pooling.md` | ADR-005-connection-pooling |
 | `home.md` | Welcome to W4H |
 | `quick-start.md` | ⚡️ Quick Start |
 | `README.md` | W4H Docs |
@@ -57,7 +58,7 @@ ADRs in tree: **32**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/ADR-022-in-app-contribution-run-trigger.md` | ADR-022 — In-app run trigger for runnable catalog contributions |
 | `dev/ADR-023-sql-analytics-contributions.md` | ADR-023 — SQL analytics contributions (YAML-bound SQL via the API) |
 | `dev/ADR-024-ingest-assistant.md` | ADR-024 — Ingest assistant: obscured file profiles, csv-batch, generated runnable package |
-| `dev/ADR-025-phi-safe-agent-tools.md` | ADR-025 — PHI-safe agent tools (post-MVP) |
+| `dev/ADR-025-phi-safe-agent-tools.md` | ADR-025 — PHI-safe agent tools |
 | `dev/ADR-026-multi-provider-llm.md` | ADR-026 — Multi-provider LLM (post-MVP) |
 | `dev/ADR-027-cross-org-project-collaboration.md` | ADR-027 — Project membership is the collaboration unit |
 | `dev/ADR-028-platform-access-requests.md` | ADR-028 — Platform access requests |

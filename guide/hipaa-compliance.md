@@ -177,15 +177,10 @@ The **"Enable anonymous usage data"** toggle in **Settings → Usage Tracking** 
 
 User-facing explanation, blocked patterns, and a demo script: [PHI-safe AI chat](ai-chat.md). Design: [ADR-014](../dev/ADR-014-ai-assistant-claude.md).
 
-The optional in-app assistant is labeled **PHI-safe AI chat** when the egress filter is in its default **strict** mode.
-
-| Mode | Who sets it | Behavior |
-|------|-------------|----------|
-| **PHI-safe (strict)** — default | Team admin (team key) / Super admin (platform key) | Only metadata, Help/docs, and allowlisted context may be sent to Claude. Subject IDs, raw wearable rows, and query result cells are blocked. |
-| **Permissive** | Same, explicit opt-in | Still no bulk row injection; risky pastes require confirmation. Shows a warning that chat is **not** PHI-safe. |
+The optional in-app assistant has an **always-on egress filter**. Only metadata, Help/docs and allowlisted context may be sent to Claude. Clear identifiers and coordinates are blocked. Possible PHI is shown to the user to edit or confirm, and confirmations are audited. No role or setting can turn it off.
 
 - Anthropic API keys are **team-scoped** (the team pays) or optional **platform** key for Super admin ops — never stored in the browser.
-- Chat transcripts are **not** the HIPAA audit log. Blocked sends appear in usage metrics; PHI-class tool use under permissive mode is audited.
+- Chat transcripts are **not** the HIPAA audit log. Blocked sends appear in usage metrics.
 - The filter is defense-in-depth. Institutions remain responsible for BAAs and policy when using third-party LLMs.
 
 ---
@@ -219,7 +214,7 @@ Use this checklist before processing real PHI:
 - Database connection uses TLS (set `DB_SSL=true` in `.env`)
 - A Business Associate Agreement (BAA) is in place with any cloud infrastructure provider
 - A HIPAA Risk Analysis has been completed for your deployment
-- If AI chat is enabled: team/platform Claude keys are configured intentionally; **PHI-safe (strict)** remains the default unless institutional policy allows permissive mode (ADR-014)
+- If AI chat is enabled: team/platform Claude keys are configured intentionally; the PHI filter needs no configuration and cannot be turned off (ADR-014)
 - Break-glass password reset procedure is documented and access is restricted to authorized system administrators only
 - SSH access to the server is restricted to authorized administrators only
 - Passwords are never passed as command-line arguments — always use the interactive prompt

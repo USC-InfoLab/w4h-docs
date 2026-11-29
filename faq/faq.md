@@ -11,7 +11,7 @@ W4H is open to **USC researchers** for now. The sign-in page explains the platfo
 
 ## How do I chart my data?
 
-Open your project → **Analytics** → *Explore signals*. It works for any loaded dataset — wearables or clinical tables, any vendor. For views it cannot show, an Admin can publish an interactive notebook as a **report**. See [Charts and Reports](../guide/charts-and-reports.md).
+Open your project → **Project analytics** → *Explore signals*. It works for any loaded dataset — wearables or clinical tables, any vendor. For views it cannot show, an Admin can publish an interactive notebook as a **report**. See [Charts and Reports](../guide/charts-and-reports.md).
 
 ## Does the EmbracePlus importer load the raw sensor data?
 

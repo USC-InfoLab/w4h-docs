@@ -60,7 +60,7 @@ Collaboration is the **project**: invite people on **People**, link datasets on 
 
 ## Charts and published reports
 
-**Project → Analytics → Explore signals** charts any loaded dataset from its GeoMTS mapping — not from a vendor name. Time series, distribution, coverage heatmap, scatter, and events. PNG and CSV export sit on each chart. Times stay wall-clock as stored.
+**Project analytics → Explore signals** charts any loaded dataset from its GeoMTS mapping — not from a vendor name. Time series, distribution, coverage heatmap, scatter, and events. PNG and CSV export sit on each chart. Times stay wall-clock as stored.
 
 For edge cases the component cannot draw, an Admin **Publish a report…** (HTML from a notebook, only datasets their own team owns). Reports render in a sandboxed iframe. [Charts and Reports](guide/charts-and-reports.md) · [ADR-029](dev/ADR-029-visualization-component-and-reports.md).
 

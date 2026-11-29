@@ -1,6 +1,6 @@
 ---
 title: Charts and Reports
-description: Chart any dataset's signals in the Analytics tab — wearable or clinical, any vendor — and publish interactive notebook output as a project report.
+description: Chart any dataset's signals in the Project analytics tab — wearable or clinical, any vendor — and publish interactive notebook output as a project report.
 card_title: Charts and reports
 sort_order: 9
 ---
@@ -16,7 +16,7 @@ Design: [ADR-029](../dev/ADR-029-visualization-component-and-reports.md).
 
 ## Explore signals
 
-Open your project → **Analytics** → pick a dataset → **Explore signals**. Everyone on the project sees the same charts.
+Open your project → **Project analytics** → pick a dataset → **Explore signals**. Everyone on the project sees the same charts.
 
 W4H chooses what can be charted from the dataset's **column mapping** (which column is the subject, the time, and the values) and each column's type — not from the device brand. A Fitbit, a Garmin, a glucose monitor and a table of lab results all work the same way.
 
@@ -92,7 +92,7 @@ From Jupyter: **File → Save and Export Notebook As → HTML**, or `jupyter nbc
 
 ### Publish it (Admin)
 
-1. Project → **Analytics** → **Reports** → **Publish a report…**
+1. **Project analytics** → **Reports** → **Publish a report…**
 2. Choose the `.html` file and give it a title.
 3. Tick the **datasets it was built from**. They must be datasets **your own team owns** and that are linked to the project.
 4. Optionally name the contribution and version that produced it.

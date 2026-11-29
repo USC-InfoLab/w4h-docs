@@ -52,7 +52,7 @@ flowchart LR
 | Create your teams / trials | Admin (PI) | First sign-in → **Create your team**, then **Team** dropdown → **New team** (T-15) — Super admin does **not** approve each trial |
 | Create a project | Team admin | **Projects → Add Project** |
 | Create / own datasets | Team admin | **Datasets → Add Dataset** (name/catalog). Tables appear after ingest. |
-| Ingest tables | Team admin / project Admin | Empty dataset → **Select importer…** (**Your files** or **Sample package**). A dataset that already has tables → **Run import…** (**Update** / **Full**, [ADR-022](../dev/ADR-022-in-app-contribution-run-trigger.md)). Your own export is chosen in the notebook or with `--data-dir`. |
+| Ingest tables | Team admin / project Admin | Empty dataset → **Select importer…** (**Your files** or **Sample package**). A dataset that already has tables → **Re-run import…** (**Update** / **Full**, [ADR-022](../dev/ADR-022-in-app-contribution-run-trigger.md)). Your own export is chosen in the notebook or with `--data-dir`. |
 | Link datasets | Team admin / project owner | Project **Datasets** (declarations only — not ingest) |
 | Run analytics | Project User (or Admin) | Contributions analysis tools against **loaded** (tables present) datasets |
 | Share a dataset to another team | Owning Team admin | Dataset edit → **Shares** |
@@ -70,7 +70,7 @@ Use this when all study datasets already belong to **one** team (the usual case)
 ### Steps
 
 1. Open **Projects → Add Project** and set the **owning team** to that team.
-2. Open the project → **Datasets**.
+2. Open the project → **Project datasets**.
 3. **Add** each dataset you need (any number). Linking does not load tables.
 4. Adapt an ingest notebook from Contributions for your export (CLI in the same repo for incremental updates). Tables on the dataset overview mean it is loaded.
 5. Add **Members** from that team: **Admin** (can ingest dataset tables) or **User** (can run analytics). Super admin is not assigned on a project.
@@ -190,7 +190,7 @@ Pick a project from the project menu at the top of the page. W4H saves your choi
 
 ## Archive a project
 
-W4H does not delete a project. **Project → Settings → Archive project** keeps this page open, marks the project archived, and hides it from the project menu. People, datasets, and pages stay as they are. A dataset linked to the archived project stays on any other project that uses it.
+W4H does not delete a project. **Project settings → Archive project** keeps this page open, marks the project archived, and hides it from the project menu. People, datasets, and pages stay as they are. A dataset linked to the archived project stays on any other project that uses it.
 
 **Restore** on that same page puts the name back in the menu. **Archived projects** at the bottom of the project menu opens the list. From an archived project, the **Archived projects** breadcrumb goes back to that list.
 
@@ -203,9 +203,9 @@ W4H does not delete a project. **Project → Settings → Archive project** keep
 | **Contributions** | Ingest (Admins) or analytics (Users). Sandbox re-run is not a per-user ingest. |
 | **Datasets** | Filters **All / Mine / Others / Shared**. Create catalogs; set **Discoverable**; manage **Shares** on edit. |
 | **Projects → Add** | Name, description, **owning team**. |
-| **Project edit → Datasets** | Add/remove **declarations**; labels show This team / Shared by… / Your team · … Ingest is via Contributions. |
+| **Project edit → Project datasets** | Add/remove **declarations**; labels show This team / Shared by… / Your team · … Ingest is via Contributions. |
 | **Project edit → Members** | **Admin** ingests tables; **User** runs analytics. Only users on the owning team. |
-| **Project → Settings → Archive** | Stays on the page, marked archived, and drops out of the project menu. Find it later under **Archived projects** in that menu. Restore on Settings. |
+| **Project settings → Archive** | Stays on the page, marked archived, and drops out of the project menu. Find it later under **Archived projects** in that menu. Restore on Project settings. |
 | **Dataset edit → Shares** | Push share to another team; revoke. Overview: `/admin/datasets/shares`. |
 
 ---

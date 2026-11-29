@@ -517,24 +517,24 @@ Hierarchy matches platform docs **within the project**: page types/groupings, so
 
 ## 13. AI Assistant Features
 
-See [ADR-014](ADR-014-ai-assistant-claude.md) (**Accepted**) for **PHI-safe AI chat**: provider, team vs platform keys, Cursor-like UX, and PHI egress filter. **Post-MVP** agent tools and multi-provider LLM: [ADR-025](ADR-025-phi-safe-agent-tools.md), [ADR-026](ADR-026-multi-provider-llm.md), §13.4 below.
+See [ADR-014](ADR-014-ai-assistant-claude.md) (**Accepted**) for **PHI-safe AI chat**: provider, team vs platform keys, Cursor-like UX, and PHI egress filter. **Post-MVP** agent tools and multi-provider LLM: [ADR-025](ADR-025-phi-safe-agent-tools.md), [ADR-026](ADR-026-multi-provider-llm.md), §13.4 below. The MVP agent proof of concept is the **data readiness check** (AI-21, ADR-025 §8), which needs no tool loop.
 
 ### 13.1 Chat AI Helper (substrate) — PHI-safe AI chat
 
 | # | Requirement | Req Status | Impl Status |
 |---|-------------|------------|-------------|
-| AI-01 | Embedded **PHI-safe AI chat** accessible from any authenticated page (app shell and Platform Admin). Cursor-like docked panel; optional open-in-tab. Persistent **PHI-safe** badge when filter is strict. | `✅ Stable` | `🚧 In progress` |
-| AI-01a | Multi-chat per user: create threads, rename, pin, delete, resume history; streaming replies. | `✅ Stable` | `🚧 In progress` |
+| AI-01 | Embedded **PHI-safe AI chat** accessible from any authenticated page (app shell and Platform Admin). Cursor-like docked panel; optional open-in-tab. | `✅ Stable` | `🚧 In progress` |
+| AI-01a | Multi-chat per user: create threads, rename, pin, delete, resume history; streaming replies with Stop (a stopped answer is saved and counted toward quota). | `✅ Stable` | `🔁 In review` |
 | AI-01b | Chat history stored server-side, scoped to the owning user (no shared threads in MVP). | `✅ Stable` | `✅ Done` |
 | AI-02 | Context-aware: shell (admin vs app), route, user role, active team / project / dataset metadata. | `✅ Stable` | `✅ Done` |
-| AI-02a | Visible **context chips** (removable before send); docs-aware when viewing Help or project pages; domain primer (GeoMTS / trials). | `✅ Stable` | `✅ Done` |
+| AI-02a | Visible **context pills** for page, project, Help page and contribution (removable before send; shell, role and team always sent); docs-aware when viewing Help or project pages; domain primer (GeoMTS / trials). | `✅ Stable` | `✅ Done` |
 | AI-02b | **Claude** via server-side proxy. **Team Claude API key** configured by Team admin (team pays). Optional **platform Claude key** for Super admin Platform Admin use only. | `✅ Stable` | `✅ Done` |
-| AI-02c | Modes on one substrate: Help · Ops · Analysis · IRB (AI-05…AI-08 attach here; AI-09…AI-12 later). | `⚠️ Draft` | `🚧 In progress` |
+| AI-02c | One assistant for all topics (using W4H · importing · IRB · analysis) with no mode picker; the topic is inferred from the question (AI-05…AI-08 attach here; AI-09…AI-12 later). | `⚠️ Draft` | `🚧 In progress` |
 | AI-03 | Answers questions about platform features, schemas, and workflows; cites Help / project doc slugs when grounded. | `✅ Stable` | `🚧 In progress` |
 | AI-04 | Can generate notebook code snippets for common data tasks (filtering, plotting, aggregation) without pasting raw PHI rows. | `✅ Stable` | `🚧 In progress` |
-| AI-13 | **PHI-safe mode (default):** egress filter **strict** — allowlist metadata + docs; block subject IDs, raw timeseries, query cells; no row-fetch tools into prompts. UI label: **PHI-safe AI chat**. | `✅ Stable` | `✅ Done` |
-| AI-14 | Team (and platform) setting `ai_phi_filter`: **PHI-safe (strict)** (default) \| **Permissive** (confirmed paste / metadata only; still no bulk row injection). Permissive requires Team admin (or Super admin for platform key) and shows a warning (not PHI-safe). | `✅ Stable` | `✅ Done` |
-| AI-15 | Blocked sends recorded as `ai.chat_blocked` in `usage_events`; successful turns as `ai.chat`. PHI-class tool use under permissive mode also audited (ADR-011). | `✅ Stable` | `✅ Done` |
+| AI-13 | **PHI-safe (always on):** egress filter **strict** — allowlist metadata + docs; block subject IDs, raw timeseries, query cells; no row-fetch tools into prompts. UI label: **PHI-safe AI chat**. Always on; no badge or toggle. | `✅ Stable` | `✅ Done` |
+| AI-14 | **No relaxation:** no setting or role turns off the PHI filter, and clear identifiers cannot be sent. Unclear matches are shown to the user to edit or confirm, and the confirmation is audited (permissive mode removed 2026-11-28, ADR-014). | `✅ Stable` | `🔁 In review` |
+| AI-15 | Blocked sends recorded as `ai.chat_blocked` in `usage_events`; successful turns as `ai.chat`. | `✅ Stable` | `✅ Done` |
 | AI-16 | Rate/token budgets per team (and platform); Super admin may disable AI platform-wide. Empty state when no key for active context. | `✅ Stable` | `✅ Done` |
 
 ### 13.2 IRB Grant Assistant
@@ -556,6 +556,7 @@ Modes / guided flows on the §13.1 substrate (ADR-014) — not separate chat pro
 | AI-10 | **Study design advisor**: recommends statistical methods and study designs for a given wearable data type and clinical question, including trial/protocol design guidance. | `✅ Stable` | `🚩 Todo` |
 | AI-11 | **Literature assistant**: surfaces relevant published research based on clinical domain, device type, and target outcome. | `✅ Stable` | `🚩 Todo` |
 | AI-12 | **Endpoint-to-device advisor**: given a target clinical endpoint, recommends candidate wearable devices and data streams needed to capture it. | `✅ Stable` | `🚩 Todo` |
+| AI-21 | **Data readiness check (agent proof of concept)**: on a project dataset, a deterministic PHI-safe readiness profile (`GET /datasets/:id/readiness`: signals and GeoMTS roles, subjects, participant-days, date range, cadence, cohort wear compliance, METs, summary freshness, IRB status, provenance gap) with ok/warn/gap/not-assessable checks and fix links; optional Analytics-mode narration for the user's question; save to a project report draft. Cohort-level only (no per-subject rows, counts <5 suppressed). Single-turn — no agent tool loop. See [ADR-025 §8](ADR-025-phi-safe-agent-tools.md). | `⚠️ Draft` | `🚩 Todo` |
 
 ### 13.4 Post-MVP AI enhancements
 
@@ -567,6 +568,7 @@ Explicitly **outside MVP §13.1** delivery. Do not block or redefine AI-01…AI-
 | AI-18 | **Agent tool loop (read-only)**: server-orchestrated multi-step calls with PHI-safe metadata tools (Help docs, contributions catalog, dataset signals/summary). No row fetch. | `⚠️ Draft` | `🚩 Todo` |
 | AI-19 | **Agent confirmed actions**: deferred mutations (navigation, SQL contribution run, cohort preview, ingest mapping save) require explicit UI confirm + audit. | `⚠️ Draft` | `🚩 Todo` |
 | AI-20 | **Per-conversation model override** from admin allowlist (optional). | `⚠️ Draft` | `🚩 Todo` |
+| AI-22 | **AI-drafted contributions**: the agent drafts a `kind: sql` contribution package (manifest + SQL template) privately in the author's project; server validation and aggregate-only dry run; **submit** to Super admin like ADR-024 packages. Never auto-catalogued; AI-generated `run.sh` is never executed. See [ADR-025 §6](ADR-025-phi-safe-agent-tools.md). | `⚠️ Draft` | `🚩 Todo` |
 
 ---
 
