@@ -18,7 +18,7 @@ Structural map of `w4h-docs` for agents and humans. **Index only** — not a sub
 | Docs screenshots / fake users | `dev/docs-fixtures.md` |
 | Guides | `guide/` |
 
-ADRs in tree: **33**. Prefer MVP + relevant ADR before inventing product rules.
+ADRs in tree: **34**. Prefer MVP + relevant ADR before inventing product rules.
 
 ## Root
 
@@ -66,6 +66,7 @@ ADRs in tree: **33**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/ADR-030-project-report-drafts-rich-text.md` | ADR-030 — Project report drafts in a rich-text editor; platform Help edited in git only |
 | `dev/ADR-031-builtin-database-install-mode.md` | ADR-031 — Built-in database install mode for single-computer pilots |
 | `dev/ADR-032-project-analyses-add-extend-export.md` | ADR-032 — Project analyses: add what you use, extend, export, AI-drafted statistics |
+| `dev/ADR-033-redcap-connection.md` | ADR-033 — REDCap connection: any instance, mapped fields, sync into a dataset; write-back later |
 | `dev/ADR-README.md` | ADR Readme |
 | `dev/agentic-ai-roadmap.md` | Agentic AI roadmap (post-MVP) |
 | `dev/analytics-contributions.md` | Analytics contributions — RA handoff (METs & wear compliance) |
@@ -90,6 +91,7 @@ ADRs in tree: **33**. Prefer MVP + relevant ADR before inventing product rules.
 |------|-------|
 | `guide/ai-chat.md` | PHI-safe AI chat |
 | `guide/charts-and-reports.md` | Charts and Reports |
+| `guide/connect-redcap.md` | Connect your REDCap project |
 | `guide/contribute-a-module.md` | Contribute a module |
 | `guide/docker-deployment.md` | Docker Deployment |
 | `guide/hipaa-compliance.md` | HIPAA Compliance |

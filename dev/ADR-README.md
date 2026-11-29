@@ -42,6 +42,7 @@ This directory contains ADRs for the W4H wearables toolkit. Each file captures t
 | [ADR-030](ADR-030-project-report-drafts-rich-text.md) | Project report drafts in a rich-text editor; platform Help edited in git only | Accepted |
 | [ADR-031](ADR-031-builtin-database-install-mode.md) | Built-in database pilot package with one-command install and update (amends ADR-015, ADR-028) | Draft |
 | [ADR-032](ADR-032-project-analyses-add-extend-export.md) | Project analyses: add what you use, producers, duplicate & customize, notebook export, AI-drafted statistics (amends ADR-019, ADR-022) | Draft |
+| [ADR-033](ADR-033-redcap-connection.md) | REDCap connection: any instance, mapped fields, sync into a dataset; write-back later (amends ADR-009) | Draft |
 
 ## What is an ADR?
 

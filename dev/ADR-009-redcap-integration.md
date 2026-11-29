@@ -5,6 +5,7 @@ updated_by: nocera@usc.edu
 updated_at: 2026-07-05T01:23:50.000Z
 ---
 **Status:** Accepted  
+**Amended by:** [ADR-033](ADR-033-redcap-connection.md) (Draft, 2026-11-29): how the connection works, built for phase 1.  
 **Date:** 2026-07-04  
 **Deciders:** W4H architecture team  
 **References:**

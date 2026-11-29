@@ -110,4 +110,5 @@ To match logs to times, keep rows from that PI's install (by install id) whose U
 - [ ] Pilot images published to a registry, and `W4H_IMAGE` / `W4H_VERSION` in kits.
 - [ ] Relay set up (runbook); `TELEMETRY_TO` and `HELP_EMAIL` mailboxes chosen, in kits, and allowed on the relay.
 - [ ] Dry run on clean Mac and Windows computers.
+- [ ] **REDCap API tokens (Luciano with SC-CTSI):** agree the process for pilot PIs to get API export rights and a token on their REDCap projects (SC-CTSI REDCap or Keck HIPAA REDCap; contact support@sc-ctsi.org). Confirm the instances' API addresses, and try one real connection and sync ([ADR-033](ADR-033-redcap-connection.md), [guide](../guide/connect-redcap.md)).
 - [ ] MVP D-19b–D-19d (richer usage events, knowledge-transfer and usability summaries) are Todo. This plan does not depend on them: times come from REDCap and the log holds the raw events.

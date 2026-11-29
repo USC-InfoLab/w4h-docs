@@ -403,17 +403,18 @@ Maps protocol **Study Assessments and Measures** to where operators observe desc
 
 ## 9. REDCap Integration
 
-REDCap is the most widely used data capture platform in academic clinical trials. W4H must interoperate with it.
+REDCap is the most widely used data capture platform in academic clinical trials. W4H must interoperate with it. How: [ADR-033](ADR-033-redcap-connection.md) (any instance, per-project connection, mapped fields, sync; write-back phase 2).
 
 | # | Requirement | Req Status | Impl Status |
 |---|-------------|------------|-------------|
-| R-01 | Connect to a REDCap instance via REDCap API (token-based). | `✅ Stable` | `🚩 Todo` |
-| R-02 | Import a REDCap project's records into a W4H dataset. | `✅ Stable` | `🚩 Todo` |
-| R-03 | Map REDCap field names to GeoMTS schema fields during import. | `✅ Stable` | `🚩 Todo` |
-| R-04 | Schedule recurring REDCap syncs (incremental import of new/updated records). | `✅ Stable` | `🚩 Todo` |
-| R-05 | Log REDCap import events in the audit log. | `✅ Stable` | `🚩 Todo` |
-| R-06 | Validate imported REDCap data against the dataset's GeoMTS schema. | `✅ Stable` | `🚩 Todo` |
-| R-07 | Surface import errors and validation warnings in the admin UI. | `✅ Stable` | `🚩 Todo` |
+| R-01 | Connect to a REDCap instance via REDCap API (token-based). | `✅ Stable` | `🔁 In review` — any instance; Admin's own token, encrypted; https + private-address guard; checked against a REDCap stand-in on a scratch DB ([ADR-033](ADR-033-redcap-connection.md)); not yet tried on a real REDCap |
+| R-02 | Import a REDCap project's records into a W4H dataset. | `✅ Stable` | `🔁 In review` — **Sync now** replaces the mapped `subjects` and `redcap_<instrument>` tables in a chosen dataset; checked against a REDCap stand-in on a scratch DB ([ADR-033](ADR-033-redcap-connection.md)); not yet tried on a real REDCap |
+| R-03 | Map REDCap field names to GeoMTS schema fields during import. | `✅ Stable` | `🔁 In review` — mapping from the data dictionary (wearable id, enrollment, arm, subject fields, dated instruments); identifier fields refused; checked against a REDCap stand-in on a scratch DB ([ADR-033](ADR-033-redcap-connection.md)); not yet tried on a real REDCap |
+| R-04 | Schedule recurring REDCap syncs (incremental import of new/updated records). | `✅ Stable` | `🚩 Todo` — manual **Sync now** only (full replace); scheduled/incremental later (ADR-033 §4) |
+| R-05 | Log REDCap import events in the audit log. | `✅ Stable` | `🔁 In review` — `redcap.connect`, `redcap.mapping.update`, `redcap.sync`, `redcap.disconnect`; checked against a REDCap stand-in on a scratch DB ([ADR-033](ADR-033-redcap-connection.md)); not yet tried on a real REDCap |
+| R-06 | Validate imported REDCap data against the dataset's GeoMTS schema. | `✅ Stable` | `🔁 In review` — fields re-checked against the live dictionary at every sync (unknown, identifier, non-date time fields refused); typed columns; checked against a REDCap stand-in on a scratch DB ([ADR-033](ADR-033-redcap-connection.md)); not yet tried on a real REDCap |
+| R-07 | Surface import errors and validation warnings in the admin UI. | `✅ Stable` | `🚧 In progress` — REDCap card on **Project datasets** shows last sync status, counts and errors; not yet built or opened in a browser |
+| RW-01 | **Write results back to REDCap** (phase 2, [ADR-033](ADR-033-redcap-connection.md) §6): W4H summaries into REDCap fields the study maps as outputs, with preview, confirmation and audit; import-rights token. | `⚠️ Draft` | `🚩 Todo` |
 
 ---
 
