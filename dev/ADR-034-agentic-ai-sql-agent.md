@@ -90,6 +90,23 @@ The model writes SQL with `run_query` after reading the signals. The user sees t
 
 **Requires** the API's database user to be able to create roles. Pilot installs connect as the database owner, which can. On an external database without that right, the SQL agent is turned off and says why.
 
+### 5a. Time-series tools (decided 2026-11-29)
+
+Hand-written SQL is where the model slips on wearable data: wrong buckets, mixed sampling rates, time-zone shifts, gaps read as zeros. So the **same agent** gets typed time-series tools rather than a second "time-series agent", which would mean a second copy of the access checks, PHI rules and confirmations.
+
+Each tool reads the signal's GeoMTS mapping (subject, time, values, cadence) and **compiles to one checked `SELECT`** that runs exactly like `run_query`: as the project's scoped role, recorded, audited, with rows on the screen and summaries to the model. The model chooses a signal, a value column and parameters. Every parameter is validated (dates, whole numbers, fixed lists), and identifiers come only from the mapping.
+
+| Tool | Result (per subject) |
+|---|---|
+| `ts_resample` | One value per time bucket (interval and aggregate) |
+| `ts_align` | 2–4 signals on one time grid, for combining them (the METs case) |
+| `ts_coverage` | First/last day, days with data, valid days (days with at least N hours that have samples, a wear proxy) |
+| `ts_rolling` | A rolling statistic over a time window; gaps stay gaps |
+| `ts_compare_periods` | Before/after a date, weekday/weekend, or day/night, with the difference |
+| `show_chart` | A chart from the in-app chart layer (ADR-029): line, distribution, coverage or scatter; the model gets ranges, never subject keys |
+
+Results are saved like any query (**Save as signal**); the tools return which columns are subject, time and values. Times are kept **as recorded**: naive timestamps travel as wall-clock text, never converted to the API server's time zone. Frequency analysis can use `fft_approximate` where installed; anything needing Python waits for reviewed drafts (§7).
+
 ### 6. Queries that create data: derived signals
 
 Many analyses produce data, as METs does. Query SQL still only reads. When a result should become data, **`propose_save_as_signal`** asks the user to confirm saving it as a **derived signal**:
@@ -144,11 +161,12 @@ Claude stays the provider. Which other providers (ADR-026) come first depends on
 | 1 | Tool loop, registry, read and aggregate tools, steps in chat | AI-18 |
 | 2 | Propose tools with confirm cards | AI-19, A-17 |
 | 3 | Scoped role, `run_query`, result tables; **Save as signal** | AI-23, AI-24 |
+| 3a | Time-series tools and charts in chat (§5a) | AI-26 |
 | 4 | Drafts, **Submit to catalog**, settings-only variants | A-16, AI-22 |
 | 5 | Evaluation set in CI; answer provenance | AI-25 |
 | Later | Readiness and quality profile tools, Python drafts on reviewed sandboxes, more providers | AI-21, A-18, AI-17 |
 
-**Built so far (2026-11-29, branch `luciano/docker-pilot-install`):** slices 1–3.
+**Built so far (2026-11-29, branch `luciano/docker-pilot-install`):** slices 1–3 and 3a.
 
 | Piece | Where |
 |---|---|
@@ -156,6 +174,7 @@ Claude stays the provider. Which other providers (ADR-026) come first depends on
 | Scoped role and checker | `lib/sql-scope.js` |
 | Ask in SQL | `POST /projects/:id/queries` (session or API key); opt-in built-in analysis `builtin:sql` |
 | Save as signal | `lib/derived-signals.js`, `POST /projects/:id/queries/:qid/save-signal`; `derived` provenance reported by `GET /datasets/:id/signals` |
-| Chat UI | `w4h-app` `ChatAgentTurn.vue` (steps, tables, confirm cards), `PhiSafeChat.vue`; `AskSqlCard.vue` |
+| Time-series tools | `lib/ai/timeseries.js` (SQL builders), tools in `lib/ai/tools.js`; `show_chart` uses `runViz` |
+| Chat UI | `w4h-app` `ChatAgentTurn.vue` (steps, tables, confirm cards), `viz/ChatChart.vue` (charts), `PhiSafeChat.vue`; `AskSqlCard.vue` |
 
 Not yet: drafts (§7), evaluations (§8), cohort-preview and ingest-mapping actions, a derived badge in the dataset view, token-by-token streaming of the final answer.
