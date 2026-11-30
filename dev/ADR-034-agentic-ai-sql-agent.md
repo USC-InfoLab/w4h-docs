@@ -147,3 +147,15 @@ Claude stays the provider. Which other providers (ADR-026) come first depends on
 | 4 | Drafts, **Submit to catalog**, settings-only variants | A-16, AI-22 |
 | 5 | Evaluation set in CI; answer provenance | AI-25 |
 | Later | Readiness and quality profile tools, Python drafts on reviewed sandboxes, more providers | AI-21, A-18, AI-17 |
+
+**Built so far (2026-11-29, branch `luciano/docker-pilot-install`):** slices 1–3.
+
+| Piece | Where |
+|---|---|
+| Tool loop, registry, identifier check on tool outputs | `w4h-api` `lib/ai/agent.js`, `lib/ai/tools.js`; `POST /ai/chat` in the app shell (`W4H_AI_AGENT=0` turns it off) |
+| Scoped role and checker | `lib/sql-scope.js` |
+| Ask in SQL | `POST /projects/:id/queries` (session or API key); opt-in built-in analysis `builtin:sql` |
+| Save as signal | `lib/derived-signals.js`, `POST /projects/:id/queries/:qid/save-signal`; `derived` provenance reported by `GET /datasets/:id/signals` |
+| Chat UI | `w4h-app` `ChatAgentTurn.vue` (steps, tables, confirm cards), `PhiSafeChat.vue`; `AskSqlCard.vue` |
+
+Not yet: drafts (§7), evaluations (§8), cohort-preview and ingest-mapping actions, a derived badge in the dataset view, token-by-token streaming of the final answer.

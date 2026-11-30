@@ -1,6 +1,6 @@
 ---
 title: PHI-safe AI chat
-description: What PHI-safe means, which patterns are blocked, and how to try the assistant without sending identifiable data to Claude.
+description: What PHI-safe means, which patterns are blocked, how the assistant works with your project's data, and how to try it without sending identifiable data to Claude.
 card_title: AI chat
 sort_order: 8
 ---
@@ -27,6 +27,22 @@ Operators: see [HIPAA Compliance](hipaa-compliance.md). Design: [ADR-014](../dev
 
 ---
 
+## Working with your project's data
+
+Inside a project, the assistant can look things up and run queries for you ([ADR-034](../dev/ADR-034-agentic-ai-sql-agent.md)). Ask, for example, *"Average heart rate per subject per day, as a table"* or *"Compute METs per minute from calories and keep them as a signal"*.
+
+- **Steps.** While it works, a list of steps shows what it is doing: reading the project, listing signals, running a query. Open the list to see each step afterwards. It stops after 8 steps.
+- **Queries.** The assistant writes a read-only SQL `SELECT`. W4H runs it as your project's own database role, which can read **only the datasets linked to this project**, for at most 15 seconds. You see the result table (first 1,000 rows), the SQL, and a **CSV** download. **Claude does not see the rows.** It gets the column names, the row count, and for number columns the count, mean, minimum and maximum (only when there are at least 5 values). Every query is recorded and audited.
+- **Nothing changes until you confirm.** To add an analysis, run one, save a write-up as a project page or keep a result as data, the assistant shows a card. The action happens only when you press **Confirm**, using your own permissions.
+- **Keeping results as data.** **Save as signal** re-runs the query on all rows (up to 1,000,000) and stores the result as a new signal named `derived_<name>` in the dataset, with the SQL, its source tables, who saved it and whether AI wrote it. Imported data is never changed. It works like any other signal: charts, cohort comparison, other queries. Saving needs the right to add data to the dataset (the team's Admin, or a project owner on that team).
+- **Tables and cards stay on this screen** for this session. They are not saved in the conversation and are not sent back to Claude. Re-ask to see them again.
+
+**Ask in SQL without the assistant.** A project Admin can add **Ask in SQL** from **Add analysis** on the Analytics tab. It runs your own `SELECT` with the same rules and offers **Save as a derived signal**. **Open as notebook** gives the same query from Python with your API key.
+
+Outside a project, the assistant can only search Help and the Contributions catalog and link to screens.
+
+---
+
 ## What “PHI-safe” means in HIPAA terms
 
 HIPAA treats **Protected Health Information (PHI)** as individually identifiable health information held by a covered entity or business associate. When that information is stored or transmitted electronically, it is **ePHI** (Security Rule, 45 CFR Part 164). Wearable research data often includes ePHI when it can be tied to a person (subject IDs, emails, GPS tracks, raw samples, query result cells).
@@ -35,7 +51,7 @@ W4H’s **PHI-safe** label means:
 
 | It does | It does not |
 |---|---|
-| Keep **raw dataset rows** and query cells out of Claude prompts (no “analyze these rows” tools) | Prove the deployment is HIPAA-compliant |
+| Keep **raw dataset rows** and query cells out of Claude prompts: its tools return shapes, counts and cohort-level numbers, and the rows go only to your screen | Prove the deployment is HIPAA-compliant |
 | **Block or ask about** outbound chat text that looks like identifiers, GPS, or raw samples | Catch every HIPAA Safe Harbor identifier (names in prose, dates of birth, full-face photos, and similar can still be typed) |
 | Apply the same filter to **every** team and role, with no setting to turn it off | Replace a **Business Associate Agreement (BAA)** with Anthropic or your cloud host |
 | Proxy Claude through the API so the **browser never holds** the Anthropic key | Treat chat transcripts as the HIPAA **audit log** |
@@ -102,13 +118,14 @@ For every message:
 
 - Route, role, team/project **names**
 - Dataset **name**, schema **column names/types**, subject **counts**, aggregate date ranges
+- For a query the assistant ran: its SQL, column names and types, row count, and per-column count/mean/min/max of number columns (5 or more values). A tool result that looks like it holds an identifier is withheld and the step says so
 - Help / docs text and your question, if it passes the scan
 - **Ingest assistant (planned):** an app-built file **profile** after PHI obscuring — headers, types, sizes, redacted preview tokens — not source identifiers or GPS tracks ([ADR-024](../dev/ADR-024-ingest-assistant.md))
 
 **Must not go to Claude**
 
 - Dataset rows, query result cells, data files, images, PDFs
-- Tools that `SELECT` or export row data into the prompt (schema/catalog only)
+- Query result rows: they go to your screen only
 
 ### Patterns the filter looks for
 
@@ -180,7 +197,7 @@ The following are **not** part of the current MVP delivery ([ADR-014](../dev/ADR
 | Capability | MVP today | Post-MVP |
 |------------|-----------|----------|
 | LLM vendor | **Claude** (Anthropic) via server proxy | OpenAI, OpenAI-compatible / on-prem ([ADR-026](../dev/ADR-026-multi-provider-llm.md)) |
-| Turn shape | Single request → single reply | Multi-step **agent tools** with PHI-safe metadata fetch ([ADR-025](../dev/ADR-025-phi-safe-agent-tools.md)) |
+| Turn shape | Multi-step **agent tools** inside a project: lookups, scoped read-only queries, confirm cards ([ADR-034](../dev/ADR-034-agentic-ai-sql-agent.md)) | Drafts of new contributions from a query, evaluation set, readiness and data-quality tools |
 | Ingest assistant | Planned: app builds obscured profile → chat → you confirm → `csv-batch` ([ADR-024](../dev/ADR-024-ingest-assistant.md)) | Richer agent UX; still no LLM filesystem access |
 
 Streaming replies are part of the MVP chat ([AI-01a](../dev/mvp.md)).
