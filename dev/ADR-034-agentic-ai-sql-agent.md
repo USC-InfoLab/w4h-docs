@@ -14,6 +14,7 @@ updated_at: 2026-11-29T00:00:00.000Z
 - [Agentic AI roadmap](agentic-ai-roadmap.md).
 
 **Amends:** ADR-023 (the "no free SQL" rule becomes "no SQL with the API's privileges", §5), ADR-025 §3 (SQL moves from *never registered* to a scoped tool), and the `w4h-api` AGENTS.md hard boundary, once §5 is built.  
+**Amended by:** [ADR-035](ADR-035-signal-provenance-registry.md) (derived signals start project-only, carry a measure; catalog first by measure).  
 **Relates to:** ADR-014 (PHI-safe chat), ADR-018 (catalog), ADR-019 (summaries), ADR-022 (runs), ADR-026 (providers), ADR-027 (project membership), ADR-029 (charts), ADR-030 (report drafts), ADR-033 (REDCap), MVP §13.4, A-16–A-18, D-04/D-05.
 
 ---
@@ -108,6 +109,8 @@ Each tool reads the signal's GeoMTS mapping (subject, time, values, cadence) and
 Results are saved like any query (**Save as signal**); the tools return which columns are subject, time and values. Times are kept **as recorded**: naive timestamps travel as wall-clock text, never converted to the API server's time zone. Frequency analysis can use `fft_approximate` where installed; anything needing Python waits for reviewed drafts (§7).
 
 ### 6. Queries that create data: derived signals
+
+> Amended by [ADR-035](ADR-035-signal-provenance-registry.md): a saved result is recorded in the signal provenance registry, starts **visible to its project only** and unreviewed, and is shared with the dataset only after a project member validates it.
 
 Many analyses produce data, as METs does. Query SQL still only reads. When a result should become data, **`propose_save_as_signal`** asks the user to confirm saving it as a **derived signal**:
 

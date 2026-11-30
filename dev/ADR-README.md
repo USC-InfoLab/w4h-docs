@@ -44,6 +44,7 @@ This directory contains ADRs for the W4H wearables toolkit. Each file captures t
 | [ADR-032](ADR-032-project-analyses-add-extend-export.md) | Project analyses: add what you use, producers, duplicate & customize, notebook export, AI-drafted statistics (amends ADR-019, ADR-022) | Draft |
 | [ADR-033](ADR-033-redcap-connection.md) | REDCap connection: any instance, mapped fields, sync into a dataset; write-back later (amends ADR-009) | Draft |
 | [ADR-034](ADR-034-agentic-ai-sql-agent.md) | Agentic AI: tool loop, SQL agent on a scoped database role (replaces "no free SQL"), derived signals, drafted contributions (consolidates ADR-025, the agentic proposal, ADR-032 §3/§4/§7) | Accepted |
+| [ADR-035](ADR-035-signal-provenance-registry.md) | Signal provenance registry: producer, measure and review status per signal; saved query results project-only until validated and shared; catalog first by measure (amends ADR-034 §6) | Accepted |
 
 ## What is an ADR?
 
