@@ -19,19 +19,28 @@ The container relay in `w4h-docker/mail-relay/` follows the same contract (`READ
 | What was sent (metadata only) | **Log** tab: time, tester id, outcome, recipient count and domains | W4H team. No subjects, bodies or addresses. |
 | One tester's token | That tester's kit `.env` (`W4H_MAIL_RELAY_TOKEN`) | That tester's computer |
 
-## One-time setup (about 15 minutes)
+## Build a new relay (one-time, about 15 minutes)
+
+Use this only to build a **new** relay from scratch, for example if you outgrow the pilot one. The pilot relay already exists and its address is in every kit: to change its code, go to *Updating the code later* below and the README in `w4h-api/apps-script/mail-relay/`, which binds clasp to the existing relay.
 
 1. Sign in to the **W4H Gmail account** and create a Google Sheet named *W4H mail relay*.
-2. **Extensions → Apps Script.** In **Project Settings**, copy the **Script ID**. Then push the code from `w4h-api/apps-script/mail-relay/` with clasp (its README: `clasp login`, `.clasp.json` with that Script ID, `clasp push -f`). Without clasp, paste `Code.gs` and `appsscript.json` from that folder (tick *Show "appsscript.json" manifest file in editor* first). Save.
+2. **Extensions → Apps Script.** In **Project Settings**, copy the **Script ID**. Then push the code from `w4h-api/apps-script/mail-relay/` with clasp: sign in to clasp as the same W4H Gmail account, copy `.clasp.json.example` to `.clasp.json` with that Script ID, and run `clasp push -f`. A new script has nothing to lose, so the README's drift check and rehearsal do not apply yet. Without clasp, paste `Code.gs` and `appsscript.json` from that folder (tick *Show "appsscript.json" manifest file in editor* first). Save.
 3. Reload the Sheet. A **W4H relay** menu appears. Choose **Set up sheets** and approve the permissions: send email as you, edit this spreadsheet, show dialogs. This creates the **Testers**, **Allowed** (with `usc.edu`) and **Log** tabs.
-4. In Apps Script: **Deploy → New deployment → Web app**. *Execute as:* **Me**. *Who has access:* **Anyone**. Deploy, and copy the **Web app URL** (ends in `/exec`). That is `W4H_MAIL_RELAY_URL` for every kit.
+4. In Apps Script: **Deploy → New deployment → Web app**. Do this once, for the new relay only. *Execute as:* **Me**. *Who has access:* **Anyone**. Deploy, and copy the **Web app URL** (ends in `/exec`). That is `W4H_MAIL_RELAY_URL` for every kit.
 
    *Anyone* means anyone can reach the URL, but every request needs a valid tester token.
 5. Add the W4H team mailboxes that installs send to on their own, as single addresses on **Allowed**: usage logs (`TELEMETRY_TO`) and **Report an issue** (`HELP_EMAIL`). Kits carry both addresses in their `.env`.
 
-**Updating the code later:** follow *Ship a change* in `w4h-api/apps-script/mail-relay/README.md`: `clasp push -f`, then `clasp update-deployment <AKfyc… ID from the kit URL>`. This keeps the same URL. In the web editor, the same is **Deploy → Manage deployments →** edit the deployment **→ Version: New version**.
+**Updating the code later:** follow *Ship a change* in `w4h-api/apps-script/mail-relay/README.md`. In short: check that nobody edited the live script in the web editor, rehearse on a copy of the Sheet, then `clasp push -f` and `clasp update-deployment <AKfyc… ID from the kit URL>`. This keeps the same URL. In the web editor, the same is **Deploy → Manage deployments →** edit the deployment **→ Version: New version**.
 
-**Never make a new deployment of the live script.** `clasp create-deployment`, `clasp deploy` (an alias of `create-deployment` in clasp 3) and **Deploy → New deployment** all create a new URL. Every kit sent out keeps the old one, so its email stops. Before the first clasp push, `clasp list-deployments` must show the ID that is in the kits' URL. A `GET` on the URL answers `version` (the script's `RELAY_VERSION`), which shows the code it serves.
+**Never create or remove a deployment of the live relay.**
+
+- A new deployment (`clasp create-deployment`, `clasp deploy`, **Deploy → New deployment**) adds a second URL. The kits keep calling the old deployment, which stays on the version it had. Their email keeps working but never gets the change.
+- Removing a deployment ends its URL: `clasp delete-deployment` (alias `clasp undeploy`, also with `--all`) and **Deploy → Manage deployments → Archive**. So does deleting the Sheet or its script. Every kit sent out then loses its email until it gets a new `.env`. Do not "clean up" old deployments.
+
+Before the first clasp push, `clasp list-deployments` must show the ID that is in the kits' URL. A `GET` on the URL answers `version` (the script's `RELAY_VERSION`), which shows the code it serves.
+
+**Rolling back:** `clasp update-deployment <AKfyc… ID> -V <previous version number> --description "w4h-api@<sha of that version>"`. Find the number with `clasp list-versions`. The URL stays the same. Details are in the README's *Roll back*.
 
 ## Add a tester
 
@@ -64,7 +73,7 @@ Invitations still open only on the tester's own computer, because the pilot app 
 |---|---|
 | A tester's emails don't arrive | **Log** tab: `rejected_403` means the recipient isn't allowed; `rate_limited` means a daily limit; `unauthorized` means a wrong or revoked token in their `.env`. |
 | `send_error` in **Log** | Gmail refused the send. Usually the daily quota. Look at **Executions** in Apps Script. |
-| Every install fails after a code change | A **new deployment** was made (for example `clasp deploy` or `create-deployment`) instead of updating the original one, so the URL changed. Run `clasp update-deployment <original ID>` with the new code; kits need no change. |
+| Every install fails right after a code change | The update itself broke the relay: a bug in the new version, a new permission that waits for the owner to approve it, or an update made from another Google account. `curl` the kit URL (it should answer JSON with `version`) and check **Executions** in Apps Script. Then **roll back** to the previous version: `clasp update-deployment <AKfyc… ID from the kit URL> -V <previous version number> --description "w4h-api@<sha of that version>"`. The URL stays the same and kits need no change. Fix the code, then ship again. |
 | A tester wants their own mail server | **Profile → Email → Use your own mail server instead**. The relay is then unused on that install. **Switch back to W4H mail** returns to it. |
 
 The **Log** tab grows by one row per email. Delete old rows from time to time.
