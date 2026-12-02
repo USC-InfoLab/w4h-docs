@@ -90,7 +90,7 @@ Built 2026-11-29: `POST /config/install-credentials/reveal` and `/reset-super-ad
 
 Email works on first start with no setup by the tester:
 
-- **The W4H team runs a mail relay.** The default is a free **Google Apps Script** web app inside the W4H Gmail account (`w4h-docker/mail-relay/apps-script/`). It sends as that account, so no Gmail password is stored anywhere. A container version (`w4h-docker/mail-relay/`) has the same contract, for when the pilot outgrows Gmail's limit.
+- **The W4H team runs a mail relay.** The default is a free **Google Apps Script** web app inside the W4H Gmail account (`w4h-api/apps-script/mail-relay/`, updated with clasp without changing its URL). It sends as that account, so no Gmail password is stored anywhere. A container version (`w4h-docker/mail-relay/`) has the same contract, for when the pilot outgrows Gmail's limit.
 - **The relay holds the rules, in a Google Sheet the team edits.**
   - It always sends **from** the W4H address.
   - It only sends **to** allowed domains or addresses. The **Allowed** tab starts with `usc.edu`, and each tester can have extra addresses.
