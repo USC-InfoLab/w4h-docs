@@ -13,7 +13,7 @@ This is the build checklist for [ADR-031](ADR-031-builtin-database-install-mode.
 
 Docker's documentation doesn't settle these points, so test them with a throwaway public artifact before building the rest:
 
-- [ ] A machine with **no Docker login** can run `docker compose -p w4h -f oci://docker.io/<docker-account>/w4h:test up -d --pull always`.
+- [ ] A machine with **no Docker login** can run `docker compose -p w4h -f oci://docker.io/<docker-account>/w4h:test up -d --pull always`. Until this is proven, pilot kits ship an image file instead (`docker load`, then `docker compose -f docker-compose.pilot.yml up -d --wait`; see `w4h-docker/PILOT.md`).
 - [ ] Moving the `test` tag to a new release is picked up, rather than Compose reusing its cached copy of the file. If it is cached, the wrapper resolves the tag's digest and runs that.
 - [ ] Find which confirmation prompts appear on `up`, and whether they can be skipped. If they can't, the install guide shows them.
 - [ ] Find the minimum Docker Desktop version, and have the guide state it.
