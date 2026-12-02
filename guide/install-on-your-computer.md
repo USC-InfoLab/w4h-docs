@@ -1,15 +1,15 @@
 ---
 title: Install W4H on your computer
-description: For pilot testers. Install W4H with one command from the kit the W4H team sent you, sign up, and start. Email already works; there is nothing to set up.
+description: For pilot testers. Load the W4H image file and install W4H from the kit the W4H team sent you, sign up, and start. Email already works; there is nothing to set up.
 card_title: Install on your computer
 is_feature_card: false
 sort_order: 2
 updated_by: nocera@usc.edu
-updated_at: 2026-11-29T00:00:00.000Z
+updated_at: 2026-12-02T00:00:00.000Z
 ---
 
 <p class="lead">
-  W4H runs on your own computer with its own database. You install it with one command from the kit the W4H team sent you. Email, the database and the sample packages are already set up.
+  W4H runs on your own computer with its own database. You install it with two commands from the kit the W4H team sent you. Email, the database and the sample packages are already set up.
 </p>
 
 Design: [ADR-031](../dev/ADR-031-builtin-database-install-mode.md).
@@ -20,19 +20,39 @@ Design: [ADR-031](../dev/ADR-031-builtin-database-install-mode.md).
 
 - **Docker Desktop**, installed and running. Get it from docker.com. Check that your organization's licence terms allow it.
 - About **8 GB of free disk space**, plus room for your data.
-- **The kit folder** from the W4H team. It holds `docker-compose.pilot.yml` and a hidden `.env` file made for you. Keep them together, and don't share the `.env`: it lets your installation send email through W4H.
+- **The kit** from the W4H team:
+  - the **kit folder**, with `docker-compose.pilot.yml` and a hidden `.env` file made for you. Keep them together, and don't share the `.env`: it lets your installation send email through W4H.
+  - the **W4H image file**, named like `w4h-pilot-2026-12-02-amd64.tar.gz` (about 1.2 GB), and its SHA-256 checksum. Put it in the kit folder.
+- The image file is built for Intel and AMD processors (`amd64`). On a Mac with Apple silicon (M1 or later), ask the W4H team before you install.
 
 ## Install
 
 1. Open a terminal (macOS: **Terminal**; Windows: **PowerShell**) in the kit folder.
-2. Run:
+2. Check that the image file arrived intact. Use the file name you received:
+
+   ```
+   shasum -a 256 w4h-pilot-2026-12-02-amd64.tar.gz                 # macOS
+   Get-FileHash w4h-pilot-2026-12-02-amd64.tar.gz -Algorithm SHA256  # Windows PowerShell
+   ```
+
+   The long code it prints must match the checksum the W4H team sent. If it doesn't, download the file again.
+3. Load W4H into Docker. This takes about a minute:
+
+   ```
+   docker load -i w4h-pilot-2026-12-02-amd64.tar.gz
+   ```
+
+   It ends with three lines starting `Loaded image: w4h-db:pilot`, `w4h-api:pilot` and `w4h-app:pilot`.
+4. Start W4H:
 
    ```
    docker compose -f docker-compose.pilot.yml up -d --wait
    ```
 
-   The first time takes a few minutes while Docker downloads W4H.
-3. Open **http://127.0.0.1:5180** in your browser.
+   It is ready when the command returns. The first start takes a few minutes while the database is created.
+5. Open **http://127.0.0.1:5180** in your browser.
+
+If step 4 says `pull access denied for w4h-db` (or `w4h-api`, `w4h-app`), the images are not loaded yet: run step 3, then step 4 again.
 
 ## First sign-up
 
@@ -51,11 +71,14 @@ Email already works through the W4H mail service. It sends invitations, sign-in 
 
 ## Updating
 
-When the W4H team announces a new version, run the same command again in the kit folder:
+When the W4H team sends a new image file, check it and load it as in steps 2 and 3 of *Install*, then start W4H again in the kit folder:
 
 ```
+docker load -i w4h-pilot-<new version>-amd64.tar.gz
 docker compose -f docker-compose.pilot.yml up -d --wait
 ```
+
+Starting without loading the new file keeps the version you have.
 
 Your data, accounts, API keys and mail settings are kept. W4H backs up the database before every update and keeps the last five backups. If an update fails, the new version doesn't start and your data is untouched: contact the W4H team.
 
