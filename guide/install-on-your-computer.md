@@ -9,7 +9,7 @@ updated_at: 2026-12-02T00:00:00.000Z
 ---
 
 <p class="lead">
-  W4H runs on your own computer with its own database. You install it with two commands from the kit the W4H team sent you. Email, the database and the sample packages are already set up.
+  W4H runs on your own computer with its own database. You install it from the kit the W4H team sent you: check the image file, load it into Docker, and start W4H. Email, the database and the sample packages are already set up.
 </p>
 
 Design: [ADR-031](../dev/ADR-031-builtin-database-install-mode.md).
@@ -28,31 +28,53 @@ Design: [ADR-031](../dev/ADR-031-builtin-database-install-mode.md).
 ## Install
 
 1. Open a terminal (macOS: **Terminal**; Windows: **PowerShell**) in the kit folder.
-2. Check that the image file arrived intact. Use the file name you received:
+2. Check that the hidden `.env` file is there. It is what makes email work, and W4H reads part of it only on the very first start.
+
+   macOS:
 
    ```
-   shasum -a 256 w4h-pilot-2026-12-02-amd64.tar.gz                 # macOS
-   Get-FileHash w4h-pilot-2026-12-02-amd64.tar.gz -Algorithm SHA256  # Windows PowerShell
+   ls -a
    ```
 
-   The long code it prints must match the checksum the W4H team sent. If it doesn't, download the file again.
-3. Load W4H into Docker. This takes about a minute:
+   Windows PowerShell:
+
+   ```
+   Get-ChildItem -Force
+   ```
+
+   The list must show `.env` (not `env` or `.env.txt`) next to `docker-compose.pilot.yml`. If it doesn't, ask the W4H team before you go on.
+3. Check that the image file arrived intact. Use the file name you received.
+
+   macOS:
+
+   ```
+   shasum -a 256 w4h-pilot-2026-12-02-amd64.tar.gz
+   ```
+
+   Windows PowerShell:
+
+   ```
+   (Get-FileHash .\w4h-pilot-2026-12-02-amd64.tar.gz -Algorithm SHA256).Hash
+   ```
+
+   The long code it prints must match the checksum the W4H team sent. Upper or lower case doesn't matter. If it doesn't match, download the file again.
+4. Load W4H into Docker. This takes about a minute:
 
    ```
    docker load -i w4h-pilot-2026-12-02-amd64.tar.gz
    ```
 
    It ends with three lines starting `Loaded image: w4h-db:pilot`, `w4h-api:pilot` and `w4h-app:pilot`.
-4. Start W4H:
+5. Start W4H:
 
    ```
    docker compose -f docker-compose.pilot.yml up -d --wait
    ```
 
    It is ready when the command returns. The first start takes a few minutes while the database is created.
-5. Open **http://127.0.0.1:5180** in your browser.
+6. Open **http://127.0.0.1:5180** in your browser.
 
-If step 4 says `pull access denied for w4h-db` (or `w4h-api`, `w4h-app`), the images are not loaded yet: run step 3, then step 4 again.
+If step 5 says `pull access denied for w4h-db` (or `w4h-api`, `w4h-app`), the images are not loaded yet: run step 4, then step 5 again.
 
 ## First sign-up
 
@@ -71,14 +93,16 @@ Email already works through the W4H mail service. It sends invitations, sign-in 
 
 ## Updating
 
-When the W4H team sends a new image file, check it and load it as in steps 2 and 3 of *Install*, then start W4H again in the kit folder:
+When the W4H team sends a new image file, put it in the kit folder, check it as in step 3 of *Install*, then load it and start W4H again:
 
 ```
 docker load -i w4h-pilot-<new version>-amd64.tar.gz
 docker compose -f docker-compose.pilot.yml up -d --wait
 ```
 
-Starting without loading the new file keeps the version you have.
+`docker load` may first say that the image already exists and that it renames the old one. That is normal. Starting without loading the new file keeps the version you have.
+
+After the update works, free the space the old version used: delete the old image file, and run `docker image prune` (answer `y`). It removes only images that no longer have a name.
 
 Your data, accounts, API keys and mail settings are kept. W4H backs up the database before every update and keeps the last five backups. If an update fails, the new version doesn't start and your data is untouched: contact the W4H team.
 

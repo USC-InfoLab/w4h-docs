@@ -5,7 +5,7 @@ card_title: Pilot tasks
 is_feature_card: false
 sort_order: 3
 updated_by: nocera@usc.edu
-updated_at: 2026-11-29T00:00:00.000Z
+updated_at: 2026-12-02T00:00:00.000Z
 ---
 
 <p class="lead">
@@ -19,7 +19,7 @@ Install W4H before your session: see [Install W4H on your computer](install-on-y
 ---
 
 **T1. Install W4H and create your account.**  
-Use the kit folder you received. You're done when you're signed in and have saved your recovery record.
+Use the kit folder and the image file you received. You're done when you're signed in and have saved your recovery record.
 
 **T2. Create a project for a new study, with an empty dataset in it.**
 
