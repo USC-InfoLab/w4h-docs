@@ -58,6 +58,29 @@ HIPAA requires audit logs to be retained for a minimum of **6 years** from the d
   <strong>Tip:</strong> To prevent accidental deletion, consider granting the API database user <code>INSERT</code> on <code>w4h.audit_log</code> but <em>not</em> <code>DELETE</code> or <code>TRUNCATE</code>.
 </div>
 
+### Who can see the audit log
+
+- **Super admin:** the whole log, in the Platform Admin shell (**Audit log**).
+- **Team admin:** each of the team's projects, in the project's **Audit** tab → **Audit log**.
+- **Project Admin:** no raw log. They generate an **IRB access report** instead (below).
+- **User:** neither.
+
+### IRB access report
+
+For IRB continuing review or an audit request, a project Admin opens the project and selects the **Audit** tab → **IRB access report**, picks a period (up to 6 years) and selects **Generate report**.
+
+The report lists:
+
+- The project, its IRB protocol number and approval expiry (set in **Project settings**), the period and who generated it.
+- **People:** current members, the team's admins, and anyone else who accessed the study's data in the period, with how many times they accessed or changed data, first and last access, which datasets, and whether through the app or a personal API key.
+- **Datasets in scope:** every dataset linked to the project, now or earlier.
+- **Access changes:** members added or removed, role changes, datasets linked or unlinked, shares.
+- **Denied or failed attempts**, **data changes** (imports and derived data) and a count of other project activity.
+
+It shows no IP addresses or event details, and nothing from other projects or teams. Access to a linked dataset is included even when it ran from another project, so the report covers every audited access to the study's data. Opening dataset pages and summaries is not audited, so it is not counted.
+
+**Download CSV** gives one row per event for the IRB's records. **Print or save as PDF** prints the on-screen report. Times are in UTC. Generating and downloading the report are themselves recorded in the audit log.
+
 ---
 
 ## Authentication Controls (§164.312(d))

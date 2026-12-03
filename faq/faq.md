@@ -2,7 +2,7 @@
 title: Frequently Asked Questions
 description: Common questions and answers
 updated_by: nocera@usc.edu
-updated_at: 2026-07-22T00:00:00.000Z
+updated_at: 2026-12-01T00:00:00.000Z
 ---
 
 ## How do I get an account?
@@ -15,18 +15,22 @@ Open your project → **Project analytics** → *Explore signals*. It works for 
 
 ## Does the EmbracePlus importer load the raw sensor data?
 
-No. The **EmbracePlus CSV file importer** loads only Empatica's **per-minute digital biomarkers**. It skips the raw Avro files. An Empatica Cloud export holds both, described in Empatica's [Data Access documentation](https://manuals.empatica.com/ehmp/careportal/data_access/v2.7/en.pdf){target="_blank"} (PRS-0000205 REV19.0, July 2024):
+Partly. The **Empatica EmbracePlus** importer loads Empatica's **per-minute digital biomarkers** and **reports**, and, if you tick **Also load Raw sensor recordings (Avro)** when you drop the files, the **slow raw streams**. It does not load the fast raw signals (pulse wave, accelerometer, gyroscope). An Empatica Cloud export is described in Empatica's [Data Access documentation](https://manuals.empatica.com/ehmp/careportal/data_access/v2.7/en.pdf){target="_blank"} (PRS-0000205 REV19.0, July 2024):
 
-| | Per-minute biomarkers (loaded) | Raw data (not loaded) |
-|---|---|---|
-| Folder | `digital_biomarkers/aggregated_per_minute/` | `digital_biomarkers/raw_data/` |
-| Format | One CSV per biomarker, one row per minute | Avro, a new file about every 30 minutes or after a gap such as charging |
-| Content | Values computed by Empatica's algorithms, e.g. pulse rate, pulse rate variability, respiratory rate, SpO2, EDA, temperature, steps, activity, METs, sleep, wearing detection, gait | Sensor streams: accelerometer, gyroscope, EDA, temperature, blood volume pulse, steps, systolic peaks, tags |
-| Rate | 1 minute | Each sensor's sampling rate is stored inside the Avro file |
+| | Per-minute biomarkers | Reports | Raw recordings (Avro) |
+|---|---|---|---|
+| Folder | `digital_biomarkers/aggregated_per_minute/` in each participant's day folder | `reports/<type>/weekly/` (6-minute walk test: `daily/`) for the site | `raw_data/v6/` in each participant's day folder |
+| Format | One CSV per biomarker, one row per minute | One CSV per report and week, one row per participant per day (or per event) | Avro (a compressed data format), a new file about every 30 minutes or after a gap such as charging |
+| Content | Pulse rate, PRV, respiratory rate, SpO2, EDA, temperature, steps, activity, METs, sleep, wearing detection, gait | Wear time and monitoring status, sleep, daily activity, daily ranges of pulse rate, PRV, EDA, temperature and SpO2, gait, detected seizures and autonomic arousal, 6-minute walk test | Accelerometer, gyroscope, blood volume pulse, EDA, temperature, steps, systolic peaks (heartbeat times), tags (button presses) |
+| Loaded by W4H | All | All | EDA, temperature, steps, heartbeat times (with the interval between beats) and tags. **Not** blood volume pulse, accelerometer or gyroscope |
 
 A minute with no valid value keeps its row, and `missing_value_reason` says why, for example `device_not_recording` or `device_not_worn_correctly`.
 
-Per-minute data covers wear, activity and heart-rate analysis across a cohort. Work that needs the raw streams, such as running your own peak detection on blood volume pulse or your own gait algorithm on the accelerometer, needs an Avro importer. None exists yet. Which biomarkers and raw sensors your export contains depends on your Empatica study configuration.
+**Why the fast raw signals are not loaded.** The rate is stored in each Avro file. Typical rates are 64 Hz for the accelerometer and blood volume pulse, so each of those is about 5.5 million values per participant per day, roughly half a gigabyte in the database. A 20-person, 4-week study would need hundreds of gigabytes and days of loading. The importer counts these samples and says how many it left out. Running your own peak detection on blood volume pulse, or your own gait algorithm on the accelerometer, still needs the Avro files themselves.
+
+**Size of a load.** In the app one load is at most 1 GB (200 MB per file). If the raw files would push a drop over that, the dialog leaves them out and says so: drop fewer participants or days at a time, or use the importer's command line.
+
+Which biomarkers, reports and raw sensors your export contains depends on your Empatica study configuration.
 
 ## What is W4H?
 

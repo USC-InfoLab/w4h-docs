@@ -85,8 +85,8 @@ IRB and compliance reports (H-09) filter by dataset/project/user across both met
 | Role | Raw audit log browse / export | IRB access report (H-09) |
 |---|---|---|
 | Super admin | All teams / trials; export allowed | Platform-wide reports |
-| Team admin | Own team entries only | Team datasets / projects (primary surface: **Team admin home**, not Platform Admin shell) |
-| Project `owner` | No raw browse | **Own project only** from project workspace |
+| Team admin | Own team entries, per project: the project's **Audit** tab → **Audit log** | Each team project from the project workspace; team-wide reports on **Team admin home** (H-09a, not built). Not the Platform Admin shell |
+| Project `owner` | No raw browse | **Own project only**: the project's **Audit** tab → **IRB access report** |
 | Project `editor` / `viewer` / API-key-only caller | No | No |
 
 ### Operator UI surfaces (MVP)
@@ -150,3 +150,4 @@ Homes are **snapshots and entry points**, not full log tables. Dedicated pages h
 | 2026-07-20 | Implementation started: `GET /config/admin-home` snapshot + Platform Admin home UI; stub audit/usage pages (still 🚧 for full ledger/viewer). |
 | 2026-07-20 | Super admin audit log viewer: `GET /config/audit-log` with filters, pagination, CSV export; `audit.view` / `audit.export` self-logging; shared `lib/utils/audit.js`. |
 | 2026-07-22 | Usage surface renamed to `/admin/usage` (SC-CTSI study metrics, MVP D-19*); clarified identified local usage vs anonymous telemetry vs HIPAA audit. |
+| 2026-12-02 | Built the project IRB access report (H-09b) at `GET /projects/:id/irb-report` and the project workspace **Audit** tab; raw per-project log for the team admin only (project owners lost raw access). Audit rows now record `details.auth_via`. |

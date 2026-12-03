@@ -63,6 +63,21 @@ ADR-015 frames the `notebooks` service as "not managed infrastructure the platfo
 
 `run.sh` stays the trigger for **Python/CLI importers** (subprocess). SQL jobs (`kind: sql`, `runnable = true`) use the **same** `POST /contributions/:slug/run` route with body `{ dataset_id }`; `contribution-runner.js` calls `runSqlContribution()` in-process instead of spawning `run.sh`. Notebooks may also call `POST /datasets/:id/contributions/:slug/sql` directly for a sync result — same engine, not a separate execute model. Do not collapse importer subprocess logic with SQL bind/execute, but do not invent a third in-app run surface either.
 
+### 8. Select importer suggests; the importer decides (2026-12-02)
+
+People know their files, not the device generation (Empatica E4 vs EmbracePlus), so **Select importer…** suggests the importer from the dropped files:
+
+- Each file importer declares its own patterns on the `files` input in `contribution.yaml`: `detect` (file names such as `ACC.csv`, folders such as `participant_data/`, or globs such as `*_eda.csv`), `detect_headers` (column sets such as `Id,ActivityDate`), and `keywords` (words in a dataset name, such as `embrace`). `w4h-app` `src/utils/importerDetect.js` matches files against every importer's declaration. The app holds no device knowledge, so a new importer needs no app change.
+- **Files first.** The dialog opens on the drop zone. The importer list and sample packages sit behind **Choose the importer yourself** / **Load a sample package instead**, and the list appears on its own only when nothing matched. After a drop the drop zone gives way to a summary: the importer (with **Change**), how many files load, and how many will not and why, then **Load**.
+- **Large optional files are a choice.** `optional_files` (for example EmbracePlus raw Avro) are listed with their size and a checkbox, ticked only when the load fits the 1 GB upload limit.
+- **Skipped files are explained, not just counted.** Each importer describes what it skips (`ignored_files`: match, label, why; `outside_include`), for example raw Avro recordings: "The full-speed signals straight from the watch… Loading the raw recordings is not available yet."
+- Only names and each CSV's header line are read, in the browser. Nothing is uploaded until **Load**.
+- An empty dataset starts on **Choose the importer for your files…** unless it was loaded before or its name contains a declared keyword. It does not default to the first importer alphabetically.
+- One clear match switches the importer and says so (with a button to go back). A tie asks the person to choose. No match leaves the choice alone and warns.
+- **The importer is the safety net.** Each file importer refuses, in `plan`, files that match none of its known shapes (`mapping.check_recognized`): if no file is recognized, it stops with "None of these files look like … files … Nothing was loaded"; if only some are, it warns and lists them. `W4H_ALLOW_UNRECOGNIZED=1` overrides this on the command line. Each importer tests that its own fixtures pass, that other devices' files are refused, and that its `detect` / `detect_headers` patterns match its fixtures.
+
+Uploading files to let every importer try them was rejected: it uploads before a choice is made and moves possibly identifiable files around for nothing.
+
 ## Consequences
 
 **Positive:**
@@ -86,6 +101,7 @@ ADR-015 frames the `notebooks` service as "not managed infrastructure the platfo
 
 | Date | Change |
 |---|---|
+| 2026-12-02 | §8: **Select importer…** suggests the importer from file names and header lines declared in each importer's `contribution.yaml` (`detect`, `detect_headers`, `keywords`); empty datasets no longer default to the first importer; importers refuse files that match none of their shapes. The dialog is files-first and explains skipped files (`ignored_files`). A failed or cancelled run no longer counts as a dataset's last importer. Importer titles now name the device and source ("Empatica E4 — …", "Empatica EmbracePlus — …"). |
 | 2026-11-04 | Empty datasets use **Select importer…**. The picker groups **Your files** (button loads the bundled example; the export itself is the notebook or `--data-dir`) and **Sample package** (button copies that sample). Loaded datasets keep **Run import…**. |
 | 2026-08-25 | First-load **Run import…** is a copy into the selected catalog row’s schema, not a full update of a sibling that already has the sample. Hide **Update**/**Full** on empty targets; **Link … instead** is the primary action. Unlinking an **empty** catalog row archives it so it does not linger under Add existing; unlinking a **loaded** row keeps it re-linkable. |
 | 2026-08-25 | **Run import…** moved into the **Dataset overview** pane. First load shows a **Sample / importer** picker (Fitbit vs ICDE); re-runs on loaded datasets infer the prior importer from the dataset name when possible. **Full** default on empty datasets; **Update** on loaded. Renamed **Full re-import** → **Full**. Seeded ICDE importer as `runnable`. |

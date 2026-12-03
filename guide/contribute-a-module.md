@@ -30,7 +30,39 @@ Two test lanes:
 1. **Automated** — `pytest` against in-repo fixtures. No network.
 2. **Live** — `./run.sh import` / in-app Run. Prefers sibling sample files; falls back to the same fixtures if that repo is not checked out.
 
-`inputs` is the form contract. Today in-app Run injects `dataset_id` as `W4H_DATASET_ID`. A `files` input is what makes **Select importer** offer a drop zone. Optional fields on that input are the dialog copy (`summary`, `note` with `{dataset}`, `drop_label`, `files_button`, `folder_button`), `accept` (`csv`, `zip`), and, when a dump mixes other files in, `include` (path segment to keep), `detect` (path segment that selects this importer), `ignored`, and `empty`. A `zip` in `accept` is stored as-is; that importer opens it. The dialog reads the sibling `contribution.yaml`. It does not hard-code device instructions.
+`inputs` is the form contract. Today in-app Run injects `dataset_id` as `W4H_DATASET_ID`. A `files` input is what makes **Select importer** offer a drop zone. Optional fields on that input are the dialog copy (`summary`, `note` with `{dataset}`, `drop_label`, `files_button`, `folder_button`), `accept` (`csv`, `zip`), and, when a dump mixes other files in, `include` (path segment to keep), `ignored`, and `empty`. A `zip` in `accept` is stored as-is; that importer opens it. The dialog reads the sibling `contribution.yaml`. It does not hard-code device instructions.
+
+### Let Select importer suggest your importer
+
+People drop their files before they know which importer to pick. Declare what your files look like on the `files` input, and the dialog suggests your importer when the files match:
+
+```yaml
+    keywords: [embrace, embraceplus]          # words in a dataset name
+    detect:
+      - participant_data/                     # a folder anywhere in the path
+      - ACC.csv                               # an exact file name (any case)
+      - "*_eda.csv"                           # a file-name pattern
+    detect_headers:
+      - timestamp_iso,participant_full_id     # all of these columns in the header line
+```
+
+The dialog reads only file names and each CSV's header line, in the browser. Keep the patterns specific to your device, so they do not also match another importer's files.
+
+After a drop, the dialog lists what will load and what will not. Explain the files you skip in words a researcher understands, not just their extension:
+
+```yaml
+    ignored_files:
+      - match: ["*.avro", raw_data/]
+        label: Raw sensor recordings (Avro)
+        why: The full-speed signals straight from the watch. This importer loads the per-minute values. Loading the raw recordings is not available yet.
+    outside_include: Only the per-minute biomarker files (under aggregated_per_minute) are loaded.
+```
+
+`outside_include` explains CSVs skipped because they are outside your `include` folder.
+
+Files that are useful but large (such as raw Avro recordings) can be `optional_files`, with the same `match`, `label` and `why`. They are kept apart from the other files and shown with their total size and a **Also load …** checkbox, ticked only when the whole load fits in one upload (1 GB). Add their extension to `accept`. Files no rule covers are grouped by extension (".avro files: this importer reads only .csv and .zip files").
+
+**Your importer must still check the files itself.** A suggestion can be wrong, and people can pick any importer. In `plan`, refuse files that match none of your known shapes: if none is recognized, stop with a message that names what was expected and says nothing was loaded; if only some are, warn and list them. Add tests that your own fixtures pass, that another device's files are refused, and that your `detect` / `detect_headers` patterns match your fixtures. The four `*-csv-file-importer` repos have this as `mapping.check_recognized` and `tests/test_recognized.py`.
 
 See `contribution.yaml` in the sibling **w4h-fitbit-csv-file-importer** repo.
 

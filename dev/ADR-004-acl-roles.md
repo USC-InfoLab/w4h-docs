@@ -118,7 +118,7 @@ Session `search_path` / DB role must follow the **active team context** for the 
 - Link datasets to projects (owned and inbound-shared — see ADR-012)
 - Add/remove members within that team; set **team membership role** on that team
 - Push dataset shares to other teams; approve incoming share requests for their datasets
-- View that team's audit log entries (scoped; **not** via Platform Admin shell)
+- View that team's audit log entries per project, in the project workspace (**Audit** tab; **not** via Platform Admin shell)
 - View team-scoped **Usage** study metrics (MVP D-19; same layout as Super admin, filtered)
 - Generate **IRB access reports** for that team's datasets/projects (ADR-011 / H-09a)
 - Cannot exercise Team admin powers on other teams where they are only `member`
