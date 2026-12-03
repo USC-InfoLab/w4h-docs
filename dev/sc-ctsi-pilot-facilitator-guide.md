@@ -129,8 +129,9 @@ The participant sees only the goal ([task cards](../guide/sc-ctsi-pilot-tasks.md
 | The page doesn't open at 127.0.0.1:5180 | Is Docker Desktop running? Re-run the command in the kit folder and wait until it finishes. |
 | `docker` is not recognised | Docker Desktop isn't installed or not started. Restart the terminal after installing. |
 | `pull access denied for w4h-db` (or `w4h-api`, `w4h-app`) | The image file isn't loaded. In the kit folder, run `docker load -i <image file>`, then the `up` command again. |
-| No email sign-in code arrives | Check the relay Sheet's **Log** tab for their tester id. `unauthorized` means their `.env` token is wrong or revoked. `rate_limited` means a daily limit. Meanwhile, sign in with the password. |
-| "Daily email limit reached" | Raise their **daily_limit** in the relay Sheet, or wait until the next day. |
+| No email sign-in code arrives | Check the relay Sheet's **Log** tab for their tester id. `unauthorized` means their `.env` token is wrong or revoked. `rate_limited` means their daily limit; `gmail_quota` means the W4H account's Gmail quota for the day. Meanwhile, sign in with the password. |
+| "Daily email limit reached for this installation" | Raise their **daily_limit** in the relay Sheet, or wait until 00:00 UTC (4 pm Pacific). |
+| "The W4H relay has used up today's Gmail quota" | Every install is affected. Wait until Gmail's quota resets; check it with **W4H relay → Show today's remaining Gmail quota**. |
 | **Send to W4H team** is greyed out | `TELEMETRY_TO` is missing from their `.env`, or the mailbox isn't on the relay's **Allowed** tab. Use **Download usage** and have them send the file through their private folder instead. |
 | Sample import fails | Note the error, then retry once. If it fails again, record NC, load it yourself after the session, and file a bug. |
 | They forgot their password | Use **Sign in with email code** on the login screen. If email isn't working either, the W4H team can reset it from the kit folder with `docker compose -f docker-compose.pilot.yml exec api node bin/w4h reset-password` (break-glass: record it per the HIPAA process). |

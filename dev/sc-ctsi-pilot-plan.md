@@ -40,7 +40,7 @@ The **install id** in each usage log's header links a log to a PI. Record it in 
 For each PI, the coordinator:
 
 1. Adds the PI to the roster with a study code (for example `P01`).
-2. Issues a relay token: relay Sheet → **W4H relay → Issue token**, named with the study code, not the PI's name.
+2. Issues a relay token: relay Sheet → **W4H relay → Issue token for a tester…**, named with the study code, not the PI's name.
 3. Makes their `.env` from `w4h-docker/kit.env.example`:
    - `W4H_MAIL_RELAY_URL`: the relay's `/exec` URL.
    - `W4H_MAIL_RELAY_TOKEN`: that PI's token.

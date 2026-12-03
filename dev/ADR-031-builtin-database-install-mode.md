@@ -104,7 +104,8 @@ Email works on first start with no setup by the tester:
   - It always sends **from** the W4H address.
   - It only sends **to** allowed domains or addresses. The **Allowed** tab starts with `usc.edu`, and each tester can have extra addresses.
   - It applies a per-tester daily limit and Gmail's own (100 recipients a day for a consumer account).
-  - Its **Log** tab holds metadata only. Subjects and bodies are never logged, because sign-in codes and invitation links pass through it.
+  - Its **Log** tab holds metadata only, one row per attempt: tester, outcome, recipient count and domains, request id, and the tester's count for the day. Subjects and bodies are never logged, because sign-in codes and invitation links pass through it.
+- **A lost answer does not send an email twice.** The API sends a request id with each email and retries once after a failure that may be temporary. The relay keeps each tester's recently sent request ids and answers a repeat as sent without sending it again. The exception is a send the relay could not record, which its Log shows as `sent_unrecorded`. After a timeout, the user is told the email may still arrive.
 - **Each install gets its own token**, issued from the Sheet's **W4H relay** menu. The token can only ask the relay to send mail. Only its hash is stored, and it can be revoked per tester. The token travels in the request body, because Apps Script web apps can't read headers.
 - **The token ships in the tester's kit**, as a `.env` file next to the Compose file (`W4H_MAIL_RELAY_URL`, `W4H_MAIL_RELAY_TOKEN`). Compose reads that file on its own, so the install command doesn't change. These names differ from `SMTP_*`, so an empty value never hides saved settings.
 - **The API sends with saved SMTP settings first, then the relay, then nothing.**
