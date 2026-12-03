@@ -13,7 +13,7 @@ This is the build checklist for [ADR-031](ADR-031-builtin-database-install-mode.
 
 Docker's documentation doesn't settle these points, so test them with a throwaway public artifact before building the rest:
 
-- [ ] A machine with **no Docker login** can run `docker compose -p w4h -f oci://docker.io/<docker-account>/w4h:test up -d --pull always`.
+- [ ] A machine with **no Docker login** can run `docker compose -p w4h -f oci://docker.io/<docker-account>/w4h:test up -d --pull always`. Until this is proven, pilot kits ship an image file instead (`docker load`, then `docker compose -f docker-compose.pilot.yml up -d --wait`; see `w4h-docker/PILOT.md`).
 - [ ] Moving the `test` tag to a new release is picked up, rather than Compose reusing its cached copy of the file. If it is cached, the wrapper resolves the tag's digest and runs that.
 - [ ] Find which confirmation prompts appear on `up`, and whether they can be skipped. If they can't, the install guide shows them.
 - [ ] Find the minimum Docker Desktop version, and have the guide state it.
@@ -99,7 +99,7 @@ Docker's documentation doesn't settle these points, so test them with a throwawa
 
 - [ ] **First run** (`src/views/LoginView.vue`): on pilot installs, show only name, email, password and **Load sample data**. No database step and no built-in/external choice. External installs keep today's wizard.
 - [ ] **Gating** from `/config/status`: hide **Sign in with email code** unless `mail_configured`; hide **Request access** on pilot installs.
-- [x] **Mail relay** (ADR-031 §7): Apps Script relay in the W4H Gmail account with a Sheet for testers, allowed recipients and log (`w4h-docker/mail-relay/apps-script/`), plus a container version; API falls back to it when no SMTP is saved; **Switch back to W4H mail**; Compose passes `W4H_MAIL_RELAY_URL` / `W4H_MAIL_RELAY_TOKEN` from the kit `.env`. Set up per [the runbook](pilot-mail-relay-runbook.md) and issue one token per tester.
+- [x] **Mail relay** (ADR-031 §7): Apps Script relay in the W4H Gmail account with a Sheet for testers, allowed recipients and log (`w4h-api/apps-script/mail-relay/`, moved from `w4h-docker/mail-relay/apps-script/`), plus a container version; API falls back to it when no SMTP is saved; **Switch back to W4H mail**; Compose passes `W4H_MAIL_RELAY_URL` / `W4H_MAIL_RELAY_TOKEN` from the kit `.env`. Set up per [the runbook](pilot-mail-relay-runbook.md) and issue one token per tester.
 - [ ] **Settings** (`src/views/admin/SettingsView.vue`): **Gmail** preset with app-password help and the existing send-test action. For the install owner, **Recover credentials** behind password re-entry (built as Profile → Recovery record).
 - [x] ~~**Test session control**~~: built, then removed from the interface on 2026-11-29 (testers found it confusing; the W4H team coordinates test times). The API and table stay.
 - [ ] **Usage page** (`/admin/usage`, opened to Admins with team scope): **Download**, **Email**, and **Send to W4H team**, each after a preview (row count, columns, first rows). Email actions are disabled with a tooltip when mail is off.

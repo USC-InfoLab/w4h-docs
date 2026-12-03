@@ -2,11 +2,11 @@
 title: "ADR-031 — Built-in database install mode for single-computer pilots"
 description: Pilot testers install a ready-to-use W4H with one Docker Compose command and update with the same command. PostgreSQL 18 and every runnable package ship in public images, each machine generates its own secrets, the first person signs up as Admin, and updates back up and preserve the local database.
 updated_by: nocera@usc.edu
-updated_at: 2026-11-22T00:00:00.000Z
+updated_at: 2026-12-02T00:00:00.000Z
 ---
 
 **Status:** Draft  
-**Date:** 2026-11-13 (revised 2026-11-22; §7 revised 2026-11-29)  
+**Date:** 2026-11-13 (revised 2026-11-22; §7 revised 2026-11-29; §2 and §9 revised 2026-12-02)  
 **Amends:** [ADR-015](ADR-015-docker-deployment-packaging.md) (adds a packaged pilot install next to the external-database deployment), [ADR-028](ADR-028-platform-access-requests.md) (first-person bootstrap on pilot installs)  
 **Relates to:** ADR-004 (roles), ADR-007 (authentication), ADR-011 (audit), ADR-022 and ADR-023 (running contributions), MVP §14 (Dep-04, Dep-06–Dep-08), §6.3 (D-18, D-19, D-19f, D-31), §4.2 (U-13–U-16, U-19), §17 M5 and M8  
 **Implementation plan:** [Built-in install: implementation plan](builtin-install-implementation-plan.md)
@@ -38,6 +38,15 @@ The pilot package always includes its database. The setup wizard's **Built-in or
 The package is not called "demo mode", because it holds real data.
 
 ### 2. Install and update with one Compose command
+
+**As built for the SC-CTSI pilot (2026-12-02):** nothing is published to a registry yet. Each tester gets a kit folder (`docker-compose.pilot.yml` and their `.env`) and one image file made with `docker save`, with its SHA-256. In the kit folder they run:
+
+```bash
+docker load -i w4h-pilot-<release>-amd64.tar.gz
+docker compose -f docker-compose.pilot.yml up -d --wait
+```
+
+An update is the same two commands with the new image file. Build and ship steps: `w4h-docker/PILOT.md`. Tester steps: [Install W4H on your computer](../guide/install-on-your-computer.md). The registry route below remains the target once the images are published.
 
 The Compose file is published to Docker Hub as an OCI artifact, and all images are **public**, so testers need no zip, repository checkout, account or token:
 
@@ -90,12 +99,13 @@ Built 2026-11-29: `POST /config/install-credentials/reveal` and `/reset-super-ad
 
 Email works on first start with no setup by the tester:
 
-- **The W4H team runs a mail relay.** The default is a free **Google Apps Script** web app inside the W4H Gmail account (`w4h-docker/mail-relay/apps-script/`). It sends as that account, so no Gmail password is stored anywhere. A container version (`w4h-docker/mail-relay/`) has the same contract, for when the pilot outgrows Gmail's limit.
+- **The W4H team runs a mail relay.** The default is a free **Google Apps Script** web app inside the W4H Gmail account (`w4h-api/apps-script/mail-relay/`, updated with clasp without changing its URL). It sends as that account, so no Gmail password is stored anywhere. A container version (`w4h-docker/mail-relay/`) has the same contract, for when the pilot outgrows Gmail's limit.
 - **The relay holds the rules, in a Google Sheet the team edits.**
   - It always sends **from** the W4H address.
   - It only sends **to** allowed domains or addresses. The **Allowed** tab starts with `usc.edu`, and each tester can have extra addresses.
   - It applies a per-tester daily limit and Gmail's own (100 recipients a day for a consumer account).
-  - Its **Log** tab holds metadata only. Subjects and bodies are never logged, because sign-in codes and invitation links pass through it.
+  - Its **Log** tab holds metadata only, one row per attempt: tester, outcome, recipient count and domains, request id, and the tester's count for the day. Subjects and bodies are never logged, because sign-in codes and invitation links pass through it.
+- **A lost answer does not send an email twice.** The API sends a request id with each email and retries once after a failure that may be temporary. The relay keeps each tester's recently sent request ids and answers a repeat as sent without sending it again. The exception is a send the relay could not record, which its Log shows as `sent_unrecorded`. After a timeout, the user is told the email may still arrive.
 - **Each install gets its own token**, issued from the Sheet's **W4H relay** menu. The token can only ask the relay to send mail. Only its hash is stored, and it can be revoked per tester. The token travels in the request body, because Apps Script web apps can't read headers.
 - **The token ships in the tester's kit**, as a `.env` file next to the Compose file (`W4H_MAIL_RELAY_URL`, `W4H_MAIL_RELAY_TOKEN`). Compose reads that file on its own, so the install command doesn't change. These names differ from `SMTP_*`, so an empty value never hides saved settings.
 - **The API sends with saved SMTP settings first, then the relay, then nothing.**
@@ -125,7 +135,7 @@ The person previews exactly what will leave the install. Each action is audited 
 
 ### 9. Updates preserve the database
 
-Running the install command against a new release does the following, in order. **Any failure stops the update before the new API starts.**
+Starting a new release (for the pilot: `docker load` of its image file, then `up -d --wait` in the kit folder) does the following, in order. **Any failure stops the update before the new API starts.**
 
 1. `setup` keeps the existing secrets. If the PostgreSQL major version changed, it runs `pg_upgrade` into a new versioned directory in the same volume and **keeps the old directory** until the new server is verified.
 2. `db` starts.

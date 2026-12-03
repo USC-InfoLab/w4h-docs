@@ -2,7 +2,7 @@
 title: SC-CTSI pilot plan
 description: For the W4H team. How the SC-CTSI pilot (MVP milestone M8) runs remotely with PIs on their own computers — where things live, kits, sessions, test scripts, measures and data handling. Draft; protocol details to fill in.
 updated_by: nocera@usc.edu
-updated_at: 2026-11-29T00:00:00.000Z
+updated_at: 2026-12-02T00:00:00.000Z
 ---
 
 **Status:** Draft, 2026-11-29. Placeholders marked ⟨…⟩ come from the SC-CTSI protocol and the IRB.  
@@ -28,7 +28,7 @@ Each participating PI installs W4H on their own computer and runs a set of scrip
 | This plan and the test scripts | `w4h-docs/dev/sc-ctsi-pilot-plan.md` | Public |
 | **Roster**: PI, lab, consent status, session dates, kit sent, relay token id, install id | Private **SC-CTSI pilot** Google Sheet in the W4H account | W4H team |
 | Relay tokens and allowed recipients | Relay Sheet (runbook) | W4H team |
-| **Kits** (Compose file and that PI's `.env`) | One private Google Drive or USC Box folder per PI | That PI and the W4H team |
+| **Kits** (Compose file, that PI's `.env`, the image file and its SHA-256) | One private Google Drive or USC Box folder per PI | That PI and the W4H team |
 | **Task times, SUS and feedback** | **REDCap** project ⟨name⟩ | W4H team, per IRB |
 | **Usage logs** received by email | The `TELEMETRY_TO` mailbox, saved to a private analysis folder | W4H team |
 | Consent and IRB records | Per protocol ⟨REDCap or IRB system⟩ | Per IRB |
@@ -40,18 +40,17 @@ The **install id** in each usage log's header links a log to a PI. Record it in 
 For each PI, the coordinator:
 
 1. Adds the PI to the roster with a study code (for example `P01`).
-2. Issues a relay token: relay Sheet → **W4H relay → Issue token**, named with the study code, not the PI's name.
+2. Issues a relay token: relay Sheet → **W4H relay → Issue token for a tester…**, named with the study code, not the PI's name.
 3. Makes their `.env` from `w4h-docker/kit.env.example`:
    - `W4H_MAIL_RELAY_URL`: the relay's `/exec` URL.
    - `W4H_MAIL_RELAY_TOKEN`: that PI's token.
    - `TELEMETRY_TO`: the W4H team mailbox for usage logs.
    - `HELP_EMAIL`: the mailbox for **Report an issue**.
    - Both mailboxes must be on the relay Sheet's **Allowed** tab.
-   - ⟨`W4H_IMAGE` / `W4H_VERSION`⟩: the published pilot images, once they're on a registry.
-4. Puts `docker-compose.pilot.yml` and the `.env` in the PI's private folder, and shares it with that PI only.
+4. Puts `docker-compose.pilot.yml`, the `.env`, the image file (`w4h-pilot-<release>-amd64.tar.gz`) and its SHA-256 in the PI's private folder, and shares it with that PI only. The image file is built as in `w4h-docker/PILOT.md`.
 5. Sends the install guide link and proposes the session times.
 
-**Before the first kit goes out:** the pilot images are published, the relay is live, and a full dry run on a clean Mac and a clean Windows computer passes (install, sign-up, email code, Send to W4H team).
+**Before the first kit goes out:** the image file is built and its checksum recorded, the relay is live, and a full dry run on a clean Mac and a clean Windows computer passes (install, sign-up, email code, Send to W4H team).
 
 ## 4. Sessions (remote)
 
