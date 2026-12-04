@@ -12,8 +12,6 @@ updated_at: 2026-11-29T00:00:00.000Z
   W4H runs on your own computer with its own database. You install it with one command from the kit the W4H team sent you. Email, the database and the sample packages are already set up.
 </p>
 
-Design: [ADR-031](../dev/ADR-031-builtin-database-install-mode.md).
-
 ---
 
 ## Before you start
@@ -59,6 +57,8 @@ docker compose -f docker-compose.pilot.yml up -d --wait
 
 Your data, accounts, API keys and mail settings are kept. W4H backs up the database before every update and keeps the last five backups. If an update fails, the new version doesn't start and your data is untouched: contact the W4H team.
 
+**Help and What's New update with that command.** The new `api` image carries the markdown; when the container starts it imports Help into the database. You do **not** open Platform Admin or click Refresh Help.
+
 ## Testing and sharing feedback
 
 The W4H team will agree with you on when to run each test. Afterwards:
@@ -72,3 +72,5 @@ The W4H team will agree with you on when to run each test. Afterwards:
 - Copy the kit's `.env` to someone else. Ask the W4H team for a kit of their own.
 
 Backups stay on this computer, so they don't protect against losing it. Use full-disk encryption, and follow your study's protocol for any data you load (HIPAA training, IRB).
+
+Design: [ADR-031](../dev/ADR-031-builtin-database-install-mode.md).

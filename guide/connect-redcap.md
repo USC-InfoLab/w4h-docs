@@ -12,8 +12,6 @@ updated_at: 2026-11-29T00:00:00.000Z
   Connect your study's REDCap project once, choose what to bring in, and press <strong>Sync now</strong>. W4H copies those fields into a dataset so you can chart, filter and compare them with the wearable data. REDCap stays the source of truth.
 </p>
 
-Design: [ADR-033](../dev/ADR-033-redcap-connection.md).
-
 ---
 
 ## Before you start
@@ -55,3 +53,5 @@ Fields REDCap marks as identifiers are listed at the bottom and can't be chosen.
 
 - **Automatic syncs on a schedule.**
 - **Writing W4H results back to REDCap,** such as wear compliance and MET-hours per subject, into fields you create for them, after a preview and your confirmation.
+
+Design: [ADR-033](../dev/ADR-033-redcap-connection.md).

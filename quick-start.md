@@ -10,18 +10,17 @@ sort_order: 3
 
 ## About the W4H Toolkit
 
-The **W4H Toolkit** is a research platform for ingesting, organizing, and analyzing wearable health data in a secure, multi-project environment. It is designed for clinical research teams working with time-series signals (heart rate, accelerometry, sleep stages, and more), standardized using the **GeoMTS** abstraction described in [ADR-008](dev/ADR-008-geomts-data-model.md).
+The **W4H Toolkit** is a research platform for ingesting, organizing, and analyzing wearable health data in a secure, multi-project environment. It is designed for clinical research teams working with time-series signals (heart rate, accelerometry, sleep stages, and more).
 
 At a glance, the platform provides:
 
 - **Projects** — scoped workspaces for a study or analysis effort, with members, datasets, and documentation
-- **Contributions** — curated tools (notebooks, CLI, scripts, SQL modules, Postgres extensions) with publisher and git README; importers use **Select importer…** (empty dataset) or **Re-run import…** (loaded) in the dataset **overview** pane; runnable SQL jobs use **Run analysis…** on the Project analytics tab — both via `POST /contributions/:slug/run` ([ADR-022](dev/ADR-022-in-app-contribution-run-trigger.md), [ADR-023](dev/ADR-023-sql-analytics-contributions.md)). Notebooks may also call `POST /datasets/:id/contributions/:slug/sql` for a direct sync result.
+- **Contributions** — curated tools (notebooks, CLI, scripts, SQL modules, Postgres extensions); importers use **Import…** (empty dataset) or **Re-run import…** (loaded) in the dataset **overview** pane; catalog analyses are added with **Add analysis** on the Project analytics tab and run from their card
+- **Pilot install** — one Docker Compose command with a built-in database and W4H mail ([Install on your computer](guide/install-on-your-computer.md))
 - **Datasets** — ingested collections of wearable signal tables (research catalogs; plus the Samples sandbox demos)
-- **Docs** — this documentation browser, initialized from the `w4h-docs` source repository
+- **Docs** — this documentation browser
 - **PHI-safe AI chat** — docked assistant (⌘J) for Help how-to questions, plus import, analytics, and IRB; default filter keeps identifiers and raw rows out of Claude ([PHI-safe AI chat](guide/ai-chat.md))
 - **Audit logging** — an append-only record of privileged actions for HIPAA-aligned deployments ([HIPAA Compliance](guide/hipaa-compliance.md))
-
-For the full architectural picture — schema-per-trial isolation, dataset sharing, ACL, and deployment modes — see [Architecture](dev/architecture.md) and the [ADR index](dev/ADR-001-schema-per-trial.md).
 
 ---
 
@@ -33,7 +32,7 @@ For the full architectural picture — schema-per-trial isolation, dataset shari
 | **Admin** | App shell (`W4H Toolkit`) | Own trials: teams, dataset declarations, ingest via Contributions, projects, members, shares. |
 | **User** | App shell | Work in assigned projects: analytics on **loaded** datasets (tables present). Cannot add datasets or edit raw tables. |
 
-There is **no** “toggle Admin UI” for Super admins — they land in Platform Admin on login and stay there. Admins never enter Platform Admin. See [ADR-004](dev/ADR-004-acl-roles.md) and MVP §3.0 (onboarding).
+There is **no** “toggle Admin UI” for Super admins — they land in Platform Admin on login and stay there. Admins never enter Platform Admin.
 
 **Welcome checklists (next-step cards on Home and in Help):**
 
@@ -91,7 +90,7 @@ For local development setup (cloning repos, `npm run dev`, environment variables
 
 **Start with a team.** A team is your lab or study group — the boundary for your people, datasets and projects. On your first sign-in W4H asks you to **create your team**: give it a name and you are its **Admin**. Need another for a separate study? **Team** dropdown → **New team**. Nobody approves teams; the Super admin does not create them. Then: create a project, add datasets, **invite people** (§4).
 
-Projects are the central unit of work — every dataset link and member assignment is scoped to a project ([ADR-001](dev/ADR-001-schema-per-trial.md)).
+Projects are the central unit of work — every dataset link and member assignment is scoped to a project.
 
 For multi-dataset setups (owned datasets, inbound shares, dual-hat Team admins), see **[Setting Up Projects](guide/setting-up-projects.md)**.
 
@@ -101,7 +100,7 @@ For multi-dataset setups (owned datasets, inbound shares, dual-hat Team admins),
 
 In the workspace you can manage:
 
-- **Project documentation** — private pages for this project (not platform Help), written in a rich-text editor, with **Download .md** for a Markdown copy. Use pages (and your own git repo) to point at analysis notebooks; W4H does not register them ([ADR-018](dev/ADR-018-contributions-catalog.md)).
+- **Project documentation** — private pages for this project (not platform Help), written in a rich-text editor, with **Download .md** for a Markdown copy. Use pages (and your own git repo) to point at analysis notebooks; W4H does not register them.
 - **Members** — researchers and collaborators assigned to the project
 - **Database access tokens** — short-lived tokens for programmatic data access from scripts and notebooks
 - **Fine-grained ACL** — optional rules on top of member roles (dataset, doc permissions)
@@ -113,19 +112,19 @@ In the workspace you can manage:
 Declaring a dataset (a name on the team or project) is not the same as loading it.
 
 1. Create or add the dataset on the **project** (declaration) or under **Datasets**.
-2. Ingest tables: open the project workspace → **Project datasets**, select the **target catalog row**. On an empty dataset click **Select importer…**. **Your files** drops your export in the dialog (or loads the small bundled example). For an Empatica Cloud dump, choose **EmbracePlus CSV file importer**, then choose one zip for the whole site, one zip per participant (select them all at once), or the unzipped `participant_data` folder. All participants and days go into that one dataset. Avro and reports are ignored. The command line (`--data-dir`) is optional. **Sample package** (Fitbit or ICDE) copies that sample into **that row’s own schema**. If the sample is already loaded on the project, **Link … instead**. On a dataset that already has tables, **Re-run import…** offers **Update** or **Full** (**Full** empties and reloads only the tables that importer writes in this dataset). It preselects the importer that loaded the dataset; **Change importer** picks another. It runs on your personal API key ([ADR-022](dev/ADR-022-in-app-contribution-run-trigger.md)).
-3. Confirm **tables** on the dataset overview — that means it is loaded. Mapping details: [ADR-003](dev/ADR-003-dataset-table-model.md).
+2. Ingest tables: open the project workspace → **Project datasets**, select the **target catalog row**. On an empty dataset click **Import…** and drop **your** export (Fitbit, glucose monitor, Empatica EmbracePlus or E4, …). W4H suggests the importer from file names and headers. For an Empatica Cloud dump, choose **EmbracePlus**, then one zip for the whole site, one zip per participant (select them all at once), or the unzipped `participant_data` folder. The command line (`--data-dir`) is optional. Shared **sample data** packages (Fitbit / ICDE) live under **Contributions** for demos and broader reuse — they are not in this dialog. On a dataset that already has tables, **Re-run import…** offers **Update** or **Full** (**Full** empties and reloads only the tables that importer writes in this dataset). It preselects the importer that loaded the dataset; pick another importer from the list if needed. It runs on your personal API key.
+3. Confirm **tables** on the dataset overview — that means it is loaded. Mapping details:.
 
 Researchers only see datasets that are linked to projects they belong to. **Users** do not ingest.
 
-**First-party sample pairs** (Contributions → search “Fitbit” or “ICDE”):
+**Shared sample data packages** (Contributions → search “Fitbit” or “ICDE”) are synthetic repos for demos and broader reuse — not part of **Import…**:
 
-| Pair | Geo signal? | In-app import |
-|---|---|---|
-| **w4h-sample-fitbit-csv** + importer | No — Fitbit CSV exports have no GPS | Yes |
-| **w4h-sample-icde-demo-csv** + importer | Yes — `gps_track` (lat/lon) | Yes |
+| Package | Geo signal? |
+|---|---|
+| **w4h-sample-fitbit-csv** (+ sample importer) | No — Fitbit CSV exports have no GPS |
+| **w4h-sample-icde-demo-csv** (+ sample importer) | Yes — `gps_track` (lat/lon) |
 
-Both are synthetic. Load into **your team** for ingest practice; do not re-ingest Super-admin **W4H Samples** sandbox datasets.
+Clone or run them from Contributions / CLI / Jupyter. Do not re-ingest Super-admin **W4H Samples** sandbox datasets.
 
 ---
 
@@ -137,7 +136,7 @@ Both are synthetic. Load into **your team** for ingest practice; do not re-inges
 4. Click **Send Invite**. The invitee receives a **time-limited link** to set their own password and activate the account. Passwords are never sent by email.
 5. Pending invites can be **resent** or **revoked** from the user edit screen.
 
-User accounts are never hard-deleted — they can be discontinued and resumed later ([ADR-010](dev/ADR-010-soft-delete-no-hard-deletion.md)).
+User accounts are never hard-deleted — they can be discontinued and resumed later.
 
 ---
 
@@ -161,7 +160,7 @@ Once you are assigned to a research project ([Welcome — User](guide/welcome-us
 
 ### Flexible mode (default)
 
-In Flexible deployments ([ADR-006](dev/ADR-006-trusted-research-environment.md)), researchers connect from a local machine, HPC cluster, or cloud GPU using a personal API key ([ADR-007](dev/ADR-007-authentication-model.md)). Every data access request is authenticated, project-scoped, and written to the audit log.
+In Flexible deployments, researchers connect from a local machine, HPC cluster, or cloud GPU using a personal API key. Every data access request is authenticated, project-scoped, and written to the audit log.
 
 ```python
 import os
@@ -241,7 +240,7 @@ Documentation is organized into doc types — each type is a folder in the sourc
 | Create a project | App shell → Projects (Admin) · [Welcome — Admin](guide/welcome-admin.md) |
 | Work in a project as User | App shell → Project / Contributions · [Welcome — User](guide/welcome-user.md) |
 | Manage datasets | App shell → Datasets (Team admin) |
-| Load tables (runnable importer) | Project workspace → Project datasets → select dataset → **Select importer…** or **Re-run import…** in overview ([ADR-022](dev/ADR-022-in-app-contribution-run-trigger.md)) |
+| Load tables (runnable importer) | Project workspace → Project datasets → select dataset → **Import…** or **Re-run import…** in overview |
 | Invite people | App shell → project → Project people (Admin) |
 | Issue a data-access token | Project workspace → Database access |
 | Configure email | Platform Admin → Settings → Mail Server |
@@ -257,3 +256,5 @@ Documentation is organized into doc types — each type is a folder in the sourc
 ## Still have questions?
 
 Open **PHI-safe AI chat** (**⌘J** / **Ctrl+J**) and ask in your own words. Check the [FAQ](faq/faq.md), or contact your platform administrator.
+
+Design: [ADR-004](dev/ADR-004-acl-roles.md), [ADR-008](dev/ADR-008-geomts-data-model.md), [ADR-022](dev/ADR-022-in-app-contribution-run-trigger.md), [ADR-031](dev/ADR-031-builtin-database-install-mode.md). See also [Architecture](dev/architecture.md) and the [ADR index](dev/ADR-README.md).

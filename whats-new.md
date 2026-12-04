@@ -1,24 +1,23 @@
 ---
-title: 🆕 What's New!
-description: Highlights from W4H Toolkit — October 2026 (access requests, project people, charts, new contributions).
+title: "🆕 What's New!"
+description: "Highlights from W4H Toolkit 0.4.0 — 🌲 Pinet (December 2026: pilot install, REDCap, project analyses, agent chat, signal provenance)."
 updated_by: nocera@usc.edu
-updated_at: 2026-10-29T16:00:00.000Z
+updated_at: 2026-12-04T17:20:00.000Z
 ---
 
 <p class="lead">
-  Welcome to the <strong>October 2026</strong> update of the W4H Toolkit
-  (<strong>🧗 Peña Roja 0.3.0</strong> line). App and API share this version.
-  Below are the changes you will notice most this month.
+  Welcome to <strong>🌲 Pinet</strong> — W4H Toolkit <strong>0.4.0</strong> (December 2026).
+  App and API share this version (pilot <code>test</code> images). Below are the changes you will notice most this month.
 </p>
 
 **Highlights**
 
-- [Request access](#request-access) — USC researchers apply from the login screen; Super admin only approves
-- [Collaborating teams](#collaborating-teams) — one project, several organizations; data follows project membership
-- [Charts and published reports](#charts-and-published-reports) — Explore signals on Analytics; sandboxed notebook reports
-- [Analytics cohort cards](#analytics-cohort-cards) — wear compliance and METs with Refresh
-- [Project workspace rail](#project-workspace-rail) — icon sidebar for Datasets, Documentation, Analytics, and the rest
-- [New contributions](#new-contributions) — your-files CSV importers, SQL METs, wear compliance, resting-HR anomaly
+- [Install on your computer](#install-on-your-computer) — one Compose command, built-in Postgres, W4H mail, recovery record
+- [Import into a dataset](#import-into-a-dataset) — drop your export; W4H picks the file importer
+- [Project analyses](#project-analyses) — Analytics shows what this project added; Add analysis when you need more
+- [Connect REDCap](#connect-redcap) — subjects, arms and dated instruments next to wearable data
+- [Agent chat and Ask in SQL](#agent-chat-and-ask-in-sql) — tools, scoped queries, Save as signal
+- [Signal provenance](#signal-provenance) — where each signal came from; validate and share derived results
 
 > Tip: click any image to enlarge it in the docs browser.
 >
@@ -26,117 +25,108 @@ updated_at: 2026-10-29T16:00:00.000Z
 
 ---
 
-## Request access
+## Install on your computer
 
-New PIs no longer wait for Super admin to invent a team for them.
+Pilot installs no longer need an external database or a mail-server form before you can invite people.
 
-1. On the login screen, **Request access (USC researchers)**.
-2. Confirm the mailbox (allowlisted USC domain).
-3. Super admin **Approves** from **Platform Admin → Access** — that sends an **Admin invitation** and creates **no team**.
-4. After sign-in the Admin **creates their own team** (`/team/new`; later, account menu → **New team**).
+1. Install **Docker Desktop**, open the kit folder from the W4H team, and run:
 
-![Request access form](media/whats-new/request-access.png)
+   ```bash
+   docker compose -f docker-compose.pilot.yml up -d --wait
+   ```
 
-![Flow: login → Request access → Super admin queue](media/whats-new/request-access.gif)
+2. Open **http://127.0.0.1:5180**. The first person creates an account and becomes **Admin** of their own team (and install owner).
+3. **Download recovery record** (Super admin password and database credentials). You can download it again any time from **Profile → Recovery record** after re-entering your password.
+4. Email already works through the **W4H mail** service in the kit. Invites, sign-in codes and **Send to W4H team** usage exports need no SMTP setup. Labs can still **Use your own mail server** and **Switch back to W4H mail**.
 
-*Animation: login screen, the public request form, then the Super admin **Access** queue with Approve.*
+The same Compose command **updates** the install: data and accounts stay; W4H backs up before each update. Access requests stay on shared / external installs only — pilot installs hide that form.
 
-Super admin can also **Invite Admin…** on that page for someone they already know (same invitation, still no team chosen for them). They stay in Platform Admin and do not create projects or ingest study data. [Welcome — Super admin](guide/welcome-super-admin.md) · [ADR-028](dev/ADR-028-platform-access-requests.md).
-
-![Access requests queue](media/whats-new/access-requests.png)
-
----
-
-## People and datasets on a project
-
-Collaboration is the **project**: invite people on **People**, link datasets on **Datasets**. There is no “another organization” or collaborating-team invite.
-
-- **Dataset data follows project membership.** Being on a team is not enough to read tables. A team member who is not on the project sees Datasets and People only.
-- Sharing a dataset makes it linkable; it does not add the sharer’s people to the project.
-
-[ADR-027](dev/ADR-027-cross-org-project-collaboration.md).
+More: [Install W4H on your computer](guide/install-on-your-computer.md).
 
 ---
 
-## Charts and published reports
+## Import into a dataset
 
-**Project analytics → Explore signals** charts any loaded dataset from its GeoMTS mapping — not from a vendor name. Time series, distribution, coverage heatmap, scatter, and events. PNG and CSV export sit on each chart. Times stay wall-clock as stored.
+On an empty dataset the button is **Import…**. The dialog title is **Import into dataset**.
 
-For edge cases the component cannot draw, an Admin **Publish a report…** (HTML from a notebook, only datasets their own team owns). Reports render in a sandboxed iframe. [Charts and Reports](guide/charts-and-reports.md) · [ADR-029](dev/ADR-029-visualization-component-and-reports.md).
-
-![Flow: Analytics tab → Explore signals](media/whats-new/analytics-explorer.gif)
-
-*Animation: opening Analytics and the signal explorer on a project dataset.*
-
----
-
-## Analytics cohort cards
-
-Wear-compliance and METs summaries are cached on the dataset and shown as cohort cards. Admins **Refresh** (optional wear protocol); a successful in-app contribution run refreshes them too. Filter by subject when you need a subset. These numbers are not live full-table scans.
-
----
-
-## Project workspace rail
-
-The project page uses a compact **activity rail** (like the VS Code sidebar): Datasets, Documentation, Analytics, Jupyter, People, and Settings. Hover an icon for its name. On small screens, **Menu** opens the same list.
-
-![Flow: switching Datasets, Documentation, Analytics, People](media/whats-new/project-hub-rail.gif)
-
-*Animation: the project rail switching sections so the content pane stays wide.*
-
----
-
-## New contributions
-
-Browse **Contributions** in the app (`/contributions`). Super admin curates the listing and pins a GitHub tag. First-party tools added or published this month:
-
-### Import your own CSV files
-
-These are separate from the bundled sample-data pairs. You bring the export; tables go into **your** team's dataset (`table_prefix` keeps vendors from colliding). On an empty dataset, **Select importer…** lists them under **Your files**. The button loads the small example bundled with the importer so the tables appear. Your own export is chosen in the notebook (file chooser) or with `--data-dir`. A dataset that already has tables uses **Run import…**.
-
-| Listing | What it imports | In-app Run |
-|---|---|---|
-| **Fitbit CSV file importer** (`w4h-fitbit-csv-file-importer`) | User-supplied Fitbit account CSVs | **Select importer…** → Your files |
-| **Glucose monitor CSV file importer** (`w4h-glucose-monitor-csv-file-importer`) | Dexcom Clarity and FreeStyle LibreLink headers | **Select importer…** → Your files |
-| **Data recorder CSV file importer** (`w4h-data-recorder-csv-file-importer`) | Empatica E4 Connect (raw, no header) plus headered research CSVs (nurse-stress, GalaxyPPG, pain-prediction merge) | **Select importer…** → Your files |
-| **EmbracePlus CSV file importer** (`w4h-embraceplus-csv-file-importer`) | Empatica Cloud per-minute biomarkers | **Select importer…** → Your files |
-
-Glucose and recorder tests use **synthetic fixtures** that follow public Kaggle column layouts — those downloads are not in git. [Contributions](guide/sample-packages.md).
+- Drop your Fitbit, glucose-monitor, Empatica EmbracePlus or E4 export (files or a folder). W4H matches file names and headers and selects the importer.
+- File importers only — shared Fitbit / ICDE **sample data** packages stay under **Contributions** for demos and broader reuse, not in this dialog.
+- You can still choose the importer yourself, load the small bundled example, or open the command-line disclosure.
+- A dataset that already has tables uses **Re-run import…** (**Update** or **Full**).
 
 ![Flow: select a dataset → Run import…](media/whats-new/run-import.gif)
 
-*Animation: opening the importer dialog on a project dataset. An empty dataset says **Select importer…** and groups **Your files** separately from **Sample package**.*
+*Animation: opening the importer dialog on a project dataset (empty datasets now say **Import…**).*
 
-### Analysis and models
+More: [Welcome — Admin](guide/welcome-admin.md).
 
-| Listing | What it does | How you run it |
-|---|---|---|
-| **Compute METs (SQL)** (`w4h-sql-compute-mets`) | YAML-bound SQL: `mets_computed` from mapped calories + weight | Analytics → **Run analysis…** |
-| **Compute METs** (`w4h-compute-mets`) | Pandas companion (same formula family) | Notebook / CLI |
-| **Fitbit wear compliance** (`w4h-fitbit-wear-compliance`) | Per-subject wear-time protocol (HR as wear proxy) | Notebook / CLI; Analytics cohort tile uses the same protocol |
-| **Approximate range queries demo** (`w4h-demo-approximate-queries`) | Notebook demo of `fft_approximate` | Notebook (install the extension on your database first) |
-| **Resting heart-rate anomaly detector** (`w4h-hr-anomaly`) | MVP example model: per-subject resting HR, robust z-score + Isolation Forest; writes `hr_anomaly` | Notebook / CLI (not an in-app importer). Research/demo only, not a diagnostic |
+---
 
-![Platform Admin Contributions catalog](media/whats-new/contributions-admin.png)
+## Project analyses
 
-Some repos are still private; README and tag check can fail until they are public or the API has a token. Super admin **Check for updates** pins a `v*` release when one exists.
+**Project analytics** no longer stacks the whole catalog. It lists the analyses **this project** has added (Explore signals, Cohort comparison and Cohort summary start on by default).
+
+- **+ Add analysis** (project Admins) offers catalog analyses that fit the selected dataset first; others sit behind **Show unavailable** with the reason.
+- **Producers** (for example Compute METs) show whether their output signal is present, last run, and **Run** / **Re-run**. An out-of-date flag appears when a newer import finished after the last successful run.
+- **Open as notebook** downloads a Python notebook that calls the same API endpoints with your own `W4H_API_KEY`.
+
+![Flow: Analytics tab → Explore signals](media/whats-new/analytics-explorer.gif)
+
+*Animation: opening Analytics and exploring signals on a project dataset.*
+
+---
+
+## Connect REDCap
+
+On **Project datasets → REDCap**, a project Admin connects **any** REDCap instance with their own API token, maps fields from the data dictionary, and **Sync now**.
+
+- Wearable subject id, enrollment dates, arm and other subject fields become the dataset’s `subjects` table.
+- Dated instruments become `redcap_<instrument>` signals on the same timeline as device data.
+- Fields REDCap marks as identifiers are never imported. Each sync **replaces** the previous copy; REDCap stays the source of truth.
+- Writing W4H results back to REDCap is later work.
+
+More: [Connect your REDCap project](guide/connect-redcap.md).
+
+---
+
+## Agent chat and Ask in SQL
+
+Inside a project, the docked assistant (**⌘J**) can look up signals, run analyses you confirm, and write **read-only SQL** that runs as a **per-project database role** (only linked datasets; time and row limits). Claude does not see the result rows — you do.
+
+- **Time-series tools** resample, align, measure coverage, roll windows and compare periods without hand-written SQL; charts can appear in the chat.
+- **Save as signal** keeps a query result as `derived_<name>` (needs ingest rights). Nothing writes until you **Confirm**.
+- **Ask in SQL** is an opt-in analysis on Analytics for the same scoped queries without the model.
+
+More: [PHI-safe AI chat](guide/ai-chat.md).
+
+---
+
+## Signal provenance
+
+Every signal has a registry row: import, REDCap, catalog method, or saved query — plus measure, review status and visibility.
+
+- Saved query results start **project-only** and *Unreviewed*.
+- A project owner or editor **Validate…** with a note; someone with ingest rights can then **Share with the dataset** (or make it project-only again).
+- **Where these signals come from** on Project datasets shows the list. Catalog methods that compute the same **measure** (METs, wear compliance, …) are preferred over a quick AI query.
 
 ---
 
 ## Also in this release
 
-- Global **`users.role = team_admin`** is gone. Team admin is membership-only (`team_members.role`).
-- Docker: **Request access** needs SMTP and `APP_URL` in the API container.
+- Project pages stay rich-text report drafts with Markdown export.
+- Usage export **Send to W4H team** always sends the full history (preview first). The Start/End test control is gone; the W4H team coordinates scripted test times.
+- Collaboration remains People + linked datasets — no collaborating-team invite.
 
 ### Docs & Help
-- [Welcome — Super admin](guide/welcome-super-admin.md) (approve requests; do not create teams)
-- [Welcome — Admin](guide/welcome-admin.md) (create your team, then project → ingest → invite)
-- [Charts and Reports](guide/charts-and-reports.md)
-- [Contributions](guide/sample-packages.md) (file importers, SQL METs, catalog browse)
-- Monthly archive: [September 2026](releases/2026-09.md) · [August 2026](releases/2026-08.md)
+- [Install W4H on your computer](guide/install-on-your-computer.md)
+- [Connect your REDCap project](guide/connect-redcap.md)
+- [PHI-safe AI chat](guide/ai-chat.md) (agent tools, Ask in SQL, Save as signal)
+- [SC-CTSI pilot tasks](guide/sc-ctsi-pilot-tasks.md)
+- [Contributions](guide/sample-packages.md)
+- Monthly archive: [October 2026](releases/2026-10.md) · [September 2026](releases/2026-09.md)
 
 ### For developers
-Architecture and requirements: [MVP](dev/mvp.md) (v0.36) and the [ADR index](dev/ADR-README.md). After deploy, **refresh Help** from Platform Admin so this page is imported.
+Architecture and requirements: [MVP](dev/mvp.md) (v0.42) and the [ADR index](dev/ADR-README.md). This release: [ADR-031](dev/ADR-031-builtin-database-install-mode.md) (pilot install), [ADR-022](dev/ADR-022-in-app-contribution-run-trigger.md) (Import…), [ADR-032](dev/ADR-032-project-analyses-add-extend-export.md), [ADR-033](dev/ADR-033-redcap-connection.md), [ADR-034](dev/ADR-034-agentic-ai-sql-agent.md), [ADR-035](dev/ADR-035-signal-provenance-registry.md), [ADR-030](dev/ADR-030-project-report-drafts-rich-text.md), [ADR-027](dev/ADR-027-cross-org-project-collaboration.md). **Pilot:** rebuild/publish the `api` image with this `w4h-docs` checkout; testers’ next Compose update imports Help automatically (no Refresh Help). **Local / external deploy:** refresh Help from Platform Admin after importing this repo.
 
 ---
 
@@ -146,7 +136,8 @@ Older months are archived (same idea as VS Code’s versioned Updates pages) so 
 
 | Release | Notes |
 |---|---|
-| **October 2026** | This page (access requests, project people, charts, new contributions) |
+| **December 2026 — 🌲 Pinet 0.4.0** | This page (pilot install, Import…, analyses, REDCap, agent chat, provenance) |
+| [October 2026](releases/2026-10.md) | Access requests, project people, charts, new contributions |
 | [September 2026](releases/2026-09.md) | Run import, SQL METS jobs, version pins, cohort Analytics |
 | [August 2026 — 🧗 Peña Roja 0.3.0](releases/2026-08.md) | PHI-safe chat, Contributions catalog, sample CSV pairs, Docker wizard |
 | [July 2026](releases/2026-07.md) | Email code login, Platform Admin setup, discoverable datasets, Usage, audit log |

@@ -10,7 +10,7 @@ updated_at: 2026-08-16T00:00:00.000Z
 
 ## Overview
 
-This guide covers the standalone (non-Spark) Docker deployment of the W4H Toolkit. It runs the app, the api, and a preconfigured sample notebook against your own external PostgreSQL instance. See [ADR-015](../dev/ADR-015-docker-deployment-packaging.md) for the packaging decisions behind this setup.
+This guide covers the standalone (non-Spark) Docker deployment of the W4H Toolkit. It runs the app, the api, and a preconfigured sample notebook against your own external PostgreSQL instance.
 
 <div class="alert alert-info">
   <strong>Status:</strong> Prototype in <code>w4h-docker</code> — build from sibling repos or use published images when Dep-04 lands.
@@ -26,7 +26,7 @@ This guide covers the standalone (non-Spark) Docker deployment of the W4H Toolki
 | `api` | Data API, auth, docs, audit log | Internal only, via `app` |
 | `notebooks` | Convenience Jupyter preloaded with the **w4h-sample-fitbit-csv-importer** contribution | `127.0.0.1` by default, token-protected |
 
-There is no database service. PostgreSQL is external, matching Flexible mode (see [ADR-006](../dev/ADR-006-trusted-research-environment.md)).
+There is no database service. PostgreSQL is external (Flexible / external-database packaging).
 
 ---
 
@@ -97,7 +97,7 @@ On every later `api` restart (once configured), the service waits for Postgres, 
 
 ## 5. Generate your personal API key
 
-Log in, then go to **Profile → API keys → Generate new key**. Copy the key immediately, it is shown once. See [ADR-007](../dev/ADR-007-authentication-model.md) for how this key is scoped and secured.
+Log in, then go to **Profile → API keys → Generate new key**. Copy the key immediately; it is shown once. The key is scoped to your project memberships and can be revoked when your account is discontinued.
 
 ---
 
@@ -117,7 +117,7 @@ The `notebooks` service starts with the stack. It preloads the **w4h-sample-fitb
 
 The project workspace **Managed JupyterLab** link uses `VITE_JUPYTER_URL` (default `http://127.0.0.1:8888`). You still need the token from the logs to authenticate.
 
-Further notebooks you add are yours. W4H does not version or track project notebook content ([ADR-018](../dev/ADR-018-contributions-catalog.md)). This Compose service is not managed JupyterHub (TRE, [ADR-006](../dev/ADR-006-trusted-research-environment.md)).
+Further notebooks you add are yours. W4H does not version or track project notebook content. This Compose service is not managed JupyterHub / TRE.
 
 ---
 
@@ -129,7 +129,7 @@ The docs you see in the app are imported into Postgres from this repository at c
 
 ## Security considerations
 
-- Your personal API key is scoped to your project memberships, has a configurable expiry, and is revoked immediately if your account is discontinued (ADR-007).
+- Your personal API key is scoped to your project memberships, has a configurable expiry, and is revoked immediately if your account is discontinued.
 - Never paste your API key into a cell that gets saved with output enabled, or hardcode it in a notebook. Use an environment variable.
 - The `notebooks` service keeps Jupyter's token authentication on and binds to `127.0.0.1` by default.
 - This deployment handles clinical data. Review [HIPAA Compliance](hipaa-compliance.md) before going into production use.
@@ -158,7 +158,7 @@ This should work out of the box. If it does not, check the `api` service logs fo
 
 ## Optional: approximate-query extension (fft_approximate)
 
-[`fft_approximate`](https://github.com/USC-InfoLab/fft_approximate) is a PostgreSQL C extension for approximate range aggregates over time series. It runs **inside your PostgreSQL server**, which is outside this Compose stack (PostgreSQL is external, [ADR-015](../dev/ADR-015-docker-deployment-packaging.md)), so install it on the database host, not in a container here.
+[`fft_approximate`](https://github.com/USC-InfoLab/fft_approximate) is a PostgreSQL C extension for approximate range aggregates over time series. It runs **inside your PostgreSQL server**, which is outside this Compose stack, so install it on the database host, not in a container here.
 
 1. **Check support.** It needs a self-managed PostgreSQL 12+ where you can install files into the server's directories. It is **not supported on RDS, Aurora or Cloud SQL**, which do not allow custom C extensions.
 2. **Build and install** on the database host by following the [fft_approximate README](https://github.com/USC-InfoLab/fft_approximate): set `PG_CONFIG` for your platform, then `make` and `sudo make PG_CONFIG=$PG_CONFIG install`.
@@ -173,6 +173,8 @@ The extension is optional: nothing else in W4H depends on it.
 ## Out of scope
 
 - **Spark-enabled deployment** (Dep-02 / M6). This guide covers the standalone, non-Spark deployment only.
-- **TRE mode.** Not part of this deployment. See ADR-006.
+- **TRE mode.** Not part of this deployment.
 - **Notebook versioning.** Managed by you or your team, outside the platform.
 - **Installing `fft_approximate` inside the stack.** It lives on your Postgres host; see [Optional: approximate-query extension](#optional-approximate-query-extension-fft_approximate).
+
+Design: [ADR-015](../dev/ADR-015-docker-deployment-packaging.md), [ADR-006](../dev/ADR-006-trusted-research-environment.md), [ADR-007](../dev/ADR-007-authentication-model.md), [ADR-018](../dev/ADR-018-contributions-catalog.md).

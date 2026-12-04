@@ -16,7 +16,7 @@ card_order: 4
   Analysis notebooks live in git; browse reusable tools under <a href="{{APP_URL}}/contributions">Contributions</a>.
 </p>
 
-This guide is for **Admins** (and Super admins reading for context). First-week checklist: [Welcome — Admin](welcome-admin.md). It covers single-team multi-dataset projects and cross-team setups via **shares**. Design details: [ADR-012](../dev/ADR-012-project-dataset-linking.md).
+This guide is for **Admins** (and Super admins reading for context). First-week checklist: [Welcome — Admin](welcome-admin.md). It covers single-team multi-dataset projects and cross-team setups via **shares**.
 
 **Shells:** Admins work in the **app shell** (`W4H Toolkit`). Super admins stay in **Platform Admin** (`W4H Toolkit Admin`) for bootstrap only — they do not toggle into the app shell.
 
@@ -47,12 +47,12 @@ flowchart LR
 
 | Goal | Who | Where |
 |---|---|---|
-| Request platform access (new PI) | Prospective PI (USC email) | Login screen → **Request access**, then confirm the emailed link ([ADR-028](../dev/ADR-028-platform-access-requests.md)) |
+| Request platform access (new PI) | Prospective PI (USC email) | Login screen → **Request access**, then confirm the emailed link |
 | Approve a PI | Super admin | **Requests** → **Approve** — sends the Admin invitation. The Super admin does not create or approve teams |
 | Create your teams / trials | Admin (PI) | First sign-in → **Create your team**, then **Team** dropdown → **New team** (T-15) — Super admin does **not** approve each trial |
 | Create a project | Team admin | **Projects → Add Project** |
 | Create / own datasets | Team admin | **Datasets → Add Dataset** (name/catalog). Tables appear after ingest. |
-| Ingest tables | Team admin / project Admin | Empty dataset → **Select importer…** (**Your files** or **Sample package**). A dataset that already has tables → **Re-run import…** (**Update** / **Full**, [ADR-022](../dev/ADR-022-in-app-contribution-run-trigger.md)). Your own export is chosen in the notebook or with `--data-dir`. |
+| Ingest tables | Team admin / project Admin | Empty dataset → **Import…** (drop your export). A dataset that already has tables → **Re-run import…** (**Update** / **Full**). Notebook or `--data-dir` remain optional. Shared sample data packages are under **Contributions**, not this dialog. |
 | Link datasets | Team admin / project owner | Project **Datasets** (declarations only — not ingest) |
 | Run analytics | Project User (or Admin) | Contributions analysis tools against **loaded** (tables present) datasets |
 | Share a dataset to another team | Owning Team admin | Dataset edit → **Shares** |
@@ -216,15 +216,14 @@ W4H does not delete a project. **Project settings → Archive project** keeps th
 |---|---|
 | Create a **new team** just to “hold” a multi-study model | Create a **project** on an existing team and link datasets (Path A/C) |
 | Expect the project picker to list every discoverable dataset | **Others** is metadata only; link requires ownership, share, or dual-hat admin |
-| Assume share opens the other team’s project | Share ≠ project access ([ADR-012](../dev/ADR-012-project-dataset-linking.md)) |
+| Assume share opens the other team’s project | Share ≠ project access |
 | Link from the dataset page | Links are managed on the **project** |
 
 ---
 
 ## Related docs
 
-- [ADR-012 — Project–dataset linking](../dev/ADR-012-project-dataset-linking.md)
-- [ADR-002 — Cross-trial sharing](../dev/ADR-002-cross-trial-sharing.md)
-- [ADR-004 — Roles](../dev/ADR-004-acl-roles.md)
 - [Quick Start](../quick-start.md)
-- MVP requirements: Projects (P-*), Datasets (D-*), Sharing (S-*) in `dev/mvp.md`
+- [Welcome — Admin](welcome-admin.md)
+
+Design: [ADR-012](../dev/ADR-012-project-dataset-linking.md), [ADR-002](../dev/ADR-002-cross-trial-sharing.md), [ADR-004](../dev/ADR-004-acl-roles.md), [ADR-028](../dev/ADR-028-platform-access-requests.md).

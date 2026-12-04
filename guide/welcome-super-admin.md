@@ -13,7 +13,7 @@ sort_order: 0
   After login you stay in <strong>Platform Admin</strong> (<code>W4H Toolkit Admin</code>).
 </p>
 
-Longer walkthrough: [Quick Start](../quick-start.md) §1. Roles: [ADR-004](../dev/ADR-004-acl-roles.md). Onboarding model: MVP §3.0.
+Longer walkthrough: [Quick Start](../quick-start.md) §1.
 
 ---
 
@@ -58,3 +58,5 @@ Local development (clone, `npm run dev`): [Developer Setup](../dev/developer-set
 Platform Admin home shows health (database, SMTP, audit log), usage, and attention (pending invites, teams without an Admin). Use **Audit log** and **Usage** for ops; those are not the same ledger ([HIPAA Compliance](hipaa-compliance.md)).
 
 **Contributions** is only the **production listing**. Authors and the W4H team vet modules on a laptop or a **staging** deployment, as Admin, not here. You publish (or deprecate) a row after that. You do not ingest into a PI’s project. See [Contribute a module](contribute-a-module.md).
+
+Design: [ADR-004](../dev/ADR-004-acl-roles.md), [ADR-028](../dev/ADR-028-platform-access-requests.md).

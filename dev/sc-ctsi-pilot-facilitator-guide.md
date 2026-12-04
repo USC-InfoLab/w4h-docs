@@ -73,7 +73,7 @@ The participant sees only the goal ([task cards](../guide/sc-ctsi-pilot-tasks.md
 - *Success:* the project shows one (empty) dataset.
 
 **T3. Load the Fitbit sample data**
-- *Expected path:* **Project datasets** → pick the dataset → **Select importer…** → **Sample package** → Fitbit sample → run → wait for the progress bar.
+- *Expected path:* **Project datasets** → pick the dataset → **Import…** → drop the kit’s Fitbit export (or choose the Fitbit file importer and **Load example**) → wait for the progress bar. Sample-data packages are under **Contributions**, not this dialog.
 - *Success:* the dataset shows tables and stats (subjects, weight, heart rate, calories). Cap: 15 minutes, which includes the load time.
 
 **T4. Chart heart rate for one subject**

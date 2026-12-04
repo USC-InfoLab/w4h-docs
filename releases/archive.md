@@ -2,7 +2,7 @@
 title: Release notes archive
 description: Monthly W4H Toolkit release notes — current month on What's New, older months here.
 updated_by: nocera@usc.edu
-updated_at: 2026-10-29T00:00:00.000Z
+updated_at: 2026-12-03T17:30:00.000Z
 sort_order: 10
 ---
 
@@ -10,7 +10,8 @@ Like [VS Code Updates](https://code.visualstudio.com/updates){target="_blank"}, 
 
 | Release | Page |
 |---|---|
-| **October 2026 (current)** | [What's New](../whats-new.md) |
+| **December 2026 — 🌲 Pinet 0.4.0 (current)** | [What's New](../whats-new.md) |
+| October 2026 | [Release notes — October 2026](2026-10.md) |
 | September 2026 | [Release notes — September 2026](2026-09.md) |
 | August 2026 — 🧗 Peña Roja | [Release notes — August 2026](2026-08.md) |
 | July 2026 | [Release notes — July 2026](2026-07.md) |
@@ -22,6 +23,6 @@ Like [VS Code Updates](https://code.visualstudio.com/updates){target="_blank"}, 
 1. At the start of a new month, **move** the previous month’s full notes from `whats-new.md` into `releases/YYYY-MM.md` (copy screenshots under `media/whats-new/` or `media/YYYY-MM/` as needed). Prefer **GIFs** for multi-step flows (`scripts/capture-whats-new.mjs`, `scripts/capture-whats-new-oct.mjs`, `recapture-*.mjs`).
 2. Replace `whats-new.md` with the **new** month’s notes (same structure: highlights → feature sections with screenshots/GIFs). Stamp `updated_at` so the in-app What's New modal reopens.
 3. Add a row to the table above linking the archived month.
-4. Refresh docs from Platform Admin so Help picks up the new pages.
+4. Ship the docs: **pilot** — rebuild the `api` image with this checkout; the entrypoint imports Help on the next Compose update (testers do not click Refresh Help). **Local / external** — Platform Admin → Refresh Help after the repo is on disk.
 
 Slugs come from the Markdown filename (`2026-10.md` would be `/docs/2026-10`; the current month stays `/docs/whats-new`). Folder `releases/` is the doc type in the sidebar.

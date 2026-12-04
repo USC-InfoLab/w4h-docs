@@ -130,7 +130,7 @@ Running the install command against a new release does the following, in order. 
 1. `setup` keeps the existing secrets. If the PostgreSQL major version changed, it runs `pg_upgrade` into a new versioned directory in the same volume and **keeps the old directory** until the new server is verified.
 2. `db` starts.
 3. A one-shot `backup` service writes a `pg_dump` to the `w4h_backups` volume when the release has changed, and keeps the last five.
-4. `api` applies pending migrations, each recorded in a `w4h.schema_migrations` table, then starts.
+4. `api` applies pending migrations (recorded in `w4h.schema_migrations`), then **`importDocs()`** from the markdown baked into that image at `/w4h-docs` into `w4h.docs`, then starts. Testers do **not** use Platform Admin → Refresh Help; that control is for local or external installs where docs change without a new image.
 5. `app` and `notebooks` start.
 
 `schema.sql` stays safe to re-run. Renames, drops and data transforms need an explicit, ordered migration and a release note. Moving to a newer PostgreSQL major is a deliberate release decision and must be tested against a copy of a previous release's data.

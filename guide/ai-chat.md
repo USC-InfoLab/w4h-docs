@@ -23,13 +23,13 @@ The pills above the message box show what is shared with your next question: the
 
 The **microphone** dictates into the message box using speech recognition **on your device**, so audio is never uploaded. It needs a browser that supports this (recent desktop Chrome), and the first use may download a language model. Review the text before sending.
 
-Operators: see [HIPAA Compliance](hipaa-compliance.md). Design: [ADR-014](../dev/ADR-014-ai-assistant-claude.md).
+Operators: see [HIPAA Compliance](hipaa-compliance.md).
 
 ---
 
 ## Working with your project's data
 
-Inside a project, the assistant can look things up and run queries for you ([ADR-034](../dev/ADR-034-agentic-ai-sql-agent.md)). Ask, for example, *"Average heart rate per subject per day, as a table"* or *"Compute METs per minute from calories and keep them as a signal"*.
+Inside a project, the assistant can look things up and run queries for you. Ask, for example, *"Average heart rate per subject per day, as a table"* or *"Compute METs per minute from calories and keep them as a signal"*.
 
 - **Steps.** While it works, a list of steps shows what it is doing: reading the project, listing signals, running a query. Open the list to see each step afterwards. It stops after 8 steps.
 - **Queries.** The assistant writes a read-only SQL `SELECT`. W4H runs it as your project's own database role, which can read **only the datasets linked to this project**, for at most 15 seconds. You see the result table (first 1,000 rows), the SQL, and a **CSV** download. **Claude does not see the rows.** It gets the column names, the row count, and for number columns the count, mean, minimum and maximum (only when there are at least 5 values). Every query is recorded and audited.
@@ -74,7 +74,7 @@ There is nothing to select: the assistant tells from your question what you need
 | Topic | Use for |
 |------|---------|
 | **Using W4H** | How to **use W4H** for your role: which screen, who can invite, where API keys live. Links into Help. |
-| **Importing data** | Getting files **into** W4H: Contributions, CSV/JSON ingest, GeoMTS mapping. Planned ingest assistant ([ADR-024](../dev/ADR-024-ingest-assistant.md)): the **app** chooses files and sends a **PHI-obscured** profile (not raw rows); output is a runnable package you can edit. |
+| **Importing data** | Getting files **into** W4H: Contributions, CSV/JSON ingest, mapping. Planned ingest assistant: the **app** chooses files and sends a **PHI-obscured** profile (not raw rows); output is a runnable package you can edit. |
 | **IRB** | Wearable privacy language, HIPAA-aligned access, draft DMP from project metadata |
 | **Analysis** | How to **analyze data already in W4H**: derived metrics (e.g. energy expenditure), filter / plot / aggregate snippets **without pasting PHI** |
 
@@ -123,7 +123,7 @@ For every message:
 - Dataset **name**, schema **column names/types**, subject **counts**, aggregate date ranges
 - For a query the assistant ran: its SQL, column names and types, row count, and per-column count/mean/min/max of number columns (5 or more values). A tool result that looks like it holds an identifier is withheld and the step says so
 - Help / docs text and your question, if it passes the scan
-- **Ingest assistant (planned):** an app-built file **profile** after PHI obscuring — headers, types, sizes, redacted preview tokens — not source identifiers or GPS tracks ([ADR-024](../dev/ADR-024-ingest-assistant.md))
+- **Ingest assistant (planned):** an app-built file **profile** after PHI obscuring — headers, types, sizes, redacted preview tokens — not source identifiers or GPS tracks
 
 **Must not go to Claude**
 
@@ -195,12 +195,14 @@ Ask about **how** to import, map, or analyze; run those steps in the app, contri
 
 ## Roadmap (post-MVP)
 
-The following are **not** part of the current MVP delivery ([ADR-014](../dev/ADR-014-ai-assistant-claude.md) §13.1). They are tracked separately so pilot work on PHI-safe chat is not blocked:
+Still planned beyond what you see today:
 
-| Capability | MVP today | Post-MVP |
+| Capability | Today | Later |
 |------------|-----------|----------|
-| LLM vendor | **Claude** (Anthropic) via server proxy | OpenAI, OpenAI-compatible / on-prem ([ADR-026](../dev/ADR-026-multi-provider-llm.md)) |
-| Turn shape | Multi-step **agent tools** inside a project: lookups, scoped read-only queries, confirm cards ([ADR-034](../dev/ADR-034-agentic-ai-sql-agent.md)) | Drafts of new contributions from a query, evaluation set, readiness and data-quality tools |
-| Ingest assistant | Planned: app builds obscured profile → chat → you confirm → `csv-batch` ([ADR-024](../dev/ADR-024-ingest-assistant.md)) | Richer agent UX; still no LLM filesystem access |
+| LLM vendor | **Claude** (Anthropic) via server proxy | Other providers / on-prem |
+| Turn shape | Multi-step **agent tools** inside a project: lookups, scoped read-only queries, confirm cards | Drafts of new contributions from a query, evaluation set, readiness and data-quality tools |
+| Ingest assistant | Planned: app builds obscured profile → chat → you confirm → import | Richer agent UX; still no LLM filesystem access |
 
-Streaming replies are part of the MVP chat ([AI-01a](../dev/mvp.md)).
+Streaming replies are already part of chat.
+
+Design: [ADR-014](../dev/ADR-014-ai-assistant-claude.md), [ADR-034](../dev/ADR-034-agentic-ai-sql-agent.md).

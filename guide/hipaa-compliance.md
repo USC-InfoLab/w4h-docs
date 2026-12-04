@@ -175,7 +175,7 @@ The **"Enable anonymous usage data"** toggle in **Settings → Usage Tracking** 
 
 ## PHI-safe AI chat
 
-User-facing explanation, blocked patterns, and a demo script: [PHI-safe AI chat](ai-chat.md). Design: [ADR-014](../dev/ADR-014-ai-assistant-claude.md).
+User-facing explanation, blocked patterns, and a demo script: [PHI-safe AI chat](ai-chat.md).
 
 The optional in-app assistant has an **always-on egress filter**. Only metadata, Help/docs and allowlisted context may be sent to Claude. Clear identifiers and coordinates are blocked. Possible PHI is shown to the user to edit or confirm, and confirmations are audited. No role or setting can turn it off.
 
@@ -214,7 +214,9 @@ Use this checklist before processing real PHI:
 - Database connection uses TLS (set `DB_SSL=true` in `.env`)
 - A Business Associate Agreement (BAA) is in place with any cloud infrastructure provider
 - A HIPAA Risk Analysis has been completed for your deployment
-- If AI chat is enabled: team/platform Claude keys are configured intentionally; the PHI filter needs no configuration and cannot be turned off (ADR-014)
+- If AI chat is enabled: team/platform Claude keys are configured intentionally; the PHI filter needs no configuration and cannot be turned off
 - Break-glass password reset procedure is documented and access is restricted to authorized system administrators only
 - SSH access to the server is restricted to authorized administrators only
 - Passwords are never passed as command-line arguments — always use the interactive prompt
+
+Design: [ADR-014](../dev/ADR-014-ai-assistant-claude.md), [ADR-011](../dev/ADR-011-hipaa-audit-logging.md).

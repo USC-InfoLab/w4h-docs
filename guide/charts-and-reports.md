@@ -10,8 +10,6 @@ sort_order: 9
   an Admin can publish an interactive <strong>notebook report</strong> to the project.
 </p>
 
-Design: [ADR-029](../dev/ADR-029-visualization-component-and-reports.md), [ADR-032](../dev/ADR-032-project-analyses-add-extend-export.md).
-
 ---
 
 ## Your project's analyses
@@ -134,3 +132,5 @@ display:
 ```
 
 The API passes a sanitized `display` back with a SQL contribution's preview result. Unknown chart types and fields are dropped. (Drawing it automatically in the Run dialog is planned.)
+
+Design: [ADR-029](../dev/ADR-029-visualization-component-and-reports.md), [ADR-032](../dev/ADR-032-project-analyses-add-extend-export.md).
