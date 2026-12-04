@@ -12,7 +12,7 @@ updated_at: 2026-11-29T00:00:00.000Z
   These are the tasks for your pilot session. Each one is a goal, not instructions: finding the way is part of what we're testing. If you're stuck, say so and your facilitator will help.
 </p>
 
-Install W4H before your session: see [Install W4H on your computer](install-on-your-computer.md). Use only the sample data that comes with W4H.
+Install W4H before your session: the W4H team emails you a **private Drive or Box kit**, then follow [Install W4H on your computer](install-on-your-computer.md). Use only the sample data that comes with W4H.
 
 **If you're doing the session on your own:** for each task, write down the time you start and the time you finish in the session form you received, with your time zone. Stop a task after about 10 minutes if it isn't working, and note what happened.
 

@@ -1,16 +1,18 @@
 ---
 title: Docker Deployment
-description: Run W4H standalone (non-Spark) with Docker Compose. app, api, and a preconfigured sample notebook, against your own external PostgreSQL.
+description: For operators only. Standalone Compose against your own external PostgreSQL. Pilot testers use Install W4H on your computer and a private Drive/Box kit instead.
 card_title: Docker Deployment
 is_feature_card: false
-sort_order: 1
-updated_by: limbasiabb@gmail.com
-updated_at: 2026-08-16T00:00:00.000Z
+sort_order: 90
+updated_by: nocera@usc.edu
+updated_at: 2026-12-04T17:35:00.000Z
 ---
 
 ## Overview
 
-This guide covers the standalone (non-Spark) Docker deployment of the W4H Toolkit. It runs the app, the api, and a preconfigured sample notebook against your own external PostgreSQL instance.
+**Not for pilot testers.** If you received a Drive or Box kit from the W4H team, use [Install W4H on your computer](install-on-your-computer.md).
+
+This guide is for **operators** who run the standalone (non-Spark) Docker deployment of the W4H Toolkit against **their own external PostgreSQL**. It runs the app, the api, and a preconfigured sample notebook.
 
 <div class="alert alert-info">
   <strong>Status:</strong> Prototype in <code>w4h-docker</code> — build from sibling repos or use published images when Dep-04 lands.
