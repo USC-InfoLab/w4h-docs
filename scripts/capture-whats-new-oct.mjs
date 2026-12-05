@@ -1,6 +1,6 @@
 /**
  * October 2026 What's New captures: request access, Access queue,
- * project activity rail, People, Analytics, Run import.
+ * project activity rail, People, Analytics, Import….
  *
  * Usage (sample API + app; see dev/docs-fixtures.md):
  *   cd w4h-docs
@@ -13,6 +13,9 @@
  *   cd ../w4h-app && VITE_API_URL=http://127.0.0.1:2027/ npm run dev -- --host 127.0.0.1 --port 5174
  *   W4H_APP_URL=http://127.0.0.1:5174 W4H_API_URL=http://127.0.0.1:2027/ \
  *     node scripts/capture-whats-new-oct.mjs
+ *
+ * Import GIF only:
+ *   node scripts/capture-whats-new-oct.mjs --import-only
  */
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
@@ -229,39 +232,66 @@ async function captureAdminWorkspace(browser) {
     900
   );
 
-  await page.goto(editUrl, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(600);
-  const combined = page.getByRole('button', { name: /combined summary/i });
-  if (await combined.count()) await combined.click();
-  const firstDataset = page.locator('.dataset-selector .dataset-row, .dataset-row').first();
-  if (await firstDataset.count()) await firstDataset.click();
+  await captureImportGif(page, editUrl, `${editUrl}?tab=overview`);
+  await page.close();
+}
+
+async function captureImportGif(page, homeUrl, datasetsUrl) {
+  await page.goto(homeUrl, { waitUntil: 'networkidle' });
+  await preparePage(page);
   await page.waitForTimeout(400);
-  const runBtn = page.getByRole('button', { name: /run import/i });
   await framesToGif(
     page,
     [
       async () => {},
       async () => {
-        if (await runBtn.count()) {
-          await runBtn.click();
-          await page.waitForTimeout(800);
-          await page.locator('.modal.show, .modal.fade.show, .offcanvas.show').first().waitFor({ timeout: 4000 }).catch(() => {});
+        await page.goto(datasetsUrl, { waitUntil: 'networkidle' });
+        await preparePage(page);
+        const emptyRow = page.locator('.dataset-accordion__item').filter({ hasText: /needs ingest/i }).first();
+        if (await emptyRow.count()) await emptyRow.click();
+        else {
+          const firstDataset = page.locator('.dataset-accordion__heading').first();
+          if (await firstDataset.count()) await firstDataset.click();
         }
+        await page.getByRole('button', { name: /^(Import…|Re-run import…)$/ }).waitFor({ timeout: 5000 });
+        await page.waitForTimeout(300);
+      },
+      async () => {
+        await page.getByRole('button', { name: /^(Import…|Re-run import…)$/ }).click();
+        await page.getByRole('heading', { name: /Import into dataset|Re-run import/ }).waitFor({ timeout: 5000 });
+        await page.waitForTimeout(400);
       },
     ],
     'run-import',
     900
   );
+}
 
+async function captureImportGifOnly(browser) {
+  const creds = loadCaptureCredentials('admin');
+  await assertSampleApiAcceptsLogin(creds);
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await loginForCapture(page, creds);
+  await preparePage(page);
+  await dismissWhatsNew(page);
+
+  const projectId = await firstProjectId(page, creds.apiUrl);
+  const editUrl = `${creds.appUrl}/admin/projects/${projectId}/edit`;
+  await captureImportGif(page, editUrl, `${editUrl}?tab=overview`);
   await page.close();
 }
 
 async function main() {
+  const importOnly = process.argv.includes('--import-only');
   const guestCreds = loadCaptureCredentials('admin');
   const browser = await chromium.launch({ headless: true });
-  await captureGuestRequestAccess(browser, guestCreds.appUrl);
-  await captureSuperAdminQueue(browser);
-  await captureAdminWorkspace(browser);
+  if (importOnly) {
+    await captureImportGifOnly(browser);
+  } else {
+    await captureGuestRequestAccess(browser, guestCreds.appUrl);
+    await captureSuperAdminQueue(browser);
+    await captureAdminWorkspace(browser);
+  }
   await browser.close();
   console.log('Done →', OUT);
 }

@@ -53,7 +53,7 @@ PLAYWRIGHT_BROWSERS_PATH="$HOME/Library/Caches/ms-playwright" \
 PLAYWRIGHT_BROWSERS_PATH="$HOME/Library/Caches/ms-playwright" \
   node scripts/recapture-datasets.mjs         # Admin / app-shell Datasets
 PLAYWRIGHT_BROWSERS_PATH="$HOME/Library/Caches/ms-playwright" \
-  node scripts/capture-whats-new-oct.mjs      # request access, project rail, Analytics, Run import
+  node scripts/capture-whats-new-oct.mjs      # request access, project rail, Analytics, Import…
 ```
 
 See [media/README.md](../media/README.md) for the full capture list.

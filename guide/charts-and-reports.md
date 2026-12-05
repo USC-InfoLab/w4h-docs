@@ -18,7 +18,7 @@ The **Analytics** tab shows only the analyses your project uses. **Explore signa
 
 - **Add analysis** (Admins) lists analyses from the Contributions catalog that can run on the selected dataset, ready ones first. **Show unavailable** lists the rest with what they need (for example "Needs weight").
 - An analysis marked **Creates data** writes a new signal into the dataset, such as `mets_computed`. Its card shows whether the output exists and the last run. **Out of date** means new data was imported after that run: press **Re-run**.
-- **Open as notebook** downloads a Python notebook that calls W4H with **your own** API key (set `W4H_API_KEY`; it is never written into the file). You see only what your project membership allows.
+- **Open as notebook** downloads a notebook (`.ipynb`) that calls W4H with **your own** API key (set `W4H_API_KEY`; it is never written into the file). You see only what your project membership allows.
 - **⋯ → Remove from project** (Admins) takes a card off the tab. You can add it back later.
 
 ## Explore signals

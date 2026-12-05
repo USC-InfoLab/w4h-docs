@@ -29,7 +29,7 @@ Implementing multi-provider support during MVP would expand schema migrations, s
 Until MVP §13.1 is complete, production behavior remains:
 
 - Anthropic Messages API via `w4h-api`
-- Platform + team keys stored as Anthropic credentials (current schema)
+- Platform + lab keys stored as Anthropic credentials (current schema)
 - Super admin **default model** string for Claude model ids
 
 No user-facing provider picker in MVP. Internal refactors may introduce a provider interface **behind** Anthropic only (zero UX change).
@@ -66,7 +66,7 @@ Each adapter maps message roles, tool calls, and streaming events to a common sh
 | Scope | Provider | Model | Key |
 |-------|----------|-------|-----|
 | Platform (Super admin) | Yes | Default for quota teams | Platform |
-| Team BYOK (Admin) | Yes | Team default | Lab |
+| Lab BYOK (Admin) | Yes | Lab default | Lab |
 | Per conversation | Post-MVP optional (AI-20) | User pick from allowlist | Inherit |
 
 **Model allowlist:** server-side catalog per provider — Super admin enables models; prevents arbitrary endpoint strings.
@@ -105,3 +105,4 @@ See MVP §13.4 — AI-17. **AI-02b remains Claude for MVP.**
 | Date | Change |
 |------|--------|
 | 2026-08-26 | Initial draft — post-MVP multi-provider; MVP Claude-only preserved |
+| 2026-12-04 | [ADR-036](ADR-036-labs.md): key scope wording updated from team to lab. |

@@ -11,9 +11,10 @@ card_order: 4
 ---
 
 <p class="lead">
-  A <strong>project</strong> is a workspace for analysis (members, linked datasets, project pages).
+  A <strong>project</strong> is the study workspace: people, linked datasets, analytics, notebooks, and
+  <strong>project documentation</strong> (protocol and notes) together.
   Datasets stay owned by a <strong>team</strong>; projects <em>link</em> them — they do not move ownership.
-  Analysis notebooks live in git; browse reusable tools under <a href="{{APP_URL}}/contributions">Contributions</a>.
+  Browse reusable tools under <a href="{{APP_URL}}/contributions">Contributions</a>.
 </p>
 
 This guide is for **Admins** (and Super admins reading for context). First-week checklist: [Welcome — Admin](welcome-admin.md). It covers single-team multi-dataset projects and cross-team setups via **shares**.
@@ -26,8 +27,9 @@ This guide is for **Admins** (and Super admins reading for context). First-week 
 
 | Term | Meaning |
 |---|---|
-| **Team** | Tenancy boundary (members, IRB scope). Owns datasets. |
-| **Project** | Analysis workspace with **one** owning team. |
+| **Lab** | Research group: name, logo, Admins, AI key. The header mark and the project menu are for this lab. |
+| **Team** | Owns datasets and projects **inside one lab** (a site or sub-group). |
+| **Project** | Analysis workspace with **one** owning team. Listed with the other projects in that lab. |
 | **Link** | Attach a dataset to a project (`project_datasets`). Done on the project page. |
 | **Share** | Let **another team** use a dataset. Does **not** share the project. |
 | **Discoverable** | Other teams can see name/description under **Others** — still need a share to link/query. |

@@ -1,6 +1,6 @@
 ---
 title: Welcome — User
-description: Work in assigned projects — browse loaded datasets, run analytics contributions, and ask in chat when it is available.
+description: Work in assigned projects — browse loaded datasets, run analytics, and keep notes in project documentation.
 card_title: Welcome — User
 action_label: Next steps
 is_feature_card: true
@@ -23,11 +23,7 @@ First analysis walkthrough: [Quick Start](../quick-start.md) §5. Catalog: [Cont
 |---|---|---|
 | **1. Open your project** | Project name in the nav (dropdown) | Study info, members, and which datasets are **linked**. You cannot add datasets or edit raw tables. |
 | **2. Check loaded data** | Project → dataset overview | A dataset is **loaded** only when **tables** appear. No tables means it is not loaded yet — ask an Admin. |
-| **3. Explore and chart** | **Project analytics** → *Explore signals* | Chart any signal of a loaded dataset — time series, distributions, coverage, scatter, events — and export PNG or CSV. See [Charts and Reports](charts-and-reports.md). |
-| **4. Run analytics** | [Contributions]({{APP_URL}}/contributions) | Analysis notebooks and CLI against loaded, linked datasets. Use your **personal API key** (Profile → API keys) or a project token. Never commit keys. |
-| **5. Chat, if available** | Chat icon in the nav (⌘J / Ctrl+J) | How-to questions when a team or platform key is configured. If the panel says chat is not available, ask an Admin. Do not paste rows or identifiers — [PHI-safe AI chat](ai-chat.md). |
-
-Optional: project pages (private notes for this study — not platform Help).
+| **3. Analyze and document** | **Project analytics** · project documentation · [Contributions]({{APP_URL}}/contributions) | Chart loaded signals (*Explore signals*), continue in a notebook from an analysis card or Contributions, and keep protocol/notes in the same project’s documentation (not platform Help). Use your **personal API key** (Profile → API keys) or a project token for notebooks/CLI. Never commit keys. See [Charts and Reports](charts-and-reports.md). |
 
 ---
 

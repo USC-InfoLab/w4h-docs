@@ -18,7 +18,7 @@ Structural map of `w4h-docs` for agents and humans. **Index only** — not a sub
 | Docs screenshots / fake users | `dev/docs-fixtures.md` |
 | Guides | `guide/` |
 
-ADRs in tree: **36**. Prefer MVP + relevant ADR before inventing product rules.
+ADRs in tree: **37**. Prefer MVP + relevant ADR before inventing product rules.
 
 ## Root
 
@@ -47,7 +47,7 @@ ADRs in tree: **36**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/ADR-011-hipaa-audit-logging.md` | ADR-011 — HIPAA audit logging model |
 | `dev/ADR-012-project-dataset-linking.md` | ADR-012 — Project–dataset linking and shared-dataset projects |
 | `dev/ADR-013-brand-theming-white-label.md` | ADR-013 — Brand theming: CSS tokens now, white-label later |
-| `dev/ADR-014-ai-assistant-claude.md` | ADR-014 — PHI-safe AI chat (Claude), team keys |
+| `dev/ADR-014-ai-assistant-claude.md` | ADR-014 — PHI-safe AI chat (Claude), lab keys |
 | `dev/ADR-015-docker-deployment-packaging.md` | ADR-015 — Docker deployment packaging (standalone, non-Spark) |
 | `dev/ADR-016-paired-sample-importer-repos.md` | ADR-016 — Paired sample and importer repositories |
 | `dev/ADR-017-community-package-registry.md` | ADR-017 — Community package registry |
@@ -69,6 +69,7 @@ ADRs in tree: **36**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/ADR-033-redcap-connection.md` | ADR-033 — REDCap connection: any instance, mapped fields, sync into a dataset; write-back later |
 | `dev/ADR-034-agentic-ai-sql-agent.md` | ADR-034 — Agentic AI: tool loop, SQL agent on a scoped database role, derived signals, drafted contributions |
 | `dev/ADR-035-signal-provenance-registry.md` | ADR-035 — Signal provenance registry, measures and per-signal visibility |
+| `dev/ADR-036-labs.md` | ADR-036 — Labs: the group of teams an Admin runs |
 | `dev/ADR-README.md` | ADR Readme |
 | `dev/agentic-ai-roadmap.md` | Agentic AI roadmap (post-MVP) |
 | `dev/analytics-contributions.md` | Analytics contributions — RA handoff (METs & wear compliance) |

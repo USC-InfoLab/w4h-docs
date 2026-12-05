@@ -8,15 +8,16 @@ sort_order: 10
 
 Like [VS Code Updates](https://code.visualstudio.com/updates){target="_blank"}, W4H keeps **one current** What's New page and archives older months so history does not pile into a single document.
 
-| Release | Page |
-|---|---|
-| **December 2026 — 🌲 Pinet 0.4.0 (current)** | [What's New](../whats-new.md) |
-| October 2026 | [Release notes — October 2026](2026-10.md) |
-| September 2026 | [Release notes — September 2026](2026-09.md) |
-| August 2026 — 🧗 Peña Roja | [Release notes — August 2026](2026-08.md) |
-| July 2026 | [Release notes — July 2026](2026-07.md) |
-| June 2026 | [Release notes — June 2026](2026-06.md) |
-| March–May 2026 & earlier | [Earlier 2026](earlier-2026.md) |
+| Month | Version | Page |
+|---|---|---|
+| **December 2026** | **🌲 Pinet 0.4.0 (current)** | [What's New](../whats-new.md) |
+| November 2026 | 🌲 Pinet 0.4.0 | No separate notes — see [What's New](../whats-new.md) |
+| October 2026 | 🧗 Peña Roja 0.3.0 | [Release notes — October 2026](2026-10.md) |
+| September 2026 | 🧗 Peña Roja 0.3.0 | [Release notes — September 2026](2026-09.md) |
+| August 2026 | **🧗 Peña Roja 0.3.0** | [Release notes — August 2026](2026-08.md) |
+| July 2026 | Venga! 0.2.x | [Release notes — July 2026](2026-07.md) |
+| June 2026 | — | [Release notes — June 2026](2026-06.md) |
+| March–May 2026 & earlier | — | [Earlier 2026](earlier-2026.md) |
 
 ## Authoring convention (monthly)
 

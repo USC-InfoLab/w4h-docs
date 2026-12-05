@@ -66,7 +66,7 @@ Secrets **must not** live in the install folder. The database volume outlives an
 The stack initializes the schema and imports Help on its own. The first screen asks for **name, email and password**. That one step:
 
 - creates the person's account, marked as the **install owner**
-- creates their team and makes them its **Admin** (`team_members.role = team_admin`)
+- creates their lab and its first team (same name), and makes them its **Admin**
 - creates a **Super admin** with a random password unique to this install
 - issues API keys as at any other account creation (D-16a)
 
@@ -164,7 +164,7 @@ The build bundles every contribution with `runnable = true` in `w4h.contribution
 - ADR-028 gains a bootstrap exception, **limited to pilot installs**.
 - `w4h-docker` gains a pilot Compose file, `setup`, `backup` and `db` images, and a release step that publishes multi-architecture images (`arm64`, `amd64`).
 - The `api` image grows, because it now includes Python and all runnable importers.
-- The API gains migration tracking, first-person setup, credential reveal, mail attachments, and team-scoped log export. Roles and ACL don't change.
+- The API gains migration tracking, first-person setup, credential reveal, mail attachments, and team-scoped log export. Roles and ACL don't change. [ADR-036](ADR-036-labs.md) adds the lab object above teams while keeping this install flow.
 - Compose must stop overriding saved SMTP settings. It currently sets empty `SMTP_*` variables, and `dotenv` won't replace them, so mail saved in Settings is lost on restart.
 - `w4h-data-recorder-csv-file-importer` and `w4h-embraceplus-csv-file-importer` are public as of 2026-11-22, after a history scan for secrets and participant data.
 - Testers need Docker Desktop (check its licence terms for their organization) and disk space for the images and their data.

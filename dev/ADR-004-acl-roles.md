@@ -76,7 +76,12 @@ These are **not** a platform tier. Legacy project membership `admin` maps to `ow
 
 There is **one** Admin type. Super admin inviting the PI at onboard does not create a second role — that person is an Admin like any other. GitHub/GitLab-style orgs work the same way: many owners of equal rank, at least one must remain, and platform operators recover access. Do **not** add a “primary PI” vs “invited admin” split.
 
-A Admin **cannot remove themselves**. Another Admin (or Super admin, by inviting a replacement) must do that. The last Admin cannot be removed or demoted.
+**Inviting (Admin → app shell):** Admins belong to teams; Users belong to projects.
+
+- **Invite Admin:** the new Admin gets `team_admin` on **every team the inviting Admin runs** — the same reach as the person inviting. There is no team picker. [ADR-036](ADR-036-labs.md) (Draft) replaces this with Admin of the current **lab**.
+- **Invite User:** the inviter ticks one or more **projects**. The User joins those projects as `editor`, and `member` on each project's owning team follows automatically. There is no team picker.
+
+An Admin **cannot remove themselves**. Another Admin (or Super admin, by inviting a replacement) must do that. The last Admin cannot be removed or demoted.
 
 ### 4. Resource ACL (optional refinement)
 
@@ -170,3 +175,4 @@ Session `search_path` / DB role must follow the **active team context** for the 
 | 2026-10-04 | Global `users.role = team_admin` retired: migrated to memberships, no longer written or honoured. Creating a project/dataset needs Team admin on *that* team (dual-hat). |
 | 2026-08-13 | Product UI short name **Admin** (was “Project admin”); roles remain Super admin · Admin · User. |
 | 2026-10-23 | Super admin narrowed to Platform Admin only: access-request approval, Contributions, settings, audit/usage — not team roster, trial users, projects, datasets, or ingest. Effective Team admin is membership-only. |
+| 2026-12-04 | Invite model: an invited Admin gets the inviter's teams; an invited User is invited to projects (team membership follows). No team picker on Invite. |

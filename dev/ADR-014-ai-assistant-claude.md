@@ -1,10 +1,10 @@
 ---
-title: "ADR-014 — PHI-safe AI chat (Claude), team keys"
-description: Cursor-like multi-chat; per-team Anthropic keys; platform admin key; PHI-safe mode by default
+title: "ADR-014 — PHI-safe AI chat (Claude), lab keys"
+description: Cursor-like multi-chat; per-lab Anthropic keys; platform admin key; PHI-safe mode by default
 updated_by: nocera@usc.edu
 updated_at: 2026-11-28T00:00:00.000Z
 ---
-# ADR-014 — PHI-safe AI chat (Claude): team-paid keys, context, egress filter
+# ADR-014 — PHI-safe AI chat (Claude): lab-paid keys, context, egress filter
 
 **Status:** Accepted  
 **Date:** 2026-07-22  
@@ -38,15 +38,15 @@ Product name in the UI: **PHI-safe AI chat** (badge / mode label when the egress
 
 | Key scope | Who configures | Who pays | Used when |
 |-----------|----------------|----------|-----------|
-| **Team Claude key** | Admin → Project settings (lab key); Super admin → Settings or team edit | That team / PI | Chat from app shell while acting in that team context |
+| **Lab Claude key** | Admin → Lab settings; Super admin → Settings (quota only) | That lab / PI | Chat from app shell while acting in that lab context |
 | **Platform Claude key** | Super admin (Platform Admin → Settings) | Institution / platform ops (optional) | Platform Admin shell only (ops, docs authoring help, deployment Q&A) |
 
 - Keys are stored **server-side only** (encrypted or secrets store); UI shows prefix/last-four, never plaintext after save.
 - No global shared “W4H project” Anthropic key for end-user trial traffic in MVP — avoids surprise bills and clarifies BAA / data-processing responsibility per team.
-- If neither team nor platform key is configured for the active context, chat shows a clear empty state (Admin: Project settings; Super admin: Settings); the rest of the app keeps working. Per-member chat usage is on Project people.
+- If neither lab nor platform key is configured for the active context, chat shows a clear empty state (Admin: Lab settings; Super admin: Settings); the rest of the app keeps working. Per-member chat usage is on Project people.
 - Model id (e.g. Claude Sonnet/Opus family) is configurable per key scope with a safe default; each message stores `model` + prompt-pack version for reproducibility (pilot reporting).
 
-**CTSI pilot reflection:** Team-scoped keys match how CTSI-affiliated labs already buy cloud AI: each trial tenancy opts in and pays. The optional Super admin key lets platform operators use the same UX for admin tasks without charging a PI’s key. Pilot evaluation (M8) can treat assistant-assisted task time as a Knowledge Transfer / Usability measure without requiring a central LLM budget.
+**CTSI pilot reflection:** Lab-scoped keys match how CTSI-affiliated labs already buy cloud AI: each trial tenancy opts in and pays. The optional Super admin key lets platform operators use the same UX for admin tasks without charging a PI’s key. Pilot evaluation (M8) can treat assistant-assisted task time as a Knowledge Transfer / Usability measure without requiring a central LLM budget.
 
 ### 2. UX — Cursor-like multi-chat (per user)
 
@@ -119,7 +119,7 @@ The filter is heuristic and defense-in-depth; it is not a certification that eve
 - Teams must obtain Anthropic access (and possibly a BAA) — document in Help
 - Filter is heuristic — not a substitute for institutional review; false negatives remain possible, and a user can wrongly confirm an unclear match
 - Prompt/context size and cost need budgets and citation discipline
-- Dual keys (team vs platform) require careful context switching when Super admins also hold team memberships
+- Dual keys (lab vs platform) require careful context switching when Super admins also hold lab memberships
 
 ## MVP requirement mapping
 
@@ -137,6 +137,7 @@ See MVP §13.1 (AI-01a…AI-02c, AI-13…AI-16). AI-05…AI-12 remain modes/skil
 | 2026-08-16 | Chat mode **Process** renamed **Analytics** (Help = platform how-to; Analytics = methods/code). |
 | 2026-08-25 | Import mode may receive an **app-built, PHI-obscured file profile** (headers, types, sizes, redacted preview cells) as part of the ingest assistant ([ADR-024](ADR-024-ingest-assistant.md)). Claude still has no filesystem access and must not receive unredacted rows. |
 | 2026-08-25 | Lab Anthropic key + PHI filter live on **Project → Settings**; per-member chat usage stays on **Project → People**. |
+| 2026-12-04 | [ADR-036](ADR-036-labs.md): key ownership and usage scope move from team to **lab** (`lab_ai_settings`). Admin config location is **Lab settings**. |
 | 2026-11-28 | Implementation: the app uses **streaming replies** with **Stop**; stopped answers are stored and recorded as `ai.chat` with `stopped: true` and estimated tokens, so Stop cannot bypass the quota. Follow-up suggestion buttons (stripped from history before the PHI scan and the Claude call), per-question context pills, a context-change note (names only, PHI-scanned), and readable provider errors (detail for Super admin). The egress filter is unchanged. File attachments and voice dictation were first held back (see below). |
 | 2026-11-28 | **Mode picker removed** (Help · Import · IRB · Analytics). One prompt covers all topics; `mode` is no longer sent to or recorded by `POST /ai/chat`, and every reply has a 4096-token cap. Where ADR-024 and ADR-025 say *Import mode* or *Analytics mode*, read it as chat on that topic. |
 | 2026-11-28 | **PHI filter is mandatory.** Permissive mode, `PHI_CONFIRM` / `confirm_no_phi`, both settings controls and the PHI-safe badge are removed; rows previously set to permissive are now filtered strictly. Shell and team pills removed. |

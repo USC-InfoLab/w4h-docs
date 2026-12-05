@@ -48,7 +48,7 @@ A possible workflow: export a report to Markdown and treat each `##` section as 
 ### 5. Platform Help is edited in git only
 
 - Platform Help is written and reviewed in the `w4h-docs` repo, then imported into the app (Doc-01, Doc-02, Doc-04). The app keeps rendering it.
-- The **in-app Help editor is dropped** (Doc-05 retired). Removing it from `w4h-app` is a follow-up task.
+- The **in-app Help editor is dropped** (Doc-05 retired). Help in `w4h-app` is read-only (no Edit / Delete / New); Super admin **Refresh Docs** still imports from `w4h-docs`.
 - Docs **export to zip** (Doc-03, Doc-07) stays as a backup, not as an editing path.
 
 ### 6. Contributed docs (later)

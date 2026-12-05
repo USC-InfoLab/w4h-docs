@@ -30,8 +30,8 @@ Researchers have also asked to:
 
 ### 1. The Analytics tab lists the project's analyses, with an Add button
 
-- A project has a list of **added analyses** (`w4h.project_analyses`). The tab shows one card per added analysis, for the selected dataset. It does not list the catalog.
-- **Built-in analyses** are added by default: **Explore signals** (A-10), **Cohort comparison** (A-03) and **Cohort summary** (A-01a/A-04). A project Admin can remove one; removing stores a hidden row, so it can be added back. Built-ins are app components, not catalog rows.
+- A project has a list of **added analyses** (`w4h.project_analyses`). The tab shows one card per added analysis. It does not list the catalog. Analyses belong to the **project**. Views that read tables (Explore signals, wear and activity, catalog jobs) pick a **dataset on the card**.
+- **Built-in analyses** added by default: **Explore signals** (A-10) and **Reports** (ADR-029 snapshots). **Wear and activity**, **Cohort comparison**, and **Ask in SQL** are opt-in via **+ Add analysis** — they are app components, not catalog contributions. A project Admin can remove a built-in; removing stores a hidden row, so it can be added back.
 - **+ Add analysis** (project Admins) opens a picker of published catalog analyses (SQL jobs, notebooks, CLIs; not importers, sample data or Postgres extensions). The API reports **readiness** for the selected dataset from the contribution's `manifest.yaml` `requires[]` (signal types), not from hard-coded slugs. The picker shows ready analyses first; the rest sit behind **Show unavailable**, each with the reason (for example "needs weight").
 - Users see the same cards as Admins (A-07 parity). Only Admins add, remove and run producers.
 

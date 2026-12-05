@@ -59,7 +59,7 @@ W4H’s **PHI-safe** label means:
 | Apply the same filter to **every** team and role, with no setting to turn it off | Replace a **Business Associate Agreement (BAA)** with Anthropic or your cloud host |
 | Proxy Claude through the API so the **browser never holds** the Anthropic key | Treat chat transcripts as the HIPAA **audit log** |
 
-Chat is optional. If no team or platform key is configured, the rest of the app still works.
+Chat is optional. If no lab or platform key is configured, the rest of the app still works.
 
 The filter is **always on**, for every team and role. **Clear identifiers** are blocked. When it is **not clear** that something is PHI, chat shows what it found and you choose **Edit** or **Not PHI, send anyway**.
 
@@ -87,7 +87,7 @@ The API resolves the UI role from the signed-in user and the active team (not fr
 | UI role | Who | How the assistant should answer |
 |---------|-----|----------------------------------|
 | **Super admin** | Platform role Super admin | Platform Admin: SMTP, approve access requests (Admin invitation), audit, usage, settings, Contributions catalog CRUD. Not day-to-day PI trial work. |
-| **Admin** | Team admin on the active team | App shell: create projects, link datasets, invite members, share datasets, lab AI key on Project settings, chat usage on Project people. Not Platform Admin. |
+| **Admin** | Team admin on the active lab | App shell: create projects, link datasets, invite members, share datasets, lab AI key on **Lab settings**, chat usage on Project people. Not Platform Admin. |
 | **User** | Everyone else in the app shell | Work in assigned projects: linked datasets, project pages, personal API key / project token, browse Contributions. Point “create / invite / ingest” tasks to an Admin. |
 
 If a task needs a higher role, the assistant should say **who** can do it instead of inventing a button that user cannot see.
@@ -104,8 +104,8 @@ Claude calls are proxied by the API.
 
 | Source | Who configures | When it is used |
 |--------|----------------|-----------------|
-| **Team (lab) key** | Admin → **Project settings**, or Super admin → Settings → Lab Anthropic key | App-shell chat for that team (the lab pays Anthropic). Member usage is listed on **Project people**. |
-| **Provisioned platform key** | Super admin → Settings | Platform Admin chat, and labs with **no** team key, until the **monthly token quota** is used |
+| **Lab key** | Admin → **Lab settings**, or Super admin → Settings → Lab Anthropic key | App-shell chat for that lab (the lab pays Anthropic). Member usage is listed on **Project people**. |
+| **Provisioned platform key** | Super admin → Settings | Platform Admin chat, and labs with **no** lab key, until the **monthly token quota** is used |
 
 The saved key is shown as a **masked prefix** (not an empty `sk-ant-…` field). Paste a new value to replace it, then Save; the full secret is never returned. **On file** only means ciphertext (or `ANTHROPIC_API_KEY`) is present. **Live** means Anthropic accepted the key. A stored key Anthropic rejects is **Rejected by Anthropic**. Super admin sets the **default model** from Anthropic’s model list when the key is live; otherwise from a built-in Claude catalog.
 

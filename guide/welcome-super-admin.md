@@ -25,7 +25,7 @@ Longer walkthrough: [Quick Start](../quick-start.md) §1.
 | **2. Allowed domains** | API environment `ACCESS_REQUEST_ALLOWED_DOMAINS` | Which email domains may request access (default `usc.edu`; exact match, comma-separated). Needs SMTP and `APP_URL` from step 1. |
 | **3. Onboard Admins** | **Access** (Platform Admin menu) | Review the **Pending** queue (self-service requests) and **Approve** or **Decline**. For someone you already know, use **Invite Admin…** on that page — same invitation, no team chosen for them. Admins always create their own team after sign-in. |
 | **4. Refresh Help** | Settings → Documentation Management → **Refresh Docs** | Pulls pages from `w4h-docs` (including this checklist). |
-| **5. Optional Claude** | Settings → PHI-safe AI chat | Platform key + per-team monthly quota, or leave teams to paste their own key. [PHI-safe AI chat](ai-chat.md). |
+| **5. Optional Claude** | Settings → PHI-safe AI chat | Platform key + per-lab monthly quota, or leave labs to paste their own key in **Lab settings**. [PHI-safe AI chat](ai-chat.md). |
 | **6. HIPAA checklist** | [HIPAA Compliance](hipaa-compliance.md) | Audit log, TLS, backups, BAA — before real PHI. |
 | **7. Samples sandbox (ops)** | Platform **seed** / migrations (`w4h-sample`, docs fixtures) | Canonical **read-only** sample datasets and the W4H Samples project are loaded by seed jobs — not by Super admin in the dataset or project UI. |
 

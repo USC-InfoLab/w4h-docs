@@ -56,7 +56,7 @@ After login, finish these one-time configuration steps under **Settings** (`{{AP
 |---|---|---|
 | Verify database connection | Settings → Database | Confirm credentials are saved and the connection is healthy |
 | Configure SMTP (optional) | Settings → Mail Server | Required for password resets and user invitations — see [SMTP Configuration](guide/smpt-configuration.md) |
-| Optional Claude key | Settings → PHI-safe AI chat | Platform key + per-team monthly token quota for provisioned chat; teams may instead paste their own Anthropic key |
+| Optional Claude key | Settings → PHI-safe AI chat | Platform key + per-lab monthly token quota for provisioned chat; labs may instead paste their own Anthropic key on Lab settings |
 | Refresh documentation | Settings → Documentation Management → **Refresh Docs** | Imports pages from the `w4h-docs` source repository into the platform |
 
 Then onboard PIs as they ask for access (see [Request access](#request-access-new-pi) below):
@@ -76,7 +76,7 @@ Open to **USC researchers** for now.
 1. On the login screen, read **How researchers join**, then click **Request access**.
 2. Enter your name, **USC email**, lab/department, and a short purpose — no patient or study data.
 3. Open the confirmation link W4H emails you (valid for 24 hours). Until you do, nobody sees your request.
-4. A person reviews it. If approved you receive an **invitation** to set your password. On your first sign-in W4H asks you to **create your team** — you name it and are its **Admin**. You can add more teams later from the **Team** dropdown (**New team**); nobody approves them.
+4. A person reviews it. If approved you receive an **invitation** to set your password. On your first sign-in W4H asks you to **name your lab** — you become its **Admin**, and W4H creates its first team with the same name. You can add more teams later from the account menu (**New team**); nobody approves them.
 
 You will not be told whether an account already exists for an address, and a request from an address that is not on an allowed domain is rejected.
 
@@ -88,7 +88,7 @@ For local development setup (cloning repos, `npm run dev`, environment variables
 
 ## 2. Create your team and a project (Admin)
 
-**Start with a team.** A team is your lab or study group — the boundary for your people, datasets and projects. On your first sign-in W4H asks you to **create your team**: give it a name and you are its **Admin**. Need another for a separate study? **Team** dropdown → **New team**. Nobody approves teams; the Super admin does not create them. Then: create a project, add datasets, **invite people** (§4).
+**Start with a lab.** On your first sign-in W4H asks you to name your lab (research group). W4H creates its first team with the same name, and you are its Admin. Teams inside a lab own datasets and projects (for example, sites or sub-groups). Need another team for a separate study? Account menu → **New team**. Nobody approves teams; the Super admin does not create them. Then: create a project, add datasets, **invite people** (§4).
 
 Projects are the central unit of work — every dataset link and member assignment is scoped to a project.
 
@@ -131,10 +131,10 @@ Clone or run them from Contributions / CLI / Jupyter. Do not re-ingest Super-adm
 ## 4. Invite users (admin)
 
 1. Configure **SMTP** and set **`APP_URL`** to your public app base URL (required for invitation links) — see [SMTP Configuration](guide/smpt-configuration.md).
-2. Go to **Users** and click **Invite User**.
-3. Enter email, optional name, and role. **Admin** can ingest dataset tables. **User** can run analytics on loaded data.
-4. Click **Send Invite**. The invitee receives a **time-limited link** to set their own password and activate the account. Passwords are never sent by email.
-5. Pending invites can be **resent** or **revoked** from the user edit screen.
+2. Go to **People** and click **Invite**.
+3. Enter email and optional name. Pick **Admin** (full access to this lab) or **User** (tick the projects they may work on).
+4. Click **Send invite**. They get a **time-limited link** to set their own password. Passwords are never sent by email. An email that already has an account is updated instead of creating a second invite.
+5. Pending invites can be **resent** or **revoked** from the person edit screen.
 
 User accounts are never hard-deleted — they can be discontinued and resumed later.
 
@@ -201,7 +201,7 @@ The assistant answers for your **role** (Super admin · Admin · User) and links
 
 Switch modes only when you need them: **Import** (load and map files), **IRB** (draft privacy / DMP language), **Analytics** (methods and notebook snippets for data already in W4H).
 
-Do **not** paste subject IDs, emails, GPS, CSV cells, or raw samples. If the panel says chat is not available, an Admin adds a lab key under **Project settings**, or Super admin configures a platform key (step 1 above). Full guide: [PHI-safe AI chat](guide/ai-chat.md).
+Do **not** paste subject IDs, emails, GPS, CSV cells, or raw samples. If the panel says chat is not available, an Admin adds a lab key under **Lab settings**, or Super admin configures a platform key (step 1 above). Full guide: [PHI-safe AI chat](guide/ai-chat.md).
 
 ---
 
@@ -241,7 +241,7 @@ Documentation is organized into doc types — each type is a folder in the sourc
 | Work in a project as User | App shell → Project / Contributions · [Welcome — User](guide/welcome-user.md) |
 | Manage datasets | App shell → Datasets (Team admin) |
 | Load tables (runnable importer) | Project workspace → Project datasets → select dataset → **Import…** or **Re-run import…** in overview |
-| Invite people | App shell → project → Project people (Admin) |
+| Invite people | App shell → **People → Invite** (Admin) |
 | Issue a data-access token | Project workspace → Database access |
 | Configure email | Platform Admin → Settings → Mail Server |
 | Refresh docs from source | Platform Admin → Settings → Documentation Management |

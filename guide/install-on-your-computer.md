@@ -50,7 +50,7 @@ Until that email arrives, there is nothing to install from Help alone.
 
 The first screen, **Create your account**, asks for your **name, email and password**. You become the **Admin** of a new team and the owner of this installation.
 
-- The next screen shows your **recovery record**: the password of a separate Super admin account that manages this installation, and the database credentials. Use **Download recovery record**, or copy it into your password manager. If you lose it, download it again any time from **Profile → Recovery record** after entering your own password.
+- The next screen shows your **recovery record**: the password of a separate Super admin account that manages this installation, and the database credentials. Use **Download recovery record**, or copy it into your password manager. You can get another copy later from **Profile → Recovery record** (confirm with your own password, the same way API keys are revealed).
 - Use your own account for daily work. After that, sign in with your password, or with a code sent to your email.
 
 ## Email

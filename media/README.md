@@ -77,8 +77,10 @@ node scripts/recapture-smtp-usage.mjs
 node scripts/recapture-setup-gif.mjs
 # Datasets catalog (Admin app shell — Datasets selected):
 node scripts/recapture-datasets.mjs
-# October 2026 flows (request access, project rail, Analytics, Run import):
+# October/December flows (request access, project rail, Analytics, Import…):
 node scripts/capture-whats-new-oct.mjs
+# Import GIF only:
+node scripts/capture-whats-new-oct.mjs --import-only
 ```
 
 Docs captures overwrite Username / From / Help email with `noreply@example.com` and
