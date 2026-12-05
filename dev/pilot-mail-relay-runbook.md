@@ -29,7 +29,18 @@ The container relay in `w4h-docker/mail-relay/` follows the same contract (`READ
    *Anyone* means anyone can reach the URL, but every request needs a valid tester token.
 5. Add the W4H team mailboxes that installs send to on their own, as single addresses on **Allowed**: usage logs (`TELEMETRY_TO`) and **Report an issue** (`HELP_EMAIL`). Kits carry both addresses in their `.env`.
 
-**Updating the code later:** **Deploy → Manage deployments →** edit the deployment **→ Version: New version**. This keeps the same URL. A *new deployment* would change it and break every kit.
+**Updating the code later:** bump `RELAY_VERSION` in `Code.gs`, then either paste in the web editor and **Deploy → Manage deployments →** edit **→ Version: New version**, or use clasp from `w4h-docker/mail-relay/apps-script/` (`push` then `update-deployment` with the existing `AKfyc…` ID). Either way, keep the same URL. A *new deployment* would change it and break every kit. After a live update, `GET` the `/exec` URL should return `{"ok":true,"service":"w4h-mail-relay","version":"…"}`.
+
+## SMTP password — testers never set one
+
+Pilot kits use **W4H mail**, not a Gmail password:
+
+| Who | What they put in `.env` |
+|---|---|
+| Tester (default) | `W4H_MAIL_RELAY_URL` (the `/exec` URL) and `W4H_MAIL_RELAY_TOKEN` from **Issue token**. No `SMTP_PASS`. |
+| Tester who wants their own mail server | **Profile → Email → Use your own mail server instead** (host, user, password). That overrides the relay on that install only. |
+| W4H team, Apps Script relay | Nothing. The script sends as the signed-in Gmail account; there is no app password. |
+| W4H team, **container** relay only | Gmail **app password** in `mail-relay/relay.env` as `SMTP_PASS` or `SMTP_PASS_FILE`. Not in tester kits. |
 
 ## Add a tester
 
