@@ -46,6 +46,7 @@ This directory contains ADRs for the W4H wearables toolkit. Each file captures t
 | [ADR-034](ADR-034-agentic-ai-sql-agent.md) | Agentic AI: tool loop, SQL agent on a scoped database role (replaces "no free SQL"), derived signals, drafted contributions (consolidates ADR-025, the agentic proposal, ADR-032 §3/§4/§7) | Accepted |
 | [ADR-035](ADR-035-signal-provenance-registry.md) | Signal provenance registry: producer, measure and review status per signal; saved query results project-only until validated and shared; catalog first by measure (amends ADR-034 §6) | Accepted |
 | [ADR-036](ADR-036-labs.md) | Labs: a lab holds one or more teams and is run by its Admins; lab logo or wordmark, AI keys and usage (amends ADR-004, ADR-014, ADR-026, ADR-028, ADR-031) | Accepted |
+| [ADR-037](ADR-037-team-sql-modules.md) | Team contribution drafts: any catalog kind stored on the team, not the public catalog | Draft |
 
 ## What is an ADR?
 

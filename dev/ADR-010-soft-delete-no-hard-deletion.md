@@ -2,7 +2,7 @@
 title: "ADR-010 — Soft-delete only: no hard deletion of users, teams, or datasets"
 description: ""
 updated_by: nocera@usc.edu
-updated_at: 2026-07-05T01:23:50.000Z
+updated_at: 2026-12-06T00:00:00.000Z
 ---
 **Status:** Accepted  
 **Date:** 2026-07-04  
@@ -74,6 +74,19 @@ Retention enforcement: a PostgreSQL rule or trigger prevents deletion. Long-term
 Archiving a dataset or project makes it invisible in the default UI and prevents new data ingestion or analysis runs. It does not delete data. Archived datasets remain queryable by Super admins and Team admins for audit and IRB reporting purposes. Sharing agreements on archived datasets are automatically revoked.
 
 Archiving a **project** does not cascade to its datasets: `project_datasets` links and any `dataset_shares` scoped to that project stay exactly as they were. Unarchiving the project restores it with no further action needed. This is the opposite direction from the dataset-archive case above (a dataset archiving revokes *that dataset's own* shares) — the two are independent, and a project archiving never touches dataset or share records.
+
+### Clearing imported tables is not catalog deletion
+
+Researchers often need to throw away a botched ingest and load again. **`POST /datasets/:id/clear-data`** drops that dataset's exclusive `ds_*` schemas and deletes `w4h.tables` / `w4h.signal_provenance` rows for it. The **catalog row stays** (`w4h.datasets`), along with shares, `project_datasets` links, `contribution_runs`, and the append-only audit log (`dataset.clear_data`).
+
+This is allowed because it is the same write as ingest (replace the physical tables), not destruction of the dataset identity:
+
+- Same ACL as ingest (`assertCanIngestDataset`): owning-team Admin, or project owner of the owning team. Super admin does not clear PI data. `read_only` samples and archived datasets are refused.
+- Body must send `confirm: true` and `confirm_name` matching `datasets.name` exactly.
+- Only schemas matching `^ds_[a-z0-9_]+$` that no other dataset lists in `w4h.tables` are dropped.
+- After a clear, the empty catalog row can still be deleted (existing empty-row exception), or the researcher can **Import…** again.
+
+Full re-import (D-33) remains the path when the same files should be reloaded in place. Clear is for starting from an empty dataset without archiving.
 
 ## Consequences
 

@@ -101,7 +101,8 @@ Two terms from the request are **not** agent roles in W4H:
 AI may **draft** a contribution package. It may not publish one.
 
 - **Form:** prefer a `kind: sql` package (ADR-023) — `manifest.yaml` + SQL template — because the engine binds identifiers from `w4h.tables` and the draft cannot reach the filesystem or the network. Runnable (`run.sh`) drafts are allowed only as files for a person to review; W4H never executes AI-generated `run.sh`.
-- **Lifecycle:** same as ADR-024 generated importers — private to the author's project, validated on the server (manifest schema, SQL parsed and bound against the project's datasets, dry run on aggregates only), then **submitted** to the Super admin for review. Not auto-catalogued, not Discoverable, not shared.
+- **Prototype files:** while chatting, `start_contribution` / `write_module_file` store text files on the conversation (`ai_conversations.draft_files`). For **activPAL** Events CSVs, `start_activpal_importer` seeds an importer from the header line only. A team Admin can copy them to **`w4h.team_modules`** ([ADR-037](ADR-037-team-sql-modules.md)): any catalog kind, team-private. Notebooks are zip files, not hosted. Zip export; Super admin still catalogs a GitHub repo. W4H does not OAuth to GitHub and never executes AI `run.sh`.
+- **Lifecycle:** draft in chat → save to team → iterate / preview SQL → zip to GitHub → Super admin catalogs. Not auto-catalogued, not Discoverable. In-app submit into `w4h.contributions` is still not a product path.
 - **Provenance:** the draft records `generated_by: ai`, model id, prompt-pack version, and the conversation id; the catalog row keeps it after review.
 
 ### 7. Use cases assessed
@@ -179,3 +180,4 @@ Does **not** supersede ADR-014.
 |------|--------|
 | 2026-08-26 | Initial draft — post-MVP agent tools; bounded loop; confirm gates; ADR-024 stays app-orchestrated for MVP |
 | 2026-11-27 | Added agent roles (§5), AI-drafted contributions (§6), assessment of proposed use cases (§7), aggregate-tool PHI rules incl. stripping per-subject wear rows and k=5 suppression (§3a), and the MVP **data readiness check** proof of concept (§8, AI-21). Deterministic tool functions may ship in MVP; the loop stays post-MVP. |
+| 2026-12-05 | §6 prototype files live on the conversation; zip export for GitHub; no GitHub OAuth; still never execute AI `run.sh`. |

@@ -31,7 +31,7 @@ Telling these apart by table name (refusing `mets`, `hr_anomaly`, …) only work
 | Field | Meaning |
 |---|---|
 | `producer_kind` | `import` (file or API ingest), `redcap`, `contribution` (catalog method), `query` (saved query, person or AI) |
-| `producer` | Slug and pinned version · query id and SQL · source name or REDCap host and project |
+| `producer` | Slug and pinned version · for imports, `from` (`fixtures` · `sample` · `files`) · query id and SQL · vendor `source_name` or REDCap host and project. Last ingest time is `updated_at` (API `imported_at`). |
 | `measure_key` | What it measures, from the platform list (§2); optional |
 | `sources` | Tables read to produce it |
 | `generated_by` | `user` or `ai` (queries) |
@@ -42,7 +42,7 @@ Telling these apart by table name (refusing `mets`, `hr_anomaly`, …) only work
 
 It is keyed by dataset, not project: the signal lives in the dataset, and one dataset serves several projects. The project is recorded on the row.
 
-Every producer writes its row: `importCsvBatch` (imports, REDCap, and contributions that write through `csv-batch` and name themselves with `contribution: "<slug>"`, recorded as that contribution only if the slug is a published catalog entry), the SQL contribution engine (catalog methods), and **Save as signal** (queries). Existing signals are backfilled when the schema is applied; earlier saved queries become project-only.
+Every producer writes its row: `importCsvBatch` (imports, REDCap, and contributions that write through `csv-batch` and name themselves with `contribution: "<slug>"`), the SQL contribution engine (catalog methods), and **Save as signal** (queries). File importers always send the catalog slug, the running version (`contribution_version`, filled from the catalog pin when omitted), and `import_from` (`fixtures` for in-repo test CSVs, `sample` for a sibling sample package, `files` for a user dump). Existing signals are backfilled when the schema is applied; earlier saved queries become project-only.
 
 ### 2. Measures: one platform-wide list
 
@@ -93,3 +93,9 @@ Clashes are found by **measure**:
 | `GET /contributions/measures` · `POST /contributions/measures` | Anyone signed in · Super admin |
 
 Each change is audited (`dataset.signal.validate`, `dataset.signal.share`, `dataset.signal.unshare`, `dataset.signal.measure`, `measure.create`, `contribution.measures.update`).
+
+## Changelog
+
+| Date | Change |
+|---|---|
+| 2026-12-06 | Import provenance stores catalog slug, pinned version, and `from` (`files` · `sample` · `fixtures`). Listings show `imported_at` from `updated_at`. `review_status: source` is the **Imported** badge. |

@@ -55,7 +55,8 @@ Product name in the UI: **PHI-safe AI chat** (badge / mode label when the egress
 - Per thread: **rename**, **pin**, **delete**, resume history, streaming replies.
 - **Context pills** (visible, removable before send): page, project, current Help page or contribution. Shell, role and team are always sent and are **not** pills: they select the role rules and the API key, so a user cannot remove them.
 - **No PHI-safe badge or toggle.** The filter is mandatory, so there is no state to show.
-- **Topics, no mode picker:** one assistant covers using W4H, importing, IRB drafting and analysis (AI-03…AI-08) and infers the topic from the question. Research tools AI-09…AI-12 attach as guided flows later, not separate apps.
+- **Topics, no topic picker:** one assistant covers using W4H, importing, IRB drafting and analysis (AI-03…AI-08) and infers the topic from the question. Research tools AI-09…AI-12 attach as guided flows later, not separate apps.
+- **Agent vs Ask** (not a topic picker): **Agent** runs the ADR-034 tool loop in the app shell; **Ask** is Q&A only (`POST /ai/chat` with `agent: false`). Default is Agent. Composer menus for mode, model and effort are unboxed text, like the + menu.
 - Chats are **private to the user** (no share-thread in MVP).
 
 ### 3. Context packing (docs / domain / shell aware)
@@ -144,3 +145,5 @@ See MVP §13.1 (AI-01a…AI-02c, AI-13…AI-16). AI-05…AI-12 remain modes/skil
 | 2026-11-28 | Project sections are labelled **Project home · datasets · documentation · analytics · people · settings** plus **JupyterLab** (a shared server, not a project section), to separate them from the team catalog, Help and Platform Admin pages of the same name. Older ADR text saying “Analytics tab” or “Project → Settings” means these. |
 | 2026-11-28 | **Text attachments and on-device dictation.** Attachments are `.txt`/`.md`, PHI-scanned (name and content) and row-checked **by the server**. Dictation requires on-device recognition (`processLocally`); the browser's cloud recognizer is never used. Both feed the same mandatory filter. |
 | 2026-11-28 | **Clear vs unclear matches.** Unclear matches are surfaced with the matched text for an edit-or-send decision (`PHI_REVIEW`, `confirm_not_phi`). Clear identifiers stay blocked with no override. |
+| 2026-12-06 | Composer: unboxed **Agent / Ask**, model and effort menus (no form-select boxes). Agent vs Ask is tools on/off ([ADR-034](ADR-034-agentic-ai-sql-agent.md)), not Help · Import · IRB · Analytics. |
+| 2026-12-06 | Composer **`/usage`**: local quota/billing card from `GET /ai/status` (no Claude call). Mentions (`@dataset`) and other slash commands are later. |

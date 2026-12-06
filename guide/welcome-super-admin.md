@@ -57,6 +57,6 @@ Local development (clone, `npm run dev`): [Developer Setup](../dev/developer-set
 
 Platform Admin home shows health (database, SMTP, audit log), usage, and attention (pending invites, teams without an Admin). Use **Audit log** and **Usage** for ops; those are not the same ledger ([HIPAA Compliance](hipaa-compliance.md)).
 
-**Contributions** is only the **production listing**. Authors and the W4H team vet modules on a laptop or a **staging** deployment, as Admin, not here. You publish (or deprecate) a row after that. You do not ingest into a PI’s project. See [Contribute a module](contribute-a-module.md).
+**Contributions** is only the **production listing**. An Admin sends you a **public git URL** ([Submit a contribution](submit-a-contribution.md)). You paste it here → **Fetch repo info** → save as **published** (pin a `v*` tag when they cut one). You do not ingest into a PI’s project. Authors: [Contribute a module](contribute-a-module.md).
 
 Design: [ADR-004](../dev/ADR-004-acl-roles.md), [ADR-028](../dev/ADR-028-platform-access-requests.md).

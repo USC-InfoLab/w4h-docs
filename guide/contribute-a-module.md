@@ -5,7 +5,7 @@ card_title: Contribute a module
 sort_order: 3
 ---
 
-Ship **one git repo** that does one job. The repo must include tests and a `contribution.yaml` so anyone can vet it the same way. Worked example: **w4h-fitbit-csv-file-importer**. The same layout is used by **w4h-glucose-monitor-csv-file-importer** (Dexcom Clarity and FreeStyle Libre), **w4h-data-recorder-csv-file-importer** (Empatica E4), and **w4h-embraceplus-csv-file-importer** (Empatica Cloud per-minute CSVs). File importers cite public layouts and keep only synthetic rows in `tests/fixtures/`.
+Ship **one git repo** that does one job. The repo must include tests and a `contribution.yaml` so anyone can vet it the same way. Worked example: **w4h-fitbit-csv-file-importer**. The same layout is used by **w4h-glucose-monitor-csv-file-importer** (Dexcom Clarity CSV, FreeStyle Libre CSV and `.txt`), **w4h-data-recorder-csv-file-importer** (Empatica E4), and **w4h-embraceplus-csv-file-importer** (Empatica Cloud per-minute CSVs). File importers cite public layouts and keep only synthetic rows in `tests/fixtures/`.
 
 Use the **local app** (`npm run dev` in w4h-api + w4h-app). Do not use Docker for this, and do not ingest into W4H Samples.
 
@@ -30,9 +30,13 @@ Two test lanes:
 1. **Automated** — `pytest` against in-repo fixtures. No network.
 2. **Live** — `./run.sh import` / in-app Run. Prefers sibling sample files; falls back to the same fixtures if that repo is not checked out.
 
-`inputs` is the form contract. Today in-app Run injects `dataset_id` as `W4H_DATASET_ID`. A `files` input is what makes **Import…** offer a drop zone. Optional fields on that input are the dialog copy (`summary`, `note` with `{dataset}`, `drop_label`, `files_button`, `folder_button`), `accept` (`csv`, `zip`), and, when a dump mixes other files in, `include` (path segment to keep), `detect` (path segment that selects this importer), `ignored`, and `empty`. A `zip` in `accept` is stored as-is; that importer opens it. The dialog reads the sibling `contribution.yaml`. It does not hard-code device instructions.
+`inputs` is the form contract. Today in-app Run injects `dataset_id` as `W4H_DATASET_ID`. A `files` input is what makes **Import…** offer a drop zone. Optional fields on that input are the dialog copy (`summary`, `note` with `{dataset}`, `drop_label`, `files_button`, `folder_button`), `accept` (`csv`, `zip`), and, when a dump mixes other files in, `include` (path segment to keep), `detect` (path or glob that selects this importer), `detect_headers`, `keywords` (dataset name **and** file path), `ignored`, and `empty`. A `zip` in `accept` is stored as-is; that importer opens it. The dialog reads the sibling `contribution.yaml` for **what can load**. A small built-in list (`w4h-app/src/utils/knownWearables.js`) names common vendors that have no importer yet (ActivPAL, ActiGraph, …) so mixed folders can still explain `.datx` / `.pml`. Adding a loadable device is still a new importer; adding a name-only vendor is an edit to that list.
 
 See `contribution.yaml` in the sibling **w4h-fitbit-csv-file-importer** repo.
+
+## Team drafts (before a public repo)
+
+Admins: draft in chat, save on the team, zip to GitHub, then send the git URL — **[Submit a contribution](submit-a-contribution.md)**. There is no in-app Submit. Super admin still publishes the catalog row.
 
 ## What users see in the app
 
@@ -77,7 +81,7 @@ Never vet a new module on the **production** catalog or against production datas
 
 ## Submit to the W4H team
 
-There is no in-app “submit” button. Send the git URL (issue, PR, or email) once local tests passed. The team tries it on **staging**, not production.
+There is no in-app “submit” button. Admins follow **[Submit a contribution](submit-a-contribution.md)** (zip → GitHub → send the URL). The W4H team tries it on **staging**, not production.
 
 ## What Super admin does (production)
 

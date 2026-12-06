@@ -173,7 +173,7 @@ Claude stays the provider. Which other providers (ADR-026) come first depends on
 
 | Piece | Where |
 |---|---|
-| Tool loop, registry, identifier check on tool outputs | `w4h-api` `lib/ai/agent.js`, `lib/ai/tools.js`; `POST /ai/chat` in the app shell (`W4H_AI_AGENT=0` turns it off) |
+| Tool loop, registry, identifier check on tool outputs | `w4h-api` `lib/ai/agent.js`, `lib/ai/tools.js`; `POST /ai/chat` in the app shell (`W4H_AI_AGENT=0` turns it off). Composer **Ask** sends `agent: false` and skips the loop; default is Agent. |
 | Scoped role and checker | `lib/sql-scope.js` |
 | Ask in SQL | `POST /projects/:id/queries` (session or API key); opt-in built-in analysis `builtin:sql` |
 | Save as signal | `lib/derived-signals.js`, `POST /projects/:id/queries/:qid/save-signal`; `derived` provenance reported by `GET /datasets/:id/signals` |

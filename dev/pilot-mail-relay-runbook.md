@@ -2,7 +2,7 @@
 title: Pilot mail relay runbook
 description: For the W4H team. Set up the free Google Apps Script mail relay in the W4H Gmail account, issue and revoke tester tokens, allow recipients, and troubleshoot. Testers never hold the Gmail password.
 updated_by: nocera@usc.edu
-updated_at: 2026-11-29T00:00:00.000Z
+updated_at: 2026-12-04T00:00:00.000Z
 ---
 
 Pilot installs send email through a relay that the W4H team runs, so that the W4H Gmail account's credentials never reach a tester ([ADR-031](ADR-031-builtin-database-install-mode.md) §7). This page uses the **Google Apps Script** relay: free, no server, no card. Code: `w4h-docker/mail-relay/apps-script/`.
@@ -19,17 +19,90 @@ The container relay in `w4h-docker/mail-relay/` follows the same contract (`READ
 | What was sent (metadata only) | **Log** tab: time, tester id, outcome, recipient count and domains | W4H team. No subjects, bodies or addresses. |
 | One tester's token | That tester's kit `.env` (`W4H_MAIL_RELAY_TOKEN`) | That tester's computer |
 
-## One-time setup (about 15 minutes)
+## First time: put the relay on the W4H Gmail account
 
-1. Sign in to the **W4H Gmail account** and create a Google Sheet named *W4H mail relay*.
-2. **Extensions → Apps Script.** Replace `Code.gs` with `w4h-docker/mail-relay/apps-script/Code.gs`. In **Project Settings**, tick *Show "appsscript.json" manifest file in editor*, then replace `appsscript.json` with the one in the same folder. Save.
-3. Reload the Sheet. A **W4H relay** menu appears. Choose **Set up sheets** and approve the permissions: send email as you, edit this spreadsheet, show dialogs. This creates the **Testers**, **Allowed** (with `usc.edu`) and **Log** tabs.
-4. In Apps Script: **Deploy → New deployment → Web app**. *Execute as:* **Me**. *Who has access:* **Anyone**. Deploy, and copy the **Web app URL** (ends in `/exec`). That is `W4H_MAIL_RELAY_URL` for every kit.
+You are attaching our git copy of the script to a Google Sheet that lives in the W4H Gmail account. After that, mail from every pilot kit goes out as that Gmail user. You never type a Gmail password into a kit.
 
-   *Anyone* means anyone can reach the URL, but every request needs a valid tester token.
-5. Add the W4H team mailboxes that installs send to on their own, as single addresses on **Allowed**: usage logs (`TELEMETRY_TO`) and **Report an issue** (`HELP_EMAIL`). Kits carry both addresses in their `.env`.
+Work in a browser signed into **the W4H Gmail account**, and in a terminal on your laptop in the `w4h-docker` checkout. A tool called **clasp** copies `Code.gs` up to Google. Do not paste the file into the Apps Script editor — that copy would drift from git.
 
-**Updating the code later:** bump `RELAY_VERSION` in `Code.gs`, then either paste in the web editor and **Deploy → Manage deployments →** edit **→ Version: New version**, or use clasp from `w4h-docker/mail-relay/apps-script/` (`push` then `update-deployment` with the existing `AKfyc…` ID). Either way, keep the same URL. A *new deployment* would change it and break every kit. After a live update, `GET` the `/exec` URL should return `{"ok":true,"service":"w4h-mail-relay","version":"…"}`.
+### 1. Make the Sheet and an empty script
+
+In Google Drive (as W4H Gmail), create a spreadsheet and name it **W4H mail relay**.
+
+Open it. Menu **Extensions → Apps Script**. Google opens a blank project. You do not type any code here. Click the gear (**Project Settings**) and copy **Script ID** — a long string. Keep it in a note for the next step.
+
+### 2. Let clasp talk to Google
+
+Still as that Gmail account, open <https://script.google.com/home/usersettings> and turn **Google Apps Script API** on.
+
+In the terminal:
+
+```bash
+cd w4h-docker/mail-relay/apps-script
+npx @google/clasp@3 login
+```
+
+A browser window asks you to approve clasp. Use the W4H Gmail account, not your personal one.
+
+Copy the example config and put the Script ID you saved into it:
+
+```bash
+cp .clasp.json.example .clasp.json
+```
+
+Edit `.clasp.json` so `scriptId` is that ID. Do not commit this file (it is gitignored). It only tells *your* laptop which Google project to update.
+
+### 3. Upload the code
+
+```bash
+node code.test.mjs
+npx @google/clasp@3 push -f
+```
+
+The tests should print `PASS`. `push` overwrites the empty project with our `Code.gs` and `appsscript.json`. If you open Apps Script again you should see that code, not the blank stub.
+
+### 4. Publish it once, and save the URL
+
+This step creates the public address every kit will call. Do it **once**.
+
+```bash
+npx @google/clasp@3 create-deployment --description "w4h-mail-relay initial"
+npx @google/clasp@3 list-deployments
+```
+
+In the list, find the Web app URL that ends in `/exec`. It contains a long `AKfyc…` id. That full URL is `W4H_MAIL_RELAY_URL`. Put it in `w4h-docker/kit.env.example` when you prepare kits (each tester also gets their own token in the next section).
+
+Do **not** run `create-deployment` again, and do **not** run `clasp deploy`. Both would mint a *new* URL. Kits that already have the old one would stop sending mail. Later changes use `update-deployment` (below), which keeps the same address.
+
+Anyone on the internet can *reach* that URL. They cannot send mail without a tester token.
+
+### 5. Create the Sheet tabs
+
+Go back to the spreadsheet and reload the page. You should see a **W4H relay** menu.
+
+Choose **Set up sheets**. Google will ask permission to send email as you, edit this spreadsheet, and show dialogs. Accept. You now have three tabs: **Testers**, **Allowed** (with `usc.edu` already listed), and **Log**.
+
+On **Allowed**, add a row for each W4H mailbox that installs send to on their own — usage logs (`TELEMETRY_TO`) and **Report an issue** (`HELP_EMAIL`). Those same addresses go in the kit `.env`.
+
+### 6. Check it
+
+Paste the `/exec` URL into a browser. You should see a small JSON blob like `{"ok":true,"service":"w4h-mail-relay","version":"2026-12-04.1"}`. If you get a Google sign-in page instead, the web app is not deployed as “anyone,” or you are looking at a different URL.
+
+Then issue a token (next section) and send one test from a running install: **Profile → Email → Send test**.
+
+## When we change the script later
+
+Edit `Code.gs` in git. Change `RELAY_VERSION` at the top to today’s date (for example `2026-12-05.1`) so you can tell live from stale. From `w4h-docker/mail-relay/apps-script`:
+
+```bash
+node code.test.mjs
+npx @google/clasp@3 push -f
+npx @google/clasp@3 update-deployment AKfyc… --description "w4h-docker@$(git rev-parse --short HEAD)"
+```
+
+Use the same `AKfyc…` id that is already in the kits’ URL. `list-deployments` should still show that id, just a higher version number. Open the `/exec` URL again; `version` should match what you put in `Code.gs`.
+
+If you want to try a change without touching testers, **File → Make a copy** of the Sheet. The copy is a separate script. You may `create-deployment` once on the copy. Leave the original URL alone.
 
 ## SMTP password — testers never set one
 
@@ -73,7 +146,7 @@ Invitations still open only on the tester's own computer, because the pilot app 
 |---|---|
 | A tester's emails don't arrive | **Log** tab: `rejected_403` means the recipient isn't allowed; `rate_limited` means a daily limit; `unauthorized` means a wrong or revoked token in their `.env`. |
 | `send_error` in **Log** | Gmail refused the send. Usually the daily quota. Look at **Executions** in Apps Script. |
-| Every install fails after a code change | A **new deployment** was made instead of a **new version**, so the URL changed. Redeploy as a new version of the original deployment. |
+| Every install fails after a code change | `create-deployment` or `clasp deploy` was run again (or **Deploy → New deployment** in the editor), so the URL changed. `update-deployment` the original `AKfyc…` ID; put that `/exec` URL back in kits if they already received the new one. |
 | A tester wants their own mail server | **Profile → Email → Use your own mail server instead**. The relay is then unused on that install. **Switch back to W4H mail** returns to it. |
 
 The **Log** tab grows by one row per email. Delete old rows from time to time.

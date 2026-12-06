@@ -3,7 +3,7 @@
 Structural map of `w4h-docs` for agents and humans. **Index only** — not a substitute for reading ADRs/MVP.
 
 - Regenerate: `node scripts/generate-docs-index.mjs`
-- Generated: 2026-12-04
+- Generated: 2026-12-06
 - Do not hand-edit the lists below; change docs, then re-run the script.
 
 ## Orientation
@@ -18,7 +18,7 @@ Structural map of `w4h-docs` for agents and humans. **Index only** — not a sub
 | Docs screenshots / fake users | `dev/docs-fixtures.md` |
 | Guides | `guide/` |
 
-ADRs in tree: **37**. Prefer MVP + relevant ADR before inventing product rules.
+ADRs in tree: **38**. Prefer MVP + relevant ADR before inventing product rules.
 
 ## Root
 
@@ -70,6 +70,7 @@ ADRs in tree: **37**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/ADR-034-agentic-ai-sql-agent.md` | ADR-034 — Agentic AI: tool loop, SQL agent on a scoped database role, derived signals, drafted contributions |
 | `dev/ADR-035-signal-provenance-registry.md` | ADR-035 — Signal provenance registry, measures and per-signal visibility |
 | `dev/ADR-036-labs.md` | ADR-036 — Labs: the group of teams an Admin runs |
+| `dev/ADR-037-team-sql-modules.md` | ADR-037 — Team contribution drafts (any catalog kind) |
 | `dev/ADR-README.md` | ADR Readme |
 | `dev/agentic-ai-roadmap.md` | Agentic AI roadmap (post-MVP) |
 | `dev/analytics-contributions.md` | Analytics contributions — RA handoff (METs & wear compliance) |
@@ -103,6 +104,7 @@ ADRs in tree: **37**. Prefer MVP + relevant ADR before inventing product rules.
 | `guide/sc-ctsi-pilot-tasks.md` | SC-CTSI pilot tasks |
 | `guide/setting-up-projects.md` | Setting Up Projects |
 | `guide/smpt-configuration.md` | SMPT Configuration |
+| `guide/submit-a-contribution.md` | Submit a contribution |
 | `guide/welcome-admin.md` | Welcome — Admin |
 | `guide/welcome-super-admin.md` | Welcome — Super admin |
 | `guide/welcome-user.md` | Welcome — User |

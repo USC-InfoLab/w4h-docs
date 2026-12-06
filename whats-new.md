@@ -1,8 +1,8 @@
 ---
 title: "🆕 What's New!"
-description: "Highlights from W4H Toolkit 0.4.0 — 🌲 Pinet (December 2026: labs, glucose and Empatica importers, Import…, pilot install, REDCap, analyses, agent chat)."
+description: "Highlights from W4H Toolkit 0.4.0 — 🌲 Pinet (December 2026: labs, Import… file peek, Libre TXT, Start over, glucose and Empatica importers, pilot install, REDCap, analyses, agent chat)."
 updated_by: nocera@usc.edu
-updated_at: 2026-12-04T23:35:00.000Z
+updated_at: 2026-12-06T23:55:00.000Z
 ---
 
 <p class="lead">
@@ -13,8 +13,8 @@ updated_at: 2026-12-04T23:35:00.000Z
 **Highlights**
 
 - [Labs and People](#labs-and-people) — New lab, Lab settings (logo and header text), Invite Admin or User
-- [Glucose and Empatica importers](#glucose-and-empatica-importers) — Dexcom / Libre, EmbracePlus Cloud, E4
-- [Import into a dataset](#import-into-a-dataset) — Add a dataset, drop your export; W4H picks the importer
+- [Glucose and Empatica importers](#glucose-and-empatica-importers) — Dexcom / Libre CSV and Libre `.txt`
+- [Import into a dataset](#import-into-a-dataset) — drop an export, peek files, **Start over** if a load went wrong
 - [Install on your computer](#install-on-your-computer) — one Compose command, built-in Postgres, W4H mail, recovery record
 - [Project analyses](#project-analyses) — Analytics shows what this project added; Add analysis when you need more
 - [Connect REDCap](#connect-redcap) — subjects, arms and dated instruments next to wearable data
@@ -46,7 +46,7 @@ More: [Welcome — Admin](guide/welcome-admin.md).
 
 | Importer | What you drop |
 |---|---|
-| **Glucose monitor** | Dexcom Clarity or FreeStyle LibreLink CSV |
+| **Glucose monitor** | Dexcom Clarity CSV, FreeStyle LibreLink CSV, or Libre reader `.txt` (same historic-glucose table; duplicate rows are skipped) |
 | **Empatica EmbracePlus** | Empatica Cloud dump: one zip for the site, zips per participant, or the unzipped `participant_data` folder (per-minute biomarkers; reports when present) |
 | **Empatica E4** | E4 Connect ZIP or headered research CSVs (device discontinued). Not EmbracePlus Cloud. |
 | **Fitbit CSV export** | User-supplied Fitbit CSV (unchanged) |
@@ -83,9 +83,11 @@ On **Project datasets**, **Add a dataset** links a catalog row or creates an emp
 
 On an empty dataset the button is **Import…**. The dialog title is **Import into dataset**.
 
-- Drop your export (files or a folder). W4H matches file names and headers and selects the importer ([Glucose and Empatica](#glucose-and-empatica-importers)).
+- Drop your export (files or a folder). W4H matches file names and headers and selects the importer ([Glucose and Empatica](#glucose-and-empatica-importers)). A mixed folder (CGM next to ActivPAL, ActiGraph, …) opens one wizard step per device.
+- Open a file to **peek** before you load: first or last 100 rows, column types, a quality bar, and a histogram. Hover a bar (or the space above it) to see that bin’s range and count; the bar highlights.
 - You can still choose the importer yourself, load the small bundled example, or open the command-line disclosure.
-- A dataset that already has tables uses **Re-run import…** (**Update** or **Full**).
+- A dataset that already has tables uses **Re-run import…** (**Update** or **Full**). **Update** adds new rows and leaves ones already present unchanged (the run log shows how many). **Full** empties that importer’s tables and reloads.
+- **Start over** on the project dataset card drops the imported tables so you can **Import…** again. The catalog name, shares and project links stay. It is not on catalog **Edit dataset**.
 
 ![Flow: select a dataset → Import…](media/whats-new/run-import.gif)
 
@@ -138,6 +140,7 @@ More: [PHI-safe AI chat](guide/ai-chat.md).
 
 Every signal has a registry row: import, REDCap, catalog method, or saved query — plus measure, review status and visibility.
 
+- An imported signal records the **importer**, **version**, whether it came from **your files**, a **sample package**, or **fixtures**, and **when** it last loaded. The **Imported** badge means csv-batch wrote the table (not a review step).
 - Saved query results start **project-only** and *Unreviewed*.
 - A project owner or editor **Validate…** with a note; someone with ingest rights can then **Share with the dataset** (or make it project-only again).
 - **Where these signals come from** on Project datasets shows the list. Catalog methods that compute the same **measure** (METs, wear compliance, …) are preferred over a quick AI query.
@@ -170,7 +173,7 @@ Older months are archived (same idea as VS Code’s versioned Updates pages) so 
 
 | Month | Version | Notes |
 |---|---|---|
-| **December 2026** | **🌲 Pinet 0.4.0** | This page (labs, glucose/Empatica importers, Import…, pilot install, analyses, REDCap, agent chat) |
+| **December 2026** | **🌲 Pinet 0.4.0** | This page (labs, Import peek, Libre TXT, Start over, glucose/Empatica, pilot install, analyses, REDCap, agent chat) |
 | November 2026 | 🌲 Pinet 0.4.0 | No separate notes — shipped on this page |
 | [October 2026](releases/2026-10.md) | 🧗 Peña Roja 0.3.0 | Access requests, project people, charts, new contributions |
 | [September 2026](releases/2026-09.md) | 🧗 Peña Roja 0.3.0 | Run import, SQL METS jobs, version pins, cohort Analytics |

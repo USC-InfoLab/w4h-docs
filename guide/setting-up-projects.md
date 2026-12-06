@@ -54,7 +54,7 @@ flowchart LR
 | Create your teams / trials | Admin (PI) | First sign-in → **Create your team**, then **Team** dropdown → **New team** (T-15) — Super admin does **not** approve each trial |
 | Create a project | Team admin | **Projects → Add Project** |
 | Create / own datasets | Team admin | **Datasets → Add Dataset** (name/catalog). Tables appear after ingest. |
-| Ingest tables | Team admin / project Admin | Empty dataset → **Import…** (drop your export). A dataset that already has tables → **Re-run import…** (**Update** / **Full**). Notebook or `--data-dir` remain optional. Shared sample data packages are under **Contributions**, not this dialog. |
+| Ingest tables | Team admin / project Admin | Empty dataset → **Import…** (drop your export; peek a file before Load). A dataset that already has tables → **Re-run import…** (**Update** / **Full**). To empty the tables without reloading, **Start over** on the project dataset card (not catalog Edit). Notebook or `--data-dir` remain optional. Shared sample data packages are under **Contributions**, not this dialog. |
 | Link datasets | Team admin / project owner | Project **Datasets** (declarations only — not ingest) |
 | Run analytics | Project User (or Admin) | Contributions analysis tools against **loaded** (tables present) datasets |
 | Share a dataset to another team | Owning Team admin | Dataset edit → **Shares** |

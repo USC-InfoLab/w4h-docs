@@ -11,7 +11,7 @@ Curated tools live in **Contributions** (`{{APP_URL}}/contributions`) — a mark
 
 **Who does what**
 
-- **Admins** link or create datasets on a project, then load tables. On an empty dataset, **Import…** in the **Dataset overview** pane: drop **your** device export (Fitbit, glucose monitor, Empatica, …). A dataset that already has tables uses **Re-run import…**. **Runnable SQL jobs** (e.g. **w4h-sql-compute-mets**) are added with **Add analysis** on the project **Analytics** tab and run from their card. Loaded means tables and stats show on the overview.
+- **Admins** link or create datasets on a project, then load tables. On an empty dataset, **Import…** in the **Dataset overview** pane: drop **your** device export (Fitbit, glucose monitor, Empatica, …). A dataset that already has tables uses **Re-run import…**. To empty the tables without reloading the same files, **Start over** on that project card. **Runnable SQL jobs** (e.g. **w4h-sql-compute-mets**) are added with **Add analysis** on the project **Analytics** tab and run from their card. Loaded means tables and stats show on the overview.
 - **Users** see the same overview, docs, analytics, and Jupyter tools. They run analysis against loaded tables. They cannot invite people or create/load team datasets.
 
 Search for tasks such as “load CSV” or “approximate query”. Each listing points at **one git repo**. The README is rendered on the catalog detail page.
@@ -20,16 +20,16 @@ Search for tasks such as “load CSV” or “approximate query”. Each listing
 
 ### File importers (Import…)
 
-These load **your** export into a project dataset. There is no separate “glucose dataset” contribution — glucose is the **Glucose monitor** file importer (Dexcom Clarity / FreeStyle LibreLink), same pattern as Fitbit CSV export and Empatica.
+These load **your** export into a project dataset. There is no separate “glucose dataset” contribution — glucose is the **Glucose monitor** file importer (Dexcom Clarity CSV, FreeStyle LibreLink CSV, Libre reader `.txt`), same pattern as Fitbit CSV export and Empatica.
 
 | Contribution | Devices | In-app **Import…** (when `runnable`) |
 |---|---|---|
 | **w4h-fitbit-csv-file-importer** | Fitbit CSV export | Yes |
-| **w4h-glucose-monitor-csv-file-importer** | Dexcom Clarity, FreeStyle LibreLink | Yes |
+| **w4h-glucose-monitor-csv-file-importer** | Dexcom Clarity CSV, FreeStyle LibreLink CSV, Libre `.txt` | Yes |
 | **w4h-data-recorder-csv-file-importer** | Empatica E4 (Connect ZIP, merged/per-signal research CSV) | Yes |
 | **w4h-embraceplus-csv-file-importer** | Empatica EmbracePlus Cloud per-minute biomarker CSV | Yes |
 
-Drop the export in the dialog (or use the notebook / `--data-dir`). Tiny synthetic rows in each importer’s `tests/fixtures/` are for automated tests and optional smoke checks — not a second catalog of “sample datasets.” Use **one project** and **one or two linked catalog datasets** as Team Admin; each run uses a different importer/`table_prefix` (`fitbit_*`, `glucose_*`, `recorder_*`, …) so tables do not collide in the same dataset schema.
+Drop the export in the dialog (or use the notebook / `--data-dir`). Open a file to **peek** rows, types and a column histogram before Load. W4H names devices from a **built-in vendor list** plus the importers in this install. A mixed study folder (CGM next to ActivPAL and ActiGraph) opens a **wizard**: Load the devices you have importers for, then see the rest named (`.datx` is ActiGraph, `.pml` is ActivPAL) even when there is no importer yet. How much you can load is your database disk, not a 200 MB / 1 GB dialog cap. **Update** skips rows already in the table (first write wins); the run log shows how many were added vs already present. Tiny synthetic rows in each importer’s `tests/fixtures/` are for automated tests and optional smoke checks — not a second catalog of “sample datasets.” Use **one project** and **one or two linked catalog datasets** as Team Admin; each run uses a different importer/`table_prefix` (`fitbit_*`, `glucose_*`, `recorder_*`, …) so tables do not collide in the same dataset schema.
 
 ### Sample data contributions (shared packages, not Import…)
 
@@ -52,7 +52,7 @@ First-party listings also include **w4h-load-json** and **fft_approximate** (Pos
 
 ## How to contribute
 
-Write the module, ship tests, try it locally (or on a **staging** deployment — not production), then send the git URL to the W4H team: **[Contribute a module](contribute-a-module.md)**. Super admin **publishes** the listing in production ([Platform Admin → Contributions](/admin/contributions)). They do not vet the module in Platform Admin. There is no in-app submit.
+**Admins** with a team draft: **[Submit a contribution](submit-a-contribution.md)** (chat → team → GitHub URL → Super admin). Authors shipping a full repo: **[Contribute a module](contribute-a-module.md)**. Super admin **publishes** the listing in production ([Platform Admin → Contributions](/admin/contributions)). They do not vet the module in Platform Admin. There is no in-app submit.
 
 Until then, Super admin adds the catalog row (paste the repo URL → **Fetch repo info**, or enter fields by hand) and pins a GitHub **`v*` tag** when one exists (**Check for updates** on Platform Admin → Contributions). For vendor **sample data** packages, use `w4h-sample-<vendor>-<format>` plus a separate importer repo.
 

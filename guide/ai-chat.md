@@ -11,15 +11,15 @@ sort_order: 8
   It is a HIPAA-aligned control, not a certification that every prompt is PHI-free.
 </p>
 
-Open it from the chat icon in the top nav, or with **⌘J** / **Ctrl+J**. The panel docks beside the page. It sends **page context** (shell, route, team/project names) — not table rows.
+Open it from the chat icon in the top nav, or with **⌘J** / **Ctrl+J**. The panel docks beside the page; use **full screen** in the chat header (Esc to leave) when you want more room. It sends **page context** (shell, route, team/project names) — not table rows. Answers are written for researchers: they should not cite internal design notes. Chat can draft a **contribution of any catalog kind** (SQL, CLI, notebook files, script, sample dataset, Postgres extension) or a **custom activPAL Events importer** (your PALAnalysis / PALbatch header line only — not data rows). A team Admin can **save it to the team**. To list it for everyone, follow [Submit a contribution](submit-a-contribution.md): zip → GitHub → send the URL to Super admin. Run CLIs locally with your API key. W4H never runs `run.sh` from these drafts and does not host notebooks. The composer’s unboxed menus (left of the mic) are **Agent / Ask**, then **model**, then **effort**. **Agent** can look up project data and propose actions (the tool loop). **Ask** only answers, with no tools. Both stay on the same conversation — this is not a Help / Import / IRB switch. Model and effort come from the API: models Anthropic returned for this key, and Messages API effort levels (`low` … `max`). Super admin’s default model in Settings is used until you change it; **Default** effort leaves Anthropic’s model default. These choices stay in this browser.
 
-In the message box, **Enter** sends and **Shift+Enter** starts a new line. Press **↑** to bring back your previous question in this conversation (press again for earlier ones) and **↓** to go forward. **Esc** returns to what you were typing.
+In the message box, **Enter** sends and **Shift+Enter** starts a new line. Press **↑** to bring back your previous question in this conversation (press again for earlier ones) and **↓** to go forward. **Esc** returns to what you were typing. Type **`/usage`** for this lab’s quota and billing this month (it does not call Claude).
 
 Answers appear as they are written. Press **Stop** (or **Esc**) to end one early. The text so far is kept, and if nothing was written yet your question returns to the message box. A stopped answer still counts toward the monthly token quota. After an answer, suggested follow-up questions appear as buttons; clicking one sends it.
 
 The pills above the message box show what is shared with your next question: the page, project, Help page or contribution. Your role and team are always sent, because they decide what the assistant may tell you and which API key is used. Remove one with **×** and put it back with **+**. The pills stay under each question you sent until you reload. If you move to another project in the same chat, the assistant is told that the context changed.
 
-**+** also attaches text (`.txt`) or Markdown (`.md`) files to your next question (up to 5, 100,000 characters in total). You can paste or drop them too. They pass the same PHI filter as typed text, and their contents are not saved with the chat. Images and PDFs are refused because the filter cannot read them. CSV, JSON and other data rows are refused because rows are never sent to Claude.
+**+** also attaches files to your next question. Text (`.txt`) and Markdown (`.md`) are sent as-is after the PHI scan (up to 100,000 characters). **Dumps** work like **Import…**: choose **files**, a **folder**, or a **zip** of CSVs, or drop them on the chat. They stay in the browser. W4H builds a **PHI-obscured profile** (wearer folders stripped, headers, column types, size, approximate row count). Same-header files are grouped so Claude does not see a list of wearers. Row values, GPS and wearer ids never go to Claude. Images, PDFs and JSON rows are still refused. Profiles are not saved with the chat.
 
 The **microphone** dictates into the message box using speech recognition **on your device**, so audio is never uploaded. It needs a browser that supports this (recent desktop Chrome), and the first use may download a language model. Review the text before sending.
 
@@ -74,7 +74,7 @@ There is nothing to select: the assistant tells from your question what you need
 | Topic | Use for |
 |------|---------|
 | **Using W4H** | How to **use W4H** for your role: which screen, who can invite, where API keys live. Links into Help. |
-| **Importing data** | Getting files **into** W4H: Contributions, CSV/JSON ingest, mapping. Planned ingest assistant: the **app** chooses files and sends a **PHI-obscured** profile (not raw rows); output is a runnable package you can edit. |
+| **Importing data** | Getting files **into** W4H: drop a CSV dump in chat (headers/types only), or use Contributions / csv-batch. Full Import files… load is later. |
 | **IRB** | Wearable privacy language, HIPAA-aligned access, draft DMP from project metadata |
 | **Analysis** | How to **analyze data already in W4H**: derived metrics (e.g. energy expenditure), filter / plot / aggregate snippets **without pasting PHI** |
 
@@ -123,7 +123,7 @@ For every message:
 - Dataset **name**, schema **column names/types**, subject **counts**, aggregate date ranges
 - For a query the assistant ran: its SQL, column names and types, row count, and per-column count/mean/min/max of number columns (5 or more values). A tool result that looks like it holds an identifier is withheld and the step says so
 - Help / docs text and your question, if it passes the scan
-- **Ingest assistant (planned):** an app-built file **profile** after PHI obscuring — headers, types, sizes, redacted preview tokens — not source identifiers or GPS tracks
+- **Dump profile:** drop a CSV in chat; the app sends headers, types and sizes only — not source identifiers, GPS, or row values
 
 **Must not go to Claude**
 
@@ -189,7 +189,7 @@ If chat is empty (“not available”), configure a team or platform key first; 
 - Copied table cells, CSV snippets, notebook outputs, or GPS traces from a study
 - Screenshots of identifiable dashboards
 
-Ask about **how** to import, map, or analyze; run those steps in the app, contribution notebooks, or your own git repo — not by pasting the data into the assistant. The planned ingest assistant samples files in the browser and obscures preview cells before Claude sees them; the downloadable package is what you edit if mapping is wrong.
+Ask about **how** to import, map, or analyze. You can **drop a CSV dump** in chat: only a header/type profile is sent. Do not paste table cells. Full **Import files…** ingest (load the dump into a dataset from that profile) is still later.
 
 ---
 
