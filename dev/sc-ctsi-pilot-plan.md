@@ -28,7 +28,7 @@ Each participating PI installs W4H on their own computer and runs a set of scrip
 | This plan and the test scripts | `w4h-docs/dev/sc-ctsi-pilot-plan.md` | Public |
 | **Roster**: PI, lab, consent status, session dates, kit sent, relay token id, install id | Private **SC-CTSI pilot** Google Sheet in the W4H account | W4H team |
 | Relay tokens and allowed recipients | Relay Sheet (runbook) | W4H team |
-| **Kits** (Compose file and that PI's `.env`) | One private Google Drive or USC Box folder per PI | That PI and the W4H team |
+| **Kits** (Compose file and that PI's `.env`, zipped) | Emailed to that PI as `w4h-kit.zip`; the W4H team keeps the sent copy | That PI and the W4H team |
 | **Task times, SUS and feedback** | **REDCap** project ⟨name⟩ | W4H team, per IRB |
 | **Usage logs** received by email | The `TELEMETRY_TO` mailbox, saved to a private analysis folder | W4H team |
 | Consent and IRB records | Per protocol ⟨REDCap or IRB system⟩ | Per IRB |
@@ -48,8 +48,10 @@ For each PI, the coordinator:
    - `HELP_EMAIL`: the mailbox for **Report an issue**.
    - Both mailboxes must be on the relay Sheet's **Allowed** tab.
    - ⟨`W4H_IMAGE` / `W4H_VERSION`⟩: the published pilot images, once they're on a registry.
-4. Puts `docker-compose.pilot.yml` and the `.env` in the PI's private folder, and shares it with that PI only.
-5. Sends the install guide link and proposes the session times.
+4. Zips `docker-compose.pilot.yml` and the `.env` together as `w4h-kit.zip` (a zip keeps the hidden `.env`, which mail clients may drop or rename on its own).
+5. Emails the zip to that PI only, with the install guide link, and proposes the session times. If a kit leaks, cancel that PI's relay token and send a new kit.
+
+A new release does not need a new kit: PIs run the same `up` command and get the new `:pilot` images. Send a new kit only when `docker-compose.pilot.yml` or that PI's `.env` changes.
 
 **Before the first kit goes out:** the pilot images are published, the relay is live, and a full dry run on a clean Mac and a clean Windows computer passes (install, sign-up, email code, Send to W4H team).
 

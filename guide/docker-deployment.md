@@ -1,6 +1,6 @@
 ---
 title: Docker Deployment
-description: For operators only. Standalone Compose against your own external PostgreSQL. Pilot testers use Install W4H on your computer and a private Drive/Box kit instead.
+description: For operators only. Standalone Compose against your own external PostgreSQL. Pilot testers use Install W4H on your computer and the kit emailed to them instead.
 card_title: Docker Deployment
 is_feature_card: false
 sort_order: 90
@@ -10,7 +10,7 @@ updated_at: 2026-12-04T17:35:00.000Z
 
 ## Overview
 
-**Not for pilot testers.** If you received a Drive or Box kit from the W4H team, use [Install W4H on your computer](install-on-your-computer.md).
+**Not for pilot testers.** If you received a kit from the W4H team, use [Install W4H on your computer](install-on-your-computer.md).
 
 This guide is for **operators** who run the standalone (non-Spark) Docker deployment of the W4H Toolkit against **their own external PostgreSQL**. It runs the app, the api, and a preconfigured sample notebook.
 

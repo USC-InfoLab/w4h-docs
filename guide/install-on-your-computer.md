@@ -1,17 +1,16 @@
 ---
 title: Install W4H on your computer
-description: For pilot testers. Download your private kit from the Google Drive (or USC Box) link the W4H team emailed you, run one Docker Compose command, sign up, and start. Not the operator Docker Deployment guide.
+description: For pilot testers. Unzip the kit the W4H team emailed you, run one Docker Compose command, sign up, and start. Not the operator Docker Deployment guide.
 card_title: Install on your computer
 is_feature_card: true
 sort_order: 1
 updated_by: nocera@usc.edu
-updated_at: 2026-12-04T17:35:00.000Z
+updated_at: 2026-12-08T18:00:00.000Z
 ---
 
 <p class="lead">
-  W4H runs on your own computer with its own database. The W4H team sends you a
-  <strong>private folder link</strong> (Google Drive or USC Box) with your kit.
-  You download it, run one command, and sign up. Email and sample packages are already set up.
+  W4H runs on your own computer with its own database. The W4H team emails you your
+  <strong>kit</strong> as a zip attachment. You unzip it, run one command, and sign up. Email and sample packages are already set up.
 </p>
 
 This is the **pilot** install. It is **not** [Docker Deployment](docker-deployment.md) (that guide is for operators who bring their own PostgreSQL). You do **not** search Docker Hub or log into a registry — the kit points Compose at the images for you.
@@ -20,9 +19,10 @@ This is the **pilot** install. It is **not** [Docker Deployment](docker-deployme
 
 ## How you get the kit
 
-1. The W4H team emails you a **private Drive or Box link** for your lab only (and the link to this page).
-2. Download or sync that folder. It contains `docker-compose.pilot.yml` and a hidden `.env` made for you.
-3. Keep those two files together. **Do not share the `.env`** — it lets your installation send email through W4H.
+1. The W4H team emails you **`w4h-kit.zip`**, made for your lab only, with the link to this page.
+2. Unzip it into a folder of your choice. The folder contains `docker-compose.pilot.yml` and a hidden `.env` made for you (on a Mac, Finder hides files that start with a dot; press **Cmd+Shift+.** to show them).
+3. Keep those two files together. **Do not share the `.env` or forward the email** — the `.env` lets your installation send email through W4H.
+4. You need the kit once. New versions don't come with a new kit: see [Updating](#updating).
 
 Until that email arrives, there is nothing to install from Help alone.
 
@@ -32,7 +32,7 @@ Until that email arrives, there is nothing to install from Help alone.
 
 - **Docker Desktop**, installed and running. Get it from docker.com. Check that your organization's licence terms allow it.
 - About **8 GB of free disk space**, plus room for your data.
-- **Your kit folder** from the Drive/Box link above.
+- **Your kit folder**, unzipped from the email above.
 
 ## Install
 
@@ -80,7 +80,7 @@ Email already works through the W4H mail service. It sends invitations, sign-in 
 
 ## Updating
 
-When the W4H team announces a new version, run the same command again in the kit folder:
+When the W4H team announces a new version, run the same command again in the kit folder. You keep the kit you have; the W4H team sends a new one only if it changes.
 
 ```
 docker compose -f docker-compose.pilot.yml up -d --wait

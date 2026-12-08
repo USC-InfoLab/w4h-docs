@@ -78,7 +78,7 @@ More: [Contributions](guide/sample-packages.md).
 
 Pilot installs no longer need an external database or a mail-server form before you can invite people.
 
-1. Install **Docker Desktop**, open the **kit folder** from the private Drive/Box link the W4H team emailed you, and run:
+1. Install **Docker Desktop**, unzip the **kit** the W4H team emailed you, and in that folder run:
 
    ```bash
    docker compose -f docker-compose.pilot.yml up -d --wait
