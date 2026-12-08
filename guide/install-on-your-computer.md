@@ -19,9 +19,11 @@ This is the **pilot** install. It is **not** [Docker Deployment](docker-deployme
 
 ## How you get the kit
 
-1. The W4H team emails you **`w4h-kit.zip`**, made for your lab only, with the link to this page.
-2. Unzip it into a folder of your choice. The folder contains `docker-compose.pilot.yml` and a hidden `.env` made for you (on a Mac, Finder hides files that start with a dot; press **Cmd+Shift+.** to show them).
-3. Keep those two files together. **Do not share the `.env` or forward the email** — the `.env` lets your installation send email through W4H.
+1. The W4H team emails you **`w4h-kit.zip`**, with the link to this page.
+2. Unzip it into a folder of your choice. The folder contains `docker-compose.pilot.yml` and a hidden `.env` with the W4H mail settings (on a Mac, Finder hides files that start with a dot; press **Cmd+Shift+.** to show them).
+3. Keep those two files together. **Do not share the kit outside the pilot** — the `.env` lets an installation send email through W4H.
+
+If the W4H team asks you to update the mail settings, replace `W4H_MAIL_RELAY_TOKEN` in the `.env` with the value they send, then run the install command below again. Your data is kept.
 4. You need the kit once. New versions don't come with a new kit: see [Updating](#updating).
 
 Until that email arrives, there is nothing to install from Help alone.

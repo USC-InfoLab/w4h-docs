@@ -26,32 +26,36 @@ Each participating PI installs W4H on their own computer and runs a set of scrip
 | What | Where | Access |
 |---|---|---|
 | This plan and the test scripts | `w4h-docs/dev/sc-ctsi-pilot-plan.md` | Public |
-| **Roster**: PI, lab, consent status, session dates, kit sent, relay token id, install id | Private **SC-CTSI pilot** Google Sheet in the W4H account | W4H team |
+| **Roster**: PI, lab, consent status, session dates, kit sent, install id | Private **SC-CTSI pilot** Google Sheet in the W4H account | W4H team |
 | Relay tokens and allowed recipients | Relay Sheet (runbook) | W4H team |
-| **Kits** (Compose file and that PI's `.env`, zipped) | Emailed to that PI as `w4h-kit.zip`; the W4H team keeps the sent copy | That PI and the W4H team |
+| **Kit** (Compose file and the shared `.env`, zipped) | One `w4h-kit.zip`, emailed to each PI; the W4H team keeps the sent copy | Pilot PIs and the W4H team |
 | **Task times, SUS and feedback** | **REDCap** project ⟨name⟩ | W4H team, per IRB |
 | **Usage logs** received by email | The `TELEMETRY_TO` mailbox, saved to a private analysis folder | W4H team |
 | Consent and IRB records | Per protocol ⟨REDCap or IRB system⟩ | Per IRB |
 
 The **install id** in each usage log's header links a log to a PI. Record it in the roster when the first log arrives, never in this repository.
 
-## 3. Preparing each PI's kit
+## 3. Preparing the kit
 
-For each PI, the coordinator:
+All PIs get the **same kit** with one shared relay token. Usage logs still tell installs apart by their install id; the relay **Log** tab does not (every send is under the one token).
 
-1. Adds the PI to the roster with a study code (for example `P01`).
-2. Issues a relay token: relay Sheet → **W4H relay → Issue token**, named with the study code, not the PI's name.
-3. Makes their `.env` from `w4h-docker/kit.env.example`:
+Once, the coordinator:
+
+1. Issues one relay token: relay Sheet → **W4H relay → Issue token**, named `pilot`. Set its **daily_limit** in **Testers** to cover every PI together (for example 300; the default 30 is per token). Gmail's own limit still applies (100 recipients a day on a consumer account).
+2. Makes the `.env` from `w4h-docker/kit.env.example`:
+   - `W4H_IMAGE` / `W4H_VERSION`: already `nocera/w4h` and `pilot`.
    - `W4H_MAIL_RELAY_URL`: the relay's `/exec` URL.
-   - `W4H_MAIL_RELAY_TOKEN`: that PI's token.
+   - `W4H_MAIL_RELAY_TOKEN`: the shared token.
    - `TELEMETRY_TO`: the W4H team mailbox for usage logs.
    - `HELP_EMAIL`: the mailbox for **Report an issue**.
-   - Both mailboxes must be on the relay Sheet's **Allowed** tab.
-   - ⟨`W4H_IMAGE` / `W4H_VERSION`⟩: the published pilot images, once they're on a registry.
-4. Zips `docker-compose.pilot.yml` and the `.env` together as `w4h-kit.zip` (a zip keeps the hidden `.env`, which mail clients may drop or rename on its own).
-5. Emails the zip to that PI only, with the install guide link, and proposes the session times. If a kit leaks, cancel that PI's relay token and send a new kit.
+   - Both mailboxes must be on the relay Sheet's **Allowed** tab. Addresses one PI needs go on **Allowed** too (a per-token **extra_allowed** now applies to everyone).
+3. Zips `docker-compose.pilot.yml` and the `.env` together as `w4h-kit.zip` (a zip keeps the hidden `.env`, which mail clients may drop or rename on its own).
 
-A new release does not need a new kit: PIs run the same `up` command and get the new `:pilot` images. Send a new kit only when `docker-compose.pilot.yml` or that PI's `.env` changes.
+For each PI: add them to the roster with a study code (for example `P01`), email them the zip with the install guide link, and propose the session times.
+
+**Replacing the token** (if the kit leaks): issue a new token, revoke the old one, and email every PI the new value. Each PI replaces `W4H_MAIL_RELAY_TOKEN` in their `.env` and runs the same `up -d --wait`; data is kept. Email stops for every install until they do.
+
+A new release does not need a new kit: PIs run the same `up` command and get the new `:pilot` images. Send a new kit only when `docker-compose.pilot.yml` or the `.env` changes.
 
 **Before the first kit goes out:** the pilot images are published, the relay is live, and a full dry run on a clean Mac and a clean Windows computer passes (install, sign-up, email code, Send to W4H team).
 
