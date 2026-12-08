@@ -1,21 +1,23 @@
 ---
 title: "🆕 What's New!"
-description: "Highlights from W4H Toolkit 0.4.0 — 🌲 Pinet (December 2026: labs, Import… file peek, Libre TXT, Start over, glucose and Empatica importers, pilot install, REDCap, analyses, agent chat)."
+description: "Highlights from W4H Toolkit 0.4.2 — 🌲 Pinet (December 2026: Manage project, raw Avro preview and full-resolution import, chat Auto model, labs, Import… file peek, Libre TXT, Start over, glucose and Empatica importers, pilot install, REDCap, analyses, agent chat)."
 updated_by: nocera@usc.edu
-updated_at: 2026-12-06T23:55:00.000Z
+updated_at: 2026-12-08T12:00:00.000Z
 ---
 
 <p class="lead">
-  Welcome to <strong>🌲 Pinet</strong> — W4H Toolkit <strong>0.4.0</strong> (December 2026).
+  Welcome to <strong>🌲 Pinet</strong> — W4H Toolkit <strong>0.4.2</strong> (December 2026).
   App and API share this version (pilot <code>test</code> images). Below are the changes you will notice most this month.
 </p>
 
 **Highlights**
 
+- [New in 0.4.2](#new-in-042) — Manage project, raw Avro preview and full-resolution import, chat Auto model
 - [Labs and People](#labs-and-people) — New lab, Lab settings (logo and header text), Invite Admin or User
 - [Glucose and Empatica importers](#glucose-and-empatica-importers) — Dexcom / Libre CSV and Libre `.txt`
 - [Import into a dataset](#import-into-a-dataset) — drop an export, peek files, **Start over** if a load went wrong
 - [Install on your computer](#install-on-your-computer) — one Compose command, built-in Postgres, W4H mail, recovery record
+- [Open W4H like an app](#open-w4h-like-an-app) — its own window and Dock or taskbar icon
 - [Project analyses](#project-analyses) — Analytics shows what this project added; Add analysis when you need more
 - [Connect REDCap](#connect-redcap) — subjects, arms and dated instruments next to wearable data
 - [Agent chat and Ask in SQL](#agent-chat-and-ask-in-sql) — tools, scoped queries, Save as signal
@@ -27,6 +29,15 @@ updated_at: 2026-12-06T23:55:00.000Z
 
 ---
 
+## New in 0.4.2
+
+- **Manage project.** Admin → Projects lists every project with its datasets (sortable columns). **Manage** opens one page for the project's details, team, linked datasets and archive; the project workspace no longer has a Settings tab. The dataset page puts details and shares on top and the data underneath, full width.
+- **Peek at every row.** Opening a file in **Import…** shows a scrollable table over the whole file (row numbers, **‹ ›** to step between files) with statistics over the whole file. Empatica raw **Avro** files open per sensor, with rate, gaps and missing values; motion is shown in g and °/s.
+- **Full-resolution raw data, if you need it.** With the EmbracePlus raw recordings included, you can also load the accelerometer, gyroscope and pulse wave at 64 Hz, each with an estimate of the rows it adds. Off by default.
+- **Chat.** The model menu starts on **Auto**, which picks a model for each question and says which one answered; each model has a one-line description. A welcome card explains what the assistant sees. Double-click a chat tab to rename it; the microphone is in the box's top-right corner.
+
+---
+
 ## Labs and People
 
 A **lab** is your research group. **Teams** sit inside it; **projects** are the studies. The project menu lists this lab’s projects.
@@ -35,6 +46,12 @@ A **lab** is your research group. **Teams** sit inside it; **projects** are the 
 - The header shows your lab **logo** next to W4H (or short **header text** if you have not uploaded a logo), then **Admin home** or the current project name.
 - **Lab settings** (building icon in the rail): rename the lab; drop a PNG/JPEG/WebP (up to 256 KB) or choose a file; optional header text (used only when there is no logo). **Save** writes name, text and logo together. The Anthropic key for chat is on the same page.
 - **People → Invite**: pick **Admin** (full access to this lab) or **User** (tick projects). Send invite. An email that already has an account is updated instead of creating a second invite.
+
+**No logo yet? Use header text.** Type a short name in **Header text** (up to 24 characters, for example your lab’s name, `InfoLab`) and **Save**. It appears in the header next to W4H. Once you upload a logo, the logo replaces the text.
+
+![Lab settings → Name and mark, with Header text set to InfoLab](media/whats-new/lab-settings-wordmark.png)
+
+![Header: W4H, then InfoLab, then Admin home](media/whats-new/lab-header-wordmark.png)
 
 More: [Welcome — Admin](guide/welcome-admin.md).
 
@@ -77,6 +94,21 @@ More: [Install W4H on your computer](guide/install-on-your-computer.md).
 
 ---
 
+## Open W4H like an app
+
+W4H can now be installed from the browser, so it opens in its own window with a Dock or taskbar icon.
+
+- **Chrome or Edge:** the install icon at the right end of the address bar, or **⋮ → Cast, save and share → Install page as app…**.
+- **Safari (macOS):** **File → Add to Dock**.
+
+It is the same W4H: it updates with your install and keeps nothing offline. Right-click the icon for **Projects**, **Contributions** and **Help**.
+
+**What's New** now appears once per new version in each browser. **Don't show again** hides it until the next version.
+
+More: [Install W4H on your computer](guide/install-on-your-computer.md#open-w4h-like-an-app).
+
+---
+
 ## Import into a dataset
 
 On **Project datasets**, **Add a dataset** links a catalog row or creates an empty one for this project.
@@ -84,7 +116,9 @@ On **Project datasets**, **Add a dataset** links a catalog row or creates an emp
 On an empty dataset the button is **Import…**. The dialog title is **Import into dataset**.
 
 - Drop your export (files or a folder). W4H matches file names and headers and selects the importer ([Glucose and Empatica](#glucose-and-empatica-importers)). A mixed folder (CGM next to ActivPAL, ActiGraph, …) opens one wizard step per device.
-- Open a file to **peek** before you load: first or last 100 rows, column types, a quality bar, and a histogram. Hover a bar (or the space above it) to see that bin’s range and count; the bar highlights.
+- Open a file to **peek** before you load: scroll through every row (the row number is on the left; **‹ ›** steps between files), with column types, a quality bar and a histogram computed over the **whole file**. Hover a bar (or the space above it) to see that bin’s range and count; the bar highlights.
+- Empatica raw **Avro** files open too: pick a sensor to see its rate, gaps and values. Accelerometer and gyroscope show in g and °/s, with the conversion parameters (`imuParams`) from the file.
+- Including the EmbracePlus raw recordings offers three more choices, off by default: accelerometer, gyroscope and pulse wave at full resolution (64 Hz). Each shows how many rows it adds.
 - You can still choose the importer yourself, load the small bundled example, or open the command-line disclosure.
 - A dataset that already has tables uses **Re-run import…** (**Update** or **Full**). **Update** adds new rows and leaves ones already present unchanged (the run log shows how many). **Full** empties that importer’s tables and reloads.
 - **Start over** on the project dataset card drops the imported tables so you can **Import…** again. The catalog name, shares and project links stay. It is not on catalog **Edit dataset**.
@@ -173,7 +207,7 @@ Older months are archived (same idea as VS Code’s versioned Updates pages) so 
 
 | Month | Version | Notes |
 |---|---|---|
-| **December 2026** | **🌲 Pinet 0.4.0** | This page (labs, Import peek, Libre TXT, Start over, glucose/Empatica, pilot install, analyses, REDCap, agent chat) |
+| **December 2026** | **🌲 Pinet 0.4.2** | This page (Manage project, Avro preview and full-resolution import, chat Auto; 0.4.1: labs, Import peek, Libre TXT, Start over, glucose/Empatica, pilot install, analyses, REDCap, agent chat) |
 | November 2026 | 🌲 Pinet 0.4.0 | No separate notes — shipped on this page |
 | [October 2026](releases/2026-10.md) | 🧗 Peña Roja 0.3.0 | Access requests, project people, charts, new contributions |
 | [September 2026](releases/2026-09.md) | 🧗 Peña Roja 0.3.0 | Run import, SQL METS jobs, version pins, cohort Analytics |

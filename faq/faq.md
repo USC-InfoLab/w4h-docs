@@ -15,18 +15,23 @@ Open your project → **Project analytics** → *Explore signals*. It works for 
 
 ## Does the EmbracePlus importer load the raw sensor data?
 
-No. The **EmbracePlus CSV file importer** loads only Empatica's **per-minute digital biomarkers**. It skips the raw Avro files. An Empatica Cloud export holds both, described in Empatica's [Data Access documentation](https://manuals.empatica.com/ehmp/careportal/data_access/v2.7/en.pdf){target="_blank"} (PRS-0000205 REV19.0, July 2024):
+Partly, and only if you ask. An Empatica Cloud export holds two kinds of data, described in Empatica's [Data Access documentation](https://manuals.empatica.com/ehmp/careportal/data_access/v2.7/en.pdf){target="_blank"} (PRS-0000205 REV19.0, July 2024):
 
-| | Per-minute biomarkers (loaded) | Raw data (not loaded) |
+| | Per-minute biomarkers | Raw data |
 |---|---|---|
-| Folder | `digital_biomarkers/aggregated_per_minute/` | `digital_biomarkers/raw_data/` |
+| Folder | `digital_biomarkers/aggregated_per_minute/` | `raw_data/` |
 | Format | One CSV per biomarker, one row per minute | Avro, a new file about every 30 minutes or after a gap such as charging |
 | Content | Values computed by Empatica's algorithms, e.g. pulse rate, pulse rate variability, respiratory rate, SpO2, EDA, temperature, steps, activity, METs, sleep, wearing detection, gait | Sensor streams: accelerometer, gyroscope, EDA, temperature, blood volume pulse, steps, systolic peaks, tags |
 | Rate | 1 minute | Each sensor's sampling rate is stored inside the Avro file |
+| Loaded | Always | Only if you tick **Include** next to the raw recordings |
 
 A minute with no valid value keeps its row, and `missing_value_reason` says why, for example `device_not_recording` or `device_not_worn_correctly`.
 
-Per-minute data covers wear, activity and heart-rate analysis across a cohort. Work that needs the raw streams, such as running your own peak detection on blood volume pulse or your own gait algorithm on the accelerometer, needs an Avro importer. None exists yet. Which biomarkers and raw sensors your export contains depends on your Empatica study configuration.
+When you include the raw recordings, the **EmbracePlus CSV file importer** loads every heartbeat (with the time between beats), skin conductance (4 values a second), skin temperature, steps and button presses, each in its own table. The accelerometer, gyroscope and pulse wave (BVP) run at 64 Hz, about 115,000 rows per sensor for every 30-minute file, so each is a separate choice in the import dialog, off by default. The dialog shows how many rows each choice adds.
+
+The watch stores motion as raw sensor counts. W4H loads the accelerometer in **g** and the gyroscope in **degrees per second**, converted with the conversion parameters (`imuParams`) stored in each file, and records those parameters in the table's description. Open an Avro file in the import dialog to check the values and the parameters before you load.
+
+Need another rate, a resampled table or only some participants? Resample after loading, or ask the agent chat to draft an adapted importer for your team.
 
 ## What is W4H?
 

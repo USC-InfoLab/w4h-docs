@@ -67,17 +67,23 @@ REVOKE UPDATE, DELETE ON w4h_app.audit_log FROM w4h_superadmin;
 REVOKE UPDATE, DELETE ON w4h_app.audit_log FROM w4h_platform;
 ```
 
-Retention enforcement: a PostgreSQL rule or trigger prevents deletion. Long-term, audit log rows older than the active window can be moved to cold storage (e.g. S3 Glacier with object lock) but must remain retrievable for the 6-year period.
+**As built (w4h-api `data/schema.sql`):** the current schema is `w4h.audit_log`, and the database enforces append-only with triggers: any `UPDATE`, `DELETE` or `TRUNCATE` on it fails, whoever runs it. The role-level `REVOKE` above is the target layout and is not applied yet. Because users are never hard-deleted, the `user_id … ON DELETE SET NULL` reference never has to rewrite an entry.
+
+Retention enforcement: the trigger prevents deletion. Long-term, audit log rows older than the active window can be moved to cold storage (e.g. S3 Glacier with object lock) but must remain retrievable for the 6-year period.
 
 ### What "archived" means for datasets and projects
 
-Archiving a dataset or project makes it invisible in the default UI and prevents new data ingestion or analysis runs. It does not delete data. Archived datasets remain queryable by Super admins and Team admins for audit and IRB reporting purposes. Sharing agreements on archived datasets are automatically revoked.
+Archiving a dataset or project makes it invisible in the default UI and prevents new data ingestion or analysis runs. It does not delete data. Sharing agreements on archived datasets are automatically revoked.
+
+The audit trail does not depend on a dataset's tables. IRB access reports read `w4h.audit_log` and the catalog (`w4h.datasets`, `w4h.project_datasets`), never the imported `ds_*` tables. Whether a study's tables may be cleared is set by its IRB protocol (retention and destruction schedule), not by audit needs. A project's IRB report keeps every dataset the project ever linked (from link, unlink and dataset-set audit entries), including datasets later deleted: the `dataset.delete` entry records the dataset's name, owning team and linked projects, so the report can still name it.
 
 Archiving a **project** does not cascade to its datasets: `project_datasets` links and any `dataset_shares` scoped to that project stay exactly as they were. Unarchiving the project restores it with no further action needed. This is the opposite direction from the dataset-archive case above (a dataset archiving revokes *that dataset's own* shares) — the two are independent, and a project archiving never touches dataset or share records.
 
 ### Clearing imported tables is not catalog deletion
 
 Researchers often need to throw away a botched ingest and load again. **`POST /datasets/:id/clear-data`** drops that dataset's exclusive `ds_*` schemas and deletes `w4h.tables` / `w4h.signal_provenance` rows for it. The **catalog row stays** (`w4h.datasets`), along with shares, `project_datasets` links, `contribution_runs`, and the append-only audit log (`dataset.clear_data`).
+
+**Deleting a dataset.** The owning team's Admin can delete a dataset that is not a platform sample, whether active or archived. If it still has tables, `DELETE /datasets/:id` requires `delete_data: true` and the typed name (`confirm_name`): it clears the tables as above (logged `dataset.clear_data`, `reason: dataset.delete`), then removes the catalog row, its shares and project links (logged `dataset.delete` with the name, owning team and linked projects). Imports and Start over stay refused on archived datasets.
 
 This is allowed because it is the same write as ingest (replace the physical tables), not destruction of the dataset identity:
 

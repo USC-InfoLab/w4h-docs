@@ -10,7 +10,7 @@ Like [VS Code Updates](https://code.visualstudio.com/updates){target="_blank"}, 
 
 | Month | Version | Page |
 |---|---|---|
-| **December 2026** | **🌲 Pinet 0.4.0 (current)** | [What's New](../whats-new.md) |
+| **December 2026** | **🌲 Pinet 0.4.2 (current)** | [What's New](../whats-new.md) |
 | November 2026 | 🌲 Pinet 0.4.0 | No separate notes — see [What's New](../whats-new.md) |
 | October 2026 | 🧗 Peña Roja 0.3.0 | [Release notes — October 2026](2026-10.md) |
 | September 2026 | 🧗 Peña Roja 0.3.0 | [Release notes — September 2026](2026-09.md) |
@@ -22,7 +22,7 @@ Like [VS Code Updates](https://code.visualstudio.com/updates){target="_blank"}, 
 ## Authoring convention (monthly)
 
 1. At the start of a new month, **move** the previous month’s full notes from `whats-new.md` into `releases/YYYY-MM.md` (copy screenshots under `media/whats-new/` or `media/YYYY-MM/` as needed). Prefer **GIFs** for multi-step flows (`scripts/capture-whats-new.mjs`, `scripts/capture-whats-new-oct.mjs`, `recapture-*.mjs`).
-2. Replace `whats-new.md` with the **new** month’s notes (same structure: highlights → feature sections with screenshots/GIFs). Stamp `updated_at` so the in-app What's New modal reopens.
+2. Replace `whats-new.md` with the **new** month’s notes (same structure: highlights → feature sections with screenshots/GIFs), and **bump the version** in `w4h-app/package.json` and `w4h-api/package.json` (they share it). The in-app What's New pop-up reopens once per new version, in each browser; editing What's New without a version bump does not reopen it.
 3. Add a row to the table above linking the archived month.
 4. Ship the docs: **pilot** — rebuild the `api` image with this checkout; the entrypoint imports Help on the next Compose update (testers do not click Refresh Help). **Local / external** — Platform Admin → Refresh Help after the repo is on disk.
 

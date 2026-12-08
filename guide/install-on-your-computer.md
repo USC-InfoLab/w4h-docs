@@ -53,6 +53,23 @@ The first screen, **Create your account**, asks for your **name, email and passw
 - The next screen shows your **recovery record**: the password of a separate Super admin account that manages this installation, and the database credentials. Use **Download recovery record**, or copy it into your password manager. You can get another copy later from **Profile → Recovery record** (confirm with your own password, the same way API keys are revealed).
 - Use your own account for daily work. After that, sign in with your password, or with a code sent to your email.
 
+## Open W4H like an app
+
+You can give W4H its own window and Dock or taskbar icon, so you don't have to look for it among browser tabs.
+
+- **Chrome or Edge:** open **http://127.0.0.1:5180**, then click the install icon at the right end of the address bar, or **⋮ → Cast, save and share → Install page as app…**.
+- **Safari (macOS):** **File → Add to Dock**.
+
+It is the same W4H in its own window: updates arrive with the update command, and nothing is stored offline. Right-click the icon for shortcuts to **Projects**, **Contributions** and **Help** (Chrome and Edge). To remove it, uninstall it like any app, or in Chrome open it and choose **⋮ → Uninstall W4H Toolkit**.
+
+## Loading your files
+
+In a project, **Project datasets → Import…** loads your device exports. Your files stay on this computer: W4H runs here (`127.0.0.1`), and only the file types the chosen importer reads are loaded. Other files in the folder are ignored.
+
+W4H keeps the uploaded copies only while the import runs: they are deleted when it finishes or fails, and anything left by an interrupted upload is deleted within 6 hours. [Uploaded files](hipaa-compliance.md#uploaded-files) in the HIPAA guide has the details.
+
+If you use **Choose folder**, your browser asks *“Upload N files to this site? Only do this if you trust the site.”* That is the browser's standard question for folder access. Here “this site” is W4H on your own computer, and nothing is sent to the internet. To skip the question, drag the folder onto the drop area instead.
+
 ## Email
 
 Email already works through the W4H mail service. It sends invitations, sign-in codes and the logs you choose to share. You don't need to set anything up.
@@ -71,7 +88,7 @@ docker compose -f docker-compose.pilot.yml up -d --wait
 
 Your data, accounts, API keys and mail settings are kept. W4H backs up the database before every update and keeps the last five backups. If an update fails, the new version doesn't start and your data is untouched: contact the W4H team.
 
-**Help and What's New update with that command.** The new `api` image carries the markdown; when the container starts it imports Help into the database. You do **not** open Platform Admin or click Refresh Help.
+**Help and What's New update with that command.** The new `api` image carries the markdown; when the container starts it imports Help into the database. You do **not** open Platform Admin or click Refresh Help. **What's New** opens once after each new version, in each browser you use, even if you chose **Don't show again** for the previous one.
 
 ## Testing and sharing feedback
 

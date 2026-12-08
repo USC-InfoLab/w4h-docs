@@ -72,11 +72,32 @@ People know their files, not the device generation (Empatica E4 vs EmbracePlus),
 - **Mixed-folder cards.** One drop, one screen: each sensor is a **collapsible card** (ready to load / no importer / documents). Expand a row to Load that importer or read why it cannot load. After Load, that card is Done and the next ready card opens. Not a multi-importer spawn in one run.
 - **Files first.** The dialog opens on the drop zone. The importer list sits behind **Choose the importer yourself** / **Choose a different importer**, and appears on its own only when nothing matched. After a drop the drop zone gives way to a summary: the importer, how many files load, and how many will not and why, then **Load**. Sample-data packages are not in this dialog ([ADR-016](ADR-016-paired-sample-importer-repos.md)).
 - **Ingest size.** Self-hosted / pilot: W4H does **not** impose a 200 MB or 1 GB upload cap. How much you can load is the Postgres disk (and the browser staying up while files stream). A managed/hosted deployment may set `CONTRIBUTION_UPLOAD_MAX_BYTES` (and optional `CONTRIBUTION_UPLOAD_MAX_FILE_BYTES`) as a **platform quota**; per-account disk quota is the same mechanism later, not a second dialog limit. Large optional files (`optional_files`, for example EmbracePlus raw Avro) stay a checkbox because they are slow, not because of a hidden byte cap.
-- **Skipped files are explained, not just counted.** Each importer describes what it skips (`ignored_files`: match, label, why; `outside_include`), for example raw Avro recordings: "The full-speed signals straight from the watch… Loading the raw recordings is not available yet."
+- **Skipped files are explained, not just counted.** Each importer describes what it skips (`ignored_files`: match, label, why; `outside_include`), for example site metadata: "Changes to each participant's settings and, if your study collects it, demographics. Not loaded." Large files the importer can load on request are listed under `optional_files` with the same fields and a checkbox (EmbracePlus raw Avro).
 - Only names and each CSV's header line are read, in the browser. Nothing is uploaded until **Load**.
+- **Uploaded files are short-lived.** On **Load** the chosen files go to an upload folder on the API (`CONTRIBUTION_UPLOADS_ROOT`, a temporary folder by default). They are copies of participant data (PHI), so they live only as long as the import needs them: deleted when the importer stops, whether it succeeded or failed (`after_run`); when the run fails to start (`start_failed`, by the API, and by the app if the response is lost); when the person cancels or the dialog or tab closes mid-upload (`cancelled` / `upload_failed`, the tab case by a `keepalive` request). Anything left (computer asleep mid-upload, API stopped mid-run) expires once untouched for **6 hours** (`CONTRIBUTION_UPLOAD_TTL_HOURS`); the API sweeps at start and hourly, and never touches an upload a running importer is reading. Each deletion writes `contribution.upload.delete` to the HIPAA audit log with the reason, file count and bytes, never names ([ADR-011](ADR-011-hipaa-audit-logging.md)). The import audit row (`dataset.import.*`) records the uploaded file count and bytes.
 - An empty dataset starts on **Choose the importer for your files…** unless it was loaded before or its name contains a declared keyword. It does not default to the first importer alphabetically.
 - One clear match switches the importer and says so (with a button to go back). A tie asks the person to choose **below** the summary (the picker is not at the top). No match lists the importers in this install and still asks them to choose below — it does not say W4H “couldn’t tell” when the files simply match none of those importers. CSV header detection reads past a short vendor preamble (not only line 1).
 - **The importer is the safety net.** Each file importer refuses, in `plan`, files that match none of its known shapes (`mapping.check_recognized`): if no file is recognized, it stops with "None of these files look like … files … Nothing was loaded"; if only some are, it warns and lists them. `W4H_ALLOW_UNRECOGNIZED=1` overrides this on the command line. Each importer tests that its own fixtures pass, that other devices' files are refused, and that its `detect` / `detect_headers` patterns match its fixtures.
+
+### 9. Choices for one import (2026-12-08)
+
+Some data is useful to a few studies and too large to load by default, for example the EmbracePlus accelerometer, gyroscope and pulse wave at 64 Hz (about 115,000 rows per sensor per 30-minute recording). An importer declares such choices in `contribution.yaml`:
+
+```yaml
+options:
+  - key: raw_accelerometer        # lower-case, becomes W4H_OPTION_RAW_ACCELEROMETER
+    type: boolean                 # the only type for now
+    default: false
+    requires: "*.avro"            # shown only while these optional_files are included
+    label: Accelerometer at full resolution (64 Hz, in g)
+    help: Plain words on what it adds and when you need it.
+    rows_per_file: 115200         # for the dialog's "adds about N rows"
+```
+
+- The import dialog lists the choices that apply under the optional files, with the rows each would add. Nothing else in the dialog is device-specific.
+- `POST /contributions/:slug/run` takes `options: { key: true|false }`. The API refuses keys the importer did not declare and values that are not booleans (400), fills the defaults for the rest, and sets `W4H_OPTION_<KEY>=1` or `0` for `run.sh`. Inherited `W4H_OPTION_*` variables from the API's own environment are dropped. Choices the person turned on are recorded in the run's usage event and the `dataset.import.*` audit row (keys only).
+- Choices are declared by the importer, so an importer adapted with the ingest assistant ([ADR-024](ADR-024-ingest-assistant.md)) can declare its own: a different rate, a resampled table, a subset of sensors. W4H does not offer a generic resample or unit setting in the dialog.
+- **Units.** Values are loaded in physical units, not raw sensor counts. The EmbracePlus importer converts accelerometer and gyroscope counts to g and °/s with each recording's `imuParams` (`physical = physicalMin + (count − digitalMin) × (physicalMax − physicalMin) / (digitalMax − digitalMin)`) and quotes the parameters in the table description, so the conversion can be checked or undone. Counts without `imuParams` are not loaded, and the run log says so. Loading raw counts was rejected: they mean nothing without the parameters, and every analysis would redo the conversion.
 
 Uploading files to let every importer try them was rejected: it uploads before a choice is made and moves possibly identifiable files around for nothing.
 
@@ -103,6 +124,8 @@ Uploading files to let every importer try them was rejected: it uploads before a
 
 | Date | Change |
 |---|---|
+| 2026-12-08 | §9: importers declare **choices for one import** (`options:`); the run gets `W4H_OPTION_<KEY>`. First use: EmbracePlus raw accelerometer, gyroscope (converted with `imuParams`) and pulse wave at full resolution, off by default. Peek is a scrollable grid over every row, with statistics over the whole file; Avro files are previewed per sensor, motion in g and °/s. |
+| 2026-12-07 | Uploaded files are short-lived: deleted after the run, on a failed start and on cancel or tab close; leftovers expire after 6 hours (`CONTRIBUTION_UPLOAD_TTL_HOURS`, swept at API start and hourly). Deletions are audited (`contribution.upload.delete`, counts only). The browser's own “Upload N files to this site?” question (folder picker) is explained under the drop zone. |
 | 2026-12-06 | **Peek** a dropped file before Load (first/last 100 rows, column types, quality bar, histogram; hover a bin for its range and count). Glucose importer also accepts Libre `.txt`. **Update** skips duplicate keys (`ON CONFLICT DO NOTHING`); the dialog reports added vs already present. **Start over** (`POST /datasets/:id/clear-data`) is on the project dataset card only, not catalog Edit. |
 | 2026-12-06 | Upload: no default W4H byte cap (Postgres disk). Hosted may set `CONTRIBUTION_UPLOAD_MAX_BYTES`. Docs/notes are not listed on a sensor card (folder keywords no longer claim PDF/txt). |
 | 2026-12-06 | §8: mixed-device folders — one Import… per device, majority importer wins, other recognized files held back; keywords also match file paths; skipped non-CSV formats named (ActiGraph `.datx`, …); copy no longer says “choose one above” / “couldn’t tell”; glucose `detect` globs `*glucose*.csv`. |

@@ -28,7 +28,7 @@ W4H records an entry in the `w4h.audit_log` table for every significant action t
 |---|---|
 | **Authentication** | Login success, login failure, logout, token expiry |
 | **Subject / PHI access** | View subject record, query timeseries data |
-| **Data management** | Import dataset, delete dataset, export data |
+| **Data management** | Import dataset (with the number and size of uploaded files), delete dataset, export data, deletion of staged upload files (`contribution.upload.delete`: reason, file count, bytes) |
 | **User management** | Create user, update user role, delete user |
 | **Configuration** | Change database settings, change SMTP settings |
 | **Documentation** | Export documentation backup |
@@ -81,6 +81,28 @@ HIPAA requires a mechanism to terminate an electronic session after a predetermi
 
 - Database writes use parameterised queries via the `pg` driver — no string interpolation of user-supplied values. This prevents SQL injection and helps ensure that data written to the database accurately reflects the intended operation.
 - Audit log rows are append-only by design. No W4H API route updates or deletes audit log rows.
+
+---
+
+## Uploaded Files
+
+HIPAA Security Rule §164.310(d)(2)(i) (disposal). **Project datasets → Import…** sends the files a person chooses to the W4H API, which keeps them in a temporary **upload folder** while the importer reads them. Those files are copies of participant data, so W4H keeps them only as long as the import needs them:
+
+| When | What happens to the uploaded files | Audit `reason` |
+|---|---|---|
+| The import finishes (succeeded or failed) | Deleted as soon as the importer stops | `after_run` |
+| The import fails to start (no permission, importer unavailable, …) | Deleted immediately | `start_failed` |
+| The person cancels, or closes the dialog or browser tab during the upload | The app asks the API to delete them | `cancelled` / `upload_failed` |
+| Anything left over (computer asleep mid-upload, API stopped mid-import) | Deleted once untouched for **6 hours** (`CONTRIBUTION_UPLOAD_TTL_HOURS`). The API checks when it starts and every hour | `expired` |
+
+Each deletion is an audit row, `contribution.upload.delete`, with the reason, the number of files and their total size. File names and contents are never written to the audit log. The import itself (`dataset.import.update` / `dataset.import.full_reimport`) records how many files were uploaded and their total size.
+
+Where the folder lives, and what protects it:
+
+- **Pilot install (one computer):** inside the `api` container's temporary folder, on that computer. It is covered by the computer's full-disk encryption (FileVault / BitLocker), which testers must turn on. Nothing is sent to the internet.
+- **Server install:** the operating system's temporary folder unless `CONTRIBUTION_UPLOADS_ROOT` is set. In production, point it at a dedicated folder on an encrypted volume that only the W4H API and runner can read, and leave it out of general-purpose backups (the imported data is already in PostgreSQL and its backups).
+
+Deletion is an ordinary file delete, not a secure overwrite. Disposal of the disk itself at the end of its life follows your organization's media disposal policy.
 
 ---
 
@@ -218,5 +240,6 @@ Use this checklist before processing real PHI:
 - Break-glass password reset procedure is documented and access is restricted to authorized system administrators only
 - SSH access to the server is restricted to authorized administrators only
 - Passwords are never passed as command-line arguments — always use the interactive prompt
+- The upload folder (`CONTRIBUTION_UPLOADS_ROOT`) is on an encrypted volume readable only by the W4H API and runner, and `contribution.upload.delete` rows appear after imports
 
-Design: [ADR-014](../dev/ADR-014-ai-assistant-claude.md), [ADR-011](../dev/ADR-011-hipaa-audit-logging.md).
+Design: [ADR-014](../dev/ADR-014-ai-assistant-claude.md), [ADR-011](../dev/ADR-011-hipaa-audit-logging.md), [ADR-022](../dev/ADR-022-in-app-contribution-run-trigger.md) (uploaded files).

@@ -168,5 +168,6 @@ The build bundles every contribution with `runnable = true` in `w4h.contribution
 - Compose must stop overriding saved SMTP settings. It currently sets empty `SMTP_*` variables, and `dotenv` won't replace them, so mail saved in Settings is lost on restart.
 - `w4h-data-recorder-csv-file-importer` and `w4h-embraceplus-csv-file-importer` are public as of 2026-11-22, after a history scan for secrets and participant data.
 - Testers need Docker Desktop (check its licence terms for their organization) and disk space for the images and their data.
+- Files a tester uploads with **Import…** are staged in the `api` container's temporary folder on the same computer, never sent elsewhere. They are deleted after each import, and leftovers expire within 6 hours ([ADR-022](ADR-022-in-app-contribution-run-trigger.md)); recreating the container at an update also clears the folder. Full-disk encryption covers them like the database.
 - Backups live on the tester's computer, so they don't protect against losing that computer. Full-disk encryption and off-machine copies are the tester's responsibility, and the install guide must say so.
 - `docker compose down -v` or deleting the Docker volumes **destroys the data**. The install guide must say so.

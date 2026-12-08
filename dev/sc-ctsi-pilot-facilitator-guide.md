@@ -75,6 +75,7 @@ The participant sees only the goal ([task cards](../guide/sc-ctsi-pilot-tasks.md
 **T3. Load the Fitbit sample data**
 - *Expected path:* **Project datasets** → pick the dataset → **Import…** → drop the kit’s Fitbit export (or choose the Fitbit file importer and **Load example**) → wait for the progress bar. Sample-data packages are under **Contributions**, not this dialog.
 - *Success:* the dataset shows tables and stats (subjects, weight, heart rate, calories). Cap: 15 minutes, which includes the load time.
+- *Expect:* with **Choose folder**, Chrome asks “Upload N files to this site?”. Reassure the tester: “this site” is W4H on their own computer (`127.0.0.1`), nothing leaves the machine, and only the importer's file types are loaded. Dragging the folder onto the drop area avoids the question. Note it if the tester hesitates.
 
 **T4. Chart heart rate for one subject**
 - *Expected path:* **Project analytics** → pick the dataset → **Explore signals** → heart rate → one subject.

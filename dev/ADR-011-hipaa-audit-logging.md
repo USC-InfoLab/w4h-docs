@@ -46,6 +46,7 @@ These categories **must** be logged. Reads of PHI / dataset rows count — not o
 | **Super-admin access** | Any super-admin read or write against trial data, cross-trial analytics, user/role/team/project admin actions, sharing approve/revoke, break-glass password reset | Privileged path must not be invisible |
 | **Authentication & credentials** | Login success/failure, logout, user discontinue/resume, API key create/revoke/expiry refusal | Establishes who had access when |
 | **ACL boundary changes** | Sharing grant/revoke, project membership add/remove, role changes | Documents how access rights changed |
+| **Staged PHI files** | Deletion of files uploaded for an import (`contribution.upload.delete`: reason `after_run` / `start_failed` / `cancelled` / `upload_failed` / `expired`, file count, bytes; never names). The import row records the uploaded count and bytes | Shows that copies made for an import were disposed of, and when ([ADR-022](ADR-022-in-app-contribution-run-trigger.md)) |
 
 UI-only navigation (e.g. opening a docs page with no PHI) is **optional** for MVP and must not be confused with this ledger. Product analytics may use `w4h.usage_events`; that table is **not** the HIPAA audit trail.
 
@@ -144,6 +145,7 @@ Homes are **snapshots and entry points**, not full log tables. Dedicated pages h
 
 | Date | Change |
 |---|---|
+| 2026-12-07 | Added **Staged PHI files** to the minimum event set: `contribution.upload.delete` with reason and counts; `dataset.import.*` carries `upload_files` / `upload_bytes`. |
 | 2026-07-15 | Initial draft — event set, fail-closed PHI writes, H-11 view/export roles, split from usage telemetry. |
 | 2026-07-20 | Documented operator UI surfaces: Super admin `/admin/home` KPIs + audit/usage deep links; Team admin home IRB reports; project-owner scoped reports without raw browse. |
 | 2026-07-20 | Super admin home attention strip: invites pending, datasets without team, teams without Team admin, backup reminder, HIPAA checklist link (H-12a). |
