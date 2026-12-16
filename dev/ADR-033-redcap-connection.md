@@ -6,6 +6,8 @@ updated_at: 2026-11-29T00:00:00.000Z
 ---
 
 **Status:** Draft  
+**Amended by:** [ADR-039](ADR-039-study-timeline-and-endpoints.md) (Draft, 2026-12-16): also reads REDCap arms, events and form–event mapping; maps a day-0 field, event instruments and visit fields; the first sync asks before replacing a `subjects` roster built in the app, and later syncs keep local roster columns (ADR-039 §2); labels, choices and units are kept in a column dictionary (ADR-039 §2d).  
+**Amended by:** [Amendment A1](#amendment-a1--free-text-fields-and-record-ids-2026-12-16) (Draft, 2026-12-16): free-text fields refused unless allowed per field; `record_id` not copied when a wearable id is mapped.  
 **Date:** 2026-11-29  
 **Amends:** [ADR-009](ADR-009-redcap-integration.md), which chose REDCap and listed R-01–R-07. This ADR decides how.  
 **Relates to:** ADR-003 (`w4h.tables`), ADR-008 (GeoMTS), ADR-011 (audit), ADR-019 (wear compliance reads `subjects`), ADR-021 (cohort comparison; attribute filters later), ADR-024 (ingest assistant), ADR-027 (project membership), ADR-031 (pilot installs), MVP §9 (R-01–R-07, RW-01)  
@@ -51,6 +53,8 @@ W4H reads REDCap's **data dictionary**: field names, labels, instruments, types 
 - **Column names:** a REDCap field whose name clashes with a column W4H adds itself (`id`, `arm`, `ts`…) is stored as `redcap_<name>`.
 - **Types:** numbers stay numeric, dates stay dates, everything else is text. Exports use raw coded values, so arm `1` stays `1`.
 
+> Amended by [ADR-039](ADR-039-study-timeline-and-endpoints.md) §2d: data stays as raw codes, but the sync also keeps each mapped field's label, choices (code → label), validation and unit in the table's column dictionary, so W4H shows arm `1` as "Control".
+
 ### 3. Dates are imported as recorded
 
 Dates are not shifted, so a REDCap visit lines up with that day's device data, whose timestamps are already real. Holding identifiable dates is a matter for the study's IRB and protocol, as it already is for the wearable data (ADR-031 makes each pilot tester responsible for data on their install).
@@ -78,6 +82,27 @@ Dates are not shifted, so a REDCap visit lines up with that day's device data, w
   - Every write is audited with the fields and record count, never values.
   - Values come from contributions or platform summaries (ADR-023, ADR-019), never from the AI.
 - Built after phase 1 is proven with pilot PIs.
+
+## Amendment A1 — free-text fields and record ids (2026-12-16)
+
+**Status:** Draft (not built)
+
+**Context.** §2 refuses only the fields REDCap flags as identifiers. Two gaps remain. A free-text field that nobody flagged ("comments", "notes", "other, specify") can hold names, phone numbers or dates, and W4H imports it if an Admin maps it. And the sync always copies REDCap's `record_id` as a column (`lib/redcap.js`), even when a wearable subject id is the join key; at some sites the record id is close to a medical record number.
+
+**Decision.**
+
+1. **Free text is refused unless the Admin allows it, field by field.** Free text means `notes` (paragraph) fields and `text` fields with no validation. Text fields validated as email, phone or postal code are treated as identifiers even when not flagged, and cannot be allowed. This follows the same field types REDCap's own de-identified export option removes.
+   - The field mapped as the **wearable subject id** is exempt: it is the join key, usually unvalidated text, and is stored as `id`.
+   - To allow a free-text field, the Admin ticks **Allow free text** for it and confirms that the field has been checked and holds no identifiers. The choice is stored in the mapping, audited with `redcap.mapping.update` (field names only) and shown on the REDCap card.
+   - The check runs again at every sync, so a field whose type changes in REDCap is refused until it is allowed again.
+2. **`record_id` is not copied when a wearable id is mapped.** The `subjects` table then holds only the wearable id. The Admin can turn on **Keep REDCap record id** (for example to reconcile with REDCap by hand), and that choice is audited too. When no wearable id is mapped, the record id is the subject id, as now, and the guide says not to use record ids that encode a medical record number.
+   - Write-back (§6) needs the record id. It looks up wearable id → record id from REDCap inside the API process at write time and does not store it.
+
+**Consequences.**
+
+- Existing mappings that include unflagged free-text fields fail their next sync with a message naming the fields, until the Admin allows or removes them. The guide explains the step.
+- Fewer identifiers can reach W4H by accident. Flagging identifiers in REDCap remains the study's responsibility (§2): these guards catch the common unflagged cases, not all of them.
+- MVP rows R-12 and R-13.
 
 ## Alternatives considered
 

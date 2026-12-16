@@ -47,6 +47,7 @@ This directory contains ADRs for the W4H wearables toolkit. Each file captures t
 | [ADR-035](ADR-035-signal-provenance-registry.md) | Signal provenance registry: producer, measure and review status per signal; saved query results project-only until validated and shared; catalog first by measure (amends ADR-034 §6) | Accepted |
 | [ADR-036](ADR-036-labs.md) | Labs: a lab holds one or more teams and is run by its Admins; lab logo or wordmark, AI keys and usage (amends ADR-004, ADR-014, ADR-026, ADR-028, ADR-031) | Accepted |
 | [ADR-037](ADR-037-team-sql-modules.md) | Team contribution drafts: any catalog kind stored on the team, not the public catalog | Draft |
+| [ADR-039](ADR-039-study-timeline-and-endpoints.md) | Study timeline and endpoints: a subject roster with or without REDCap; per-subject day 0, periods, visits and events drafted from REDCap; declared endpoints compared by arm or group; study-day axis; agent tools; lock and blinding later (amends ADR-021, ADR-033) | Draft |
 
 ## What is an ADR?
 

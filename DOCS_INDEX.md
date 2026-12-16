@@ -3,7 +3,7 @@
 Structural map of `w4h-docs` for agents and humans. **Index only** — not a substitute for reading ADRs/MVP.
 
 - Regenerate: `node scripts/generate-docs-index.mjs`
-- Generated: 2026-12-08
+- Generated: 2026-12-16
 - Do not hand-edit the lists below; change docs, then re-run the script.
 
 ## Orientation
@@ -18,7 +18,7 @@ Structural map of `w4h-docs` for agents and humans. **Index only** — not a sub
 | Docs screenshots / fake users | `dev/docs-fixtures.md` |
 | Guides | `guide/` |
 
-ADRs in tree: **38**. Prefer MVP + relevant ADR before inventing product rules.
+ADRs in tree: **39**. Prefer MVP + relevant ADR before inventing product rules.
 
 ## Root
 
@@ -71,6 +71,7 @@ ADRs in tree: **38**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/ADR-035-signal-provenance-registry.md` | ADR-035 — Signal provenance registry, measures and per-signal visibility |
 | `dev/ADR-036-labs.md` | ADR-036 — Labs: the group of teams an Admin runs |
 | `dev/ADR-037-team-sql-modules.md` | ADR-037 — Team contribution drafts (any catalog kind) |
+| `dev/ADR-039-study-timeline-and-endpoints.md` | ADR-039 — Study timeline and endpoints: per-subject day 0, periods, visits and events; endpoints compared by group |
 | `dev/ADR-README.md` | ADR Readme |
 | `dev/agentic-ai-roadmap.md` | Agentic AI roadmap (post-MVP) |
 | `dev/analytics-contributions.md` | Analytics contributions — RA handoff (METs & wear compliance) |

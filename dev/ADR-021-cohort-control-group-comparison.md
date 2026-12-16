@@ -5,7 +5,8 @@ updated_by: nocera@usc.edu
 updated_at: 2026-08-25T00:00:00.000Z
 ---
 
-**Status:** Draft
+**Status:** Draft  
+**Amended by:** [ADR-039](ADR-039-study-timeline-and-endpoints.md) (Draft, 2026-12-16): study-day axis and grouping by attribute or arm.  
 **Date:** 2026-08-19
 **Relates to:** ADR-003 (table model), ADR-008 (GeoMTS), ADR-019 (METs and wear-compliance analytics), ADR-020 (basic dataset stats dashboard), ADR-023 (SQL analytics contributions), MVP §10 (A-03, A-07)
 **References:**
