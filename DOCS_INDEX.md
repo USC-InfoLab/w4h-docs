@@ -3,7 +3,7 @@
 Structural map of `w4h-docs` for agents and humans. **Index only** — not a substitute for reading ADRs/MVP.
 
 - Regenerate: `node scripts/generate-docs-index.mjs`
-- Generated: 2026-12-16
+- Generated: 2026-12-19
 - Do not hand-edit the lists below; change docs, then re-run the script.
 
 ## Orientation
@@ -18,7 +18,7 @@ Structural map of `w4h-docs` for agents and humans. **Index only** — not a sub
 | Docs screenshots / fake users | `dev/docs-fixtures.md` |
 | Guides | `guide/` |
 
-ADRs in tree: **39**. Prefer MVP + relevant ADR before inventing product rules.
+ADRs in tree: **43**. Prefer MVP + relevant ADR before inventing product rules.
 
 ## Root
 
@@ -28,6 +28,7 @@ ADRs in tree: **39**. Prefer MVP + relevant ADR before inventing product rules.
 | `home.md` | Welcome to W4H |
 | `quick-start.md` | ⚡️ Quick Start |
 | `README.md` | W4H Docs |
+| `TODO.md` | TODO |
 | `whats-new.md` | 🆕 What's New! |
 
 ## `dev/`
@@ -71,7 +72,11 @@ ADRs in tree: **39**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/ADR-035-signal-provenance-registry.md` | ADR-035 — Signal provenance registry, measures and per-signal visibility |
 | `dev/ADR-036-labs.md` | ADR-036 — Labs: the group of teams an Admin runs |
 | `dev/ADR-037-team-sql-modules.md` | ADR-037 — Team contribution drafts (any catalog kind) |
+| `dev/ADR-038-bug-and-vulnerability-reporting.md` | ADR-038 — Bug and vulnerability reporting |
 | `dev/ADR-039-study-timeline-and-endpoints.md` | ADR-039 — Study timeline and endpoints: per-subject day 0, periods, visits and events; endpoints compared by group |
+| `dev/ADR-040-agent-skills.md` | ADR-040 — Agent skills: instructions and reference files the agent loads on demand |
+| `dev/ADR-041-team-importers-spec-fixtures-dry-run.md` | ADR-041 — Team importers: import spec, synthetic fixtures, dry run, load |
+| `dev/ADR-042-importer-versions-git-and-editors.md` | ADR-042 — Importer versions, git and working in an editor |
 | `dev/ADR-README.md` | ADR Readme |
 | `dev/agentic-ai-roadmap.md` | Agentic AI roadmap (post-MVP) |
 | `dev/analytics-contributions.md` | Analytics contributions — RA handoff (METs & wear compliance) |
@@ -86,9 +91,12 @@ ADRs in tree: **39**. Prefer MVP + relevant ADR before inventing product rules.
 | `dev/notes.md` | notes |
 | `dev/onboarding-report.md` | Onboarding report |
 | `dev/pilot-mail-relay-runbook.md` | Pilot mail relay runbook |
+| `dev/pilot-security-questions.md` | Pilot security questions — draft answers |
+| `dev/presentation-agentic-ai-outline.md` | Presentation/paper outline: agentic AI and W4H platform features |
 | `dev/proposals/agentic-ai-proposal.md` | Proposal — Agentic AI first release and the SQL question |
 | `dev/sc-ctsi-pilot-facilitator-guide.md` | SC-CTSI pilot facilitator guide |
 | `dev/sc-ctsi-pilot-plan.md` | SC-CTSI pilot plan |
+| `dev/security-monitoring.md` | Security monitoring runbook |
 
 ## `guide/`
 
@@ -101,11 +109,13 @@ ADRs in tree: **39**. Prefer MVP + relevant ADR before inventing product rules.
 | `guide/docker-deployment.md` | Docker Deployment |
 | `guide/hipaa-compliance.md` | HIPAA Compliance |
 | `guide/install-on-your-computer.md` | Install W4H on your computer |
+| `guide/report-a-bug.md` | Report a bug or a vulnerability |
 | `guide/sample-packages.md` | Contributions |
 | `guide/sc-ctsi-pilot-tasks.md` | SC-CTSI pilot tasks |
 | `guide/setting-up-projects.md` | Setting Up Projects |
 | `guide/smpt-configuration.md` | SMPT Configuration |
-| `guide/submit-a-contribution.md` | Submit a contribution |
+| `guide/submit-a-contribution.md` | Share with the W4H community |
+| `guide/team-importers.md` | Build an importer for your files |
 | `guide/welcome-admin.md` | Welcome — Admin |
 | `guide/welcome-super-admin.md` | Welcome — Super admin |
 | `guide/welcome-user.md` | Welcome — User |

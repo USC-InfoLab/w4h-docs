@@ -14,7 +14,7 @@ updated_at: 2026-11-29T00:00:00.000Z
 - [Agentic AI roadmap](agentic-ai-roadmap.md).
 
 **Amends:** ADR-023 (the "no free SQL" rule becomes "no SQL with the API's privileges", §5), ADR-025 §3 (SQL moves from *never registered* to a scoped tool), and the `w4h-api` AGENTS.md hard boundary, once §5 is built.  
-**Amended by:** [ADR-035](ADR-035-signal-provenance-registry.md) (derived signals start project-only, carry a measure; catalog first by measure).  
+**Amended by:** [ADR-035](ADR-035-signal-provenance-registry.md) (derived signals start project-only, carry a measure; catalog first by measure); [ADR-040](ADR-040-agent-skills.md) (agent skills: `load_skill` and `read_skill_file` read tools; skills recorded in turn provenance).  
 **Relates to:** ADR-014 (PHI-safe chat), ADR-018 (catalog), ADR-019 (summaries), ADR-022 (runs), ADR-026 (providers), ADR-027 (project membership), ADR-029 (charts), ADR-030 (report drafts), ADR-033 (REDCap), MVP §13.4, A-16–A-18, D-04/D-05.
 
 ---
@@ -46,7 +46,7 @@ The loop stops at the final answer or after **8 tool steps**. Token budgets and 
 - **Steps stream to the chat** ("Checked signals in Fitbit sample"), so the user sees what the agent looked at.
 - **The model narrates and code computes.** Numbers come from tools, never from the model's arithmetic.
 - **Context:** the agent works within the project, and optionally the dataset, the user is looking at. Tools re-check access themselves and never trust IDs the client sends.
-- **Providers:** the agent needs a provider with tool use (Claude today). The developer path through Claude Code (`AI_DEV_PROVIDER=claude-code`) keeps plain chat.
+- **Providers:** the agent needs a provider with tool use (Claude today). The developer path through Claude Code (`AI_DEV_PROVIDER=claude-code`, never in production) runs the same tools: each W4H tool is an in-process MCP tool for the Agent SDK whose handler calls the same `executeTool`, Claude Code's own tools stay off, and anything else is denied (2026-12-18).
 
 ### 2. MCP-shaped tool registry
 
@@ -137,6 +137,34 @@ Many analyses produce data, as METs does. Query SQL still only reads. When a res
 ### 9. Providers and agreements
 
 Claude stays the provider. Which other providers (ADR-026) come first depends on USC's answer about BAAs (proposal: *Vendor / BAA*). By design, no PHI is sent to any model.
+
+A site may instead run its own model on its own machine or network: see [Amendment A1](#amendment-a1--local-model-server-2026-12-13).
+
+## Amendment A1 — local model server (2026-12-13)
+
+**Status:** Draft (built on branch `luciano/docker-pilot-install`; not yet tried against a real local model server)
+
+**Context.** Pilot sites ask what leaves the machine ([pilot security questions](pilot-security-questions.md) §2). With Anthropic as the only provider, the answer always includes "aggregates and your questions go to Anthropic", which raises key-handling, retention and BAA questions that a site's IRB or IT may take months to settle. Some sites would rather accept weaker answers than send anything out.
+
+**Decision.**
+
+1. **One setting picks the model server.** `W4H_AI_BASE_URL` on the API (empty = `https://api.anthropic.com`). Any other address is a **local model server**. It must speak the Anthropic Messages API (for example Ollama, or a LiteLLM proxy in front of vLLM or another runtime). W4H talks to it the same way it talks to Anthropic. W4H does not add a second client.
+2. **The site names the models.** `W4H_AI_MODEL` lists the model ids the server runs (comma-separated, first = default). The chat model menu and **Auto** offer only those. W4H does not ask the server for a model list.
+3. **Anthropic keys never go to a local server.** With a local server, the platform and lab Anthropic keys are kept but not used. W4H sends `W4H_AI_API_KEY` if the server needs a key, or a placeholder otherwise.
+4. **Quotas do not block local chat.** Tokens are still counted in usage events (ADR-026), but the monthly quota does not stop anyone, because the site pays nothing per token.
+5. **Everything else is unchanged.** The identifier check on chat text and tool outputs (§4), the tool allowlists, confirm cards, the scoped read-only role for SQL (§5), the 8-step limit and auditing all work exactly as with Anthropic. The model still sees only aggregates. A later amendment may let an Admin allow sample rows for a local model; this one does not.
+6. **One switch for the whole install.** The setting applies to every lab and the Super admin. Settings shows "Model server: local" with the server's host, and Lab settings explain that the lab key is not used. There is no per-lab choice.
+7. **Pilot package.** The kit's `.env` carries `W4H_AI_BASE_URL` and `W4H_AI_MODEL` (empty by default). The `api` container can reach a server on the same computer at `host.docker.internal`. W4H does not ship a model server or model files: the site installs one (for example Ollama) if it wants this.
+
+**Consequences.**
+
+- With a local server, no AI request leaves the site's network. The pilot answer to "what leaves the machine" loses the Anthropic row, and the Anthropic key, retention and BAA questions no longer apply to that site.
+- Answers get worse. Models that fit on one computer (about 16–32 GB of memory) are weaker at multi-step tool use and SQL than Claude. Expect more failed steps and retries. Once the evaluation set (§8) is built, run it against any model a site plans to use before the site relies on it; until then, try the pilot questions by hand.
+- Features that need Anthropic-only request fields drop them: **effort** (`output_config`) is not sent to a local server.
+- Prompt caching, thinking display and token counts depend on the local server. Usage events record whatever token counts the server returns.
+- Other providers through ADR-026 stay separate: this is one switch for one compatible endpoint, not a provider registry.
+
+**Built (2026-12-13):** `w4h-api` `lib/ai/provider.js` (settings), `lib/ai/claude.js` (URL, effort, model list), `lib/ai/keys.js` (keys, quota, `provider` in status and settings), tests in `lib/ai/provider.test.js`. `w4h-app` `SettingsView.vue`, `TeamAiSettings.vue`. `w4h-docker` `docker-compose.pilot.yml` and `kit.env.example`.
 
 ## Alternatives considered
 

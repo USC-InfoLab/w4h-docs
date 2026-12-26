@@ -1,51 +1,56 @@
 ---
-title: Submit a contribution
-description: How an Admin takes a team draft (chat or zip) to GitHub, then asks Super admin to list it in Contributions.
-card_title: Submit a contribution
+title: Share with the W4H community
+description: How a team Admin puts a team contribution in a public GitHub repository and submits it, and how the Super admin lists it in Contributions.
+card_title: Share with the W4H community
 sort_order: 7
 ---
 
 <p class="lead">
-  Team drafts stay on <strong>your team</strong>. The public <strong>Contributions</strong> catalog is a git listing that only Super admin publishes.
-  There is no in-app Submit button.
+  What your team saves from the chat stays on <strong>your team</strong>. To let other labs use it, put it in a
+  public repository and submit it. The W4H Super admin reviews it and lists it in <strong>Contributions</strong>.
 </p>
 
-This page is for **Admins**. Users can help draft in chat; only a team Admin can save the files on the team and send them on. Super admin’s job is the catalog row, not your trial data.
+This page is for **team Admins**. Anyone on the team can draft in the chat; an Admin saves, shares and submits.
 
-## Path
+## On the contribution's page
 
-| Step | Who | Where |
-|------|-----|--------|
-| **1. Draft** | Anyone on the team | PHI-safe **chat**: ask for a contribution of any kind (SQL, CLI, notebook files, script, sample dataset, Postgres extension), or an activPAL Events importer. For activPAL, paste the **header line only** — not data rows or wearer ids. |
-| **2. Save on the team** | **Admin** | Confirm the card in chat. Files copy onto the team. |
-| **3. Keep working** | Team | [Contributions](/contributions) → **Team modules** → open the draft. Download the **zip**. Run a CLI **locally** with your personal API key. Only **SQL** drafts can preview in the app. W4H does not run `run.sh` from a team module and does not host notebooks. |
-| **4. Ready on the team** | **Admin** | On the module page: **Mark ready**, then **Ready for catalog**. That flag is **only on your team**. It does not list the tool for other labs. |
-| **5. Put it on GitHub** | **Admin** | Unzip, finish README and tests, **no participant files**. Create a **public** git repo (one job per repo). Cut a **`vMAJOR.MINOR.PATCH`** tag when you want Super admin to pin a version. |
-| **6. Ask Super admin** | **Admin** | Send the **git URL** (and the tag if you cut one) by email or issue. Do not send API keys or trial CSVs. |
-| **7. Catalog** | **Super admin** | [Platform Admin → Contributions](/admin/contributions): paste the URL → **Fetch repo info** → save as **published**. They pin the `v*` tag when one exists. After that, everyone can browse [Contributions](/contributions). |
+Open it under **Contributions → Your team**. The **Share with the W4H community** box has three steps.
 
-Until step 7, only your team sees the draft.
+### 1. Put the files in a public GitHub repository
 
-## What to send Super admin
+1. Press **Download files (zip)**.
+2. Check the zip holds only test files with made-up values. Never include participant files, API keys or `.env` files.
+3. In a terminal, in the folder where you downloaded the zip, run the commands the page shows (the **Copy** button copies them). They unzip the files, make a git repository, tag the version (for example `v0.1.0`) and create a public repository on GitHub with the [GitHub command line](https://cli.github.com/) (`gh`).
 
-- Public GitHub URL  
-- Kind (importer, SQL job, notebook, …)  
-- Tag, if you cut one (`v0.1.0`)  
-- One-line what it does  
+No `gh`? Create an empty **public** repository with the same name on github.com, then:
 
-Do **not** send: `.env`, API keys, Events/CSV rows, wearer folders.
+```bash
+git remote add origin https://github.com/<your-lab>/<name>.git
+git push -u origin main --tags
+```
 
-## What Super admin does not do
+One contribution per repository.
 
-- They do not create the GitHub repo.  
-- They do not approve your team.  
-- They do not ingest into your project.  
-- They do not click **Run import…** for you.
+### 2. Link the repository
 
-After it is published, **you** (Admin) run it on **your** dataset with your API key, the same as any other catalog tool.
+Paste the repository address (`https://github.com/<your-lab>/<name>`) and the version tag, then press **Save link**.
 
-## Tests and README
+### 3. Submit to W4H
 
-Before you send the URL, the repo should match [Contribute a module](contribute-a-module.md): `contribution.yaml` or `manifest.yaml`, tests that pass without the API, and a **README** people will read on the catalog detail page.
+Add a note for the reviewer if useful (which device and software version you tested it with), then press **Submit to W4H**. W4H checks that the GitHub repository is public.
 
-**Design:** [ADR-018](../dev/ADR-018-contributions-catalog.md), [ADR-037](../dev/ADR-037-team-sql-modules.md).
+The page then shows **Submitted**. If you save new files or link another repository, the submission is withdrawn so you can submit the new version. **Withdraw** does the same by hand.
+
+## What the Super admin does
+
+Submissions appear in **Platform Admin → Contributions** under **Submitted by teams**, with your team, the repository, the tag and your note. The Super admin reviews the repository (no participant files, tests pass), presses **Add to catalog**, which fills in the address and tag, and publishes it. The submission then shows **In the catalog**, and everyone can find it in [Contributions](/contributions).
+
+The Super admin does not create your repository, change your files, or load data into your projects.
+
+## Before you submit
+
+The repository should follow [Contribute a module](contribute-a-module.md): a `spec.yaml`, `contribution.yaml` or `manifest.yaml`; tests that pass without the API; and a **README** people will read on the catalog page.
+
+For importers, see [Build an importer for your files](team-importers.md) to test it before you share it.
+
+**Design:** [ADR-018](../dev/ADR-018-contributions-catalog.md), [ADR-037](../dev/ADR-037-team-sql-modules.md) Amendment A1.

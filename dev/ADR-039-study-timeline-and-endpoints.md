@@ -56,7 +56,7 @@ A project has at most one **study timeline**. It is stored as JSON in `w4h.study
 | Part | Content |
 |---|---|
 | **Day 0** | A `subjects` date column, or the first occurrence of a subject event (for example "first chemotherapy"). Fallback: the subject's first day of device data. Day numbering: day 0 or day 1 is the anchor day (default 0). |
-| **Time zone** | A project default, optionally overridden by a `subjects` column. Days and study days are computed in the subject's local time. Naive timestamps stay as recorded (ADR-034 §5a). |
+| **Time zone** | A project default, optionally overridden by a `subjects` column. Days and study days are computed in the subject's local time. Naive timestamps stay as recorded (ADR-034 §5a). The zone the **device clock** was set in is separate (ADR-041 A1): the roster gets an optional `device_time_zone` column, defaulting to `time_zone`, which replaces the project's `subject_device_time_zones`. |
 | **Periods** | Name, start and end as day offsets from day 0 or from another anchor, inclusive. The end may be "subject end date". Gaps between periods are allowed; excluded windows (washout) are periods marked *excluded*. |
 | **Visits** | Name, with either a scheduled day and a ± window, or **unscheduled**: matched by REDCap event name or a dated instrument. A visit is the day it actually happened, with a flag when it fell outside its window. |
 | **Events** | Name, source instrument, date field, and an optional filter on a coded field (for example `type in (urgent_visit, ed_visit, urgent_admission)`). A subject can have any number of them. |

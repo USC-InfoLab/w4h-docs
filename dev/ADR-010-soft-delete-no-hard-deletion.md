@@ -2,7 +2,7 @@
 title: "ADR-010 — Soft-delete only: no hard deletion of users, teams, or datasets"
 description: ""
 updated_by: nocera@usc.edu
-updated_at: 2026-12-06T00:00:00.000Z
+updated_at: 2026-12-26T00:00:00.000Z
 ---
 **Status:** Accepted  
 **Date:** 2026-07-04  
@@ -31,17 +31,20 @@ Three regulatory and operational pressures bear on this decision:
 
 ## Decision
 
-**No record in W4H is ever hard-deleted.** All lifecycle transitions use status fields. This applies to:
+**No record that is, or could ever hold, PHI or a PHI-access audit trail is ever hard-deleted.** All lifecycle transitions on those entities use status fields instead. This applies to:
 
 | Entity | Active status | Inactive status | Who can change |
 |---|---|---|---|
 | User | `active` | `discontinued` | Super admin (any user); Team admin (own team) |
 | Team | `active` | `deactivated` | Super admin only |
+| Lab | `active` | `deactivated` | Lab Admin (own lab, blocked if it would leave an Admin with zero active labs); Super admin (any) ([ADR-036](ADR-036-labs.md) §8) — cascades to deactivate the lab's teams. An account Admins at most one lab, ever ([ADR-036](ADR-036-labs.md) §2a) |
 | Dataset | `active` | `archived` | Team admin, Super admin |
 | Project | `active` | `archived` | Project owner, Team admin, Super admin |
 | API key | `active` | `revoked` | Key owner, Team admin, Super admin |
 | Sharing agreement | `active` | `revoked` | Team admin (own datasets), Super admin |
 | Audit log entry | — | — | **Never modified or deleted by anyone** |
+
+**One narrow, structural exception: an empty lab** ([ADR-036](ADR-036-labs.md) §8). A lab is pure organizational scaffolding above the team — it carries no PHI itself, and `teams.lab_id … ON DELETE RESTRICT` means the database refuses to delete one while any team still references it, so a hard delete can never reach a team, project or dataset. A lab with **zero teams** has therefore never carried any PHI-bearing work, and its own lab Admin may hard-delete it (the row, `lab_members`, `lab_branding` and `lab_ai_settings` are gone; the preceding `lab.create`/`lab.update` audit entries, and a final `lab.delete` entry carrying a snapshot of its name and Admins, are kept forever like every other audit entry). This is the only entity in this ADR for which "delete" means anything other than a status flip.
 
 ### User lifecycle in detail
 

@@ -7,6 +7,7 @@ updated_at: 2026-12-05T00:00:00.000Z
 
 **Status:** Draft  
 **Date:** 2026-12-05  
+**Amended by:** [ADR-040](ADR-040-agent-skills.md) (team drafts may be of kind `skill`); [ADR-041](ADR-041-team-importers-spec-fixtures-dry-run.md) (kind `import_spec`; code drafts carry fixtures and tests); [ADR-042](ADR-042-importer-versions-git-and-editors.md) (saves make versions; Publish to GitHub; Import version); Amendment A1 below (in-app Submit to W4H).  
 **Relates to:** ADR-018 (catalog), ADR-023 (SQL jobs), ADR-025 §6 / ADR-034 (AI-drafted contributions), ADR-004 (team tenancy)  
 **References:** MVP AI-22
 
@@ -45,6 +46,21 @@ Tenancy is the **team**. Project membership of another team does not see these f
 - GitHub OAuth from W4H — rejected.
 - Executing AI-generated `run.sh` — rejected (ADR-025 §6).
 
+## Amendment A1 — Share with the W4H community (2026-12-19)
+
+Replaces §2 steps 5 and 6 and the team flags `ready` / `submitted` as they were used. Researchers did not understand "zip → GitHub → send the URL to Super admin", and the team flag `submitted` reached no one.
+
+1. **The team page guides the share.** A team contribution's page has a **Share with the W4H community** box for team Admins, in three steps:
+   1. **Put the files in a public GitHub repository**: download the zip, check it holds no participant files, and run the git commands the page shows (with `gh`, or by hand into an empty public repository).
+   2. **Link the repository**: the Admin pastes the https address and a `vMAJOR.MINOR.PATCH` tag. Stored as `team_modules.repo_url` and `repo_tag`; the address is normalised to `https://host/owner/repo`, with no credentials.
+   3. **Submit to W4H**: `POST /teams/:teamId/modules/:slug/submit` (team Admin) sets `status = 'submitted'`, `submitted_at`, `submitted_by` and an optional note. For a github.com address, W4H asks the GitHub API whether the repository is public and refuses a private or missing one; it sends only the address. Audited as `team.module.submit`.
+2. **The Super admin sees submissions.** `GET /contributions/submissions` (Super admin) lists every team's submitted contributions: title, team, submitter email, repository, tag and note, never files or data. Platform Admin → Contributions shows them under **Submitted by teams**; **Add to catalog** opens Add listing with the address and tag filled in. A submission whose address matches a catalog row shows **In the catalog**.
+3. **New files or a new repository withdraw the submission** (back to `draft`), so the next version is submitted again. The Admin can also **Withdraw**.
+4. **Unchanged:** cataloguing is still the Super admin's decision on a public repository (ADR-018); nothing inserts into `w4h.contributions` automatically; W4H never runs `run.sh`. `ready` stays an accepted status but the UI no longer sets it.
+5. **Plain names in the UI:** the team list is **Contributions → Your team**; kinds show as Importer, SQL analysis, Notebook…; status shows as **Team only** or **Submitted to W4H**. The assistant titles contributions *vendor, device · what the files hold*.
+
+ADR-042 Publish (a GitHub App pushing versions) would fill step 1 automatically when built; steps 2 and 3 stay.
+
 ## Consequences
 
 **Positive:** A team can keep a SQL method while they iterate, without notebooks or a public listing.
@@ -58,3 +74,4 @@ Tenancy is the **team**. Project membership of another team does not see these f
 | 2026-12-05 | Draft — team SQL modules, chat save, zip, preview/write-back via SQL engine, no catalog auto-publish |
 | 2026-12-06 | Ingest modules: AI-drafted custom activPAL Events importer (`start_activpal_importer`); never execute `run.sh` |
 | 2026-12-06 | Any catalog kind on the team (`start_contribution`); notebooks are zip files, not hosted |
+| 2026-12-19 | Amendment A1: Share with the W4H community on the team page (repository link, Submit to W4H), Super admin **Submitted by teams** list; replaces "send the URL to Super admin" |

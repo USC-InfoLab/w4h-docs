@@ -36,7 +36,7 @@ See `contribution.yaml` in the sibling **w4h-fitbit-csv-file-importer** repo.
 
 ## Team drafts (before a public repo)
 
-Admins: draft in chat, save on the team, zip to GitHub, then send the git URL — **[Submit a contribution](submit-a-contribution.md)**. There is no in-app Submit. Super admin still publishes the catalog row.
+Admins: draft in chat, save to the team, put it in a public GitHub repository and press **Submit to W4H** on its team page — **[Share with the W4H community](submit-a-contribution.md)**. The Super admin publishes the catalog row.
 
 ## What users see in the app
 
@@ -81,7 +81,7 @@ Never vet a new module on the **production** catalog or against production datas
 
 ## Submit to the W4H team
 
-There is no in-app “submit” button. Admins follow **[Submit a contribution](submit-a-contribution.md)** (zip → GitHub → send the URL). The W4H team tries it on **staging**, not production.
+Admins submit from the team page: **[Share with the W4H community](submit-a-contribution.md)** (public GitHub repository → **Submit to W4H**). The W4H team tries it on **staging**, not production.
 
 ## What Super admin does (production)
 

@@ -16,6 +16,18 @@ sort_order: 0
 
 Projects in depth: [Setting Up Projects](setting-up-projects.md). Platform overview: [Quick Start](../quick-start.md). Point researchers to [Welcome — User](welcome-user.md).
 
+```mermaid
+flowchart TD
+  Admin["You — Admin"] -->|Admin on every team in| Lab["Lab"]
+  Lab -->|owns| Team["Team — most labs need only one"]
+  Team -->|owns| Project["Project"]
+  Team -->|owns| Dataset["Dataset"]
+  Project -.->|links the dataset it needs| Dataset
+  User["Invited User"] -.->|added to| Project
+```
+
+A project does not hold the data itself — your team owns datasets and projects side by side, and a project links the dataset(s) it needs. An invited **User** is added to a project, not to the team; you (the Admin) have full access to the whole lab without that step.
+
 ---
 
 ## Next steps
@@ -37,7 +49,7 @@ Core path for the pilot (solo is fine):
 | Lab mark and AI key | **Lab settings** (building icon in the rail) | Rename the lab, drop a logo (PNG, JPEG or WebP, up to 256 KB) or choose a file, then **Save**. Optional header text is used only if there is no logo. Paste the lab Anthropic key on the same page. |
 | Invite people | **People → Invite** | **Admin** gets the whole lab. **User** gets the projects you tick. An existing account is updated. SMTP must work (ask Super admin if invites fail). |
 | Another team in this lab | Account menu → **New team** | For a site or sub-group. Projects still show in this lab’s project menu. |
-| Share a tool you drafted | [Submit a contribution](submit-a-contribution.md) | Save the chat draft on the team, put a zip on GitHub, send the URL to Super admin. They list it in **Contributions**. |
+| Share a tool you drafted | [Share with the W4H community](submit-a-contribution.md) | Save the chat draft to your team. On its page, put the files in a public GitHub repository, link it and press **Submit to W4H**. The Super admin lists it in **Contributions**. |
 
 API keys are **not** a separate home-page step. You need a personal key only when you run a contribution (ingest or analysis). Never commit keys.
 

@@ -55,6 +55,8 @@ For technical contributors who prefer a public tracker, open an issue on the rel
 - [w4h-app Issues](https://github.com/USC-InfoLab/w4h-app/issues){target="_blank"} — frontend
 - [w4h-api Issues](https://github.com/USC-InfoLab/w4h-api/issues){target="_blank"} — API / backend
 
+Found a security problem? Don't open a public issue: see [Report a bug or a vulnerability](../guide/report-a-bug.md).
+
 Prompted usability surveys (e.g. SUS) are separate and may be offered during pilot evaluation.
 
 ## How can I contribute?

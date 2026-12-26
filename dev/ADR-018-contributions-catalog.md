@@ -7,6 +7,7 @@ updated_at: 2026-09-21T00:00:00.000Z
 
 **Status:** Accepted  
 **Date:** 2026-08-16  
+**Amended by:** [ADR-040](ADR-040-agent-skills.md) (new kind `skill`: agent instructions as text, no code).  
 **Relates to:** ADR-006 (Flexible compute), ADR-007 (API keys), ADR-015 (Docker notebooks service), ADR-016 (paired sample/importer repos), ADR-017 (Samples sandbox), ADR-023 (SQL analytics contributions)  
 **References:**
 - MVP §6.2 (D-14, D-25)

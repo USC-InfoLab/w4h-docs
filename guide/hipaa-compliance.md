@@ -3,7 +3,7 @@ title: HIPAA Compliance
 description: How W4H supports HIPAA Security Rule requirements through audit
   logging, access controls, and data handling practices.
 updated_by: nocera@usc.edu
-updated_at: 2026-05-31T22:16:30.000Z
+updated_at: 2026-12-13T00:00:00.000Z
 ---
 
 ## Overview
@@ -178,20 +178,22 @@ Super admins cannot be team members, so an account that already belongs to a tea
 
 ---
 
-## Usage Analytics vs. Audit Logging
+## Usage Events vs. Audit Logging
 
-W4H includes two distinct tracking mechanisms that serve different purposes:
+W4H keeps two logs in your own PostgreSQL database. Neither is sent anywhere automatically.
 
-| | Audit Log | Usage Events | Anonymous Telemetry |
-|---|---|---|---|
-| **Location** | Your PostgreSQL DB | Your PostgreSQL DB | External (W4H project) |
-| **Purpose** | HIPAA §164.312(b) compliance | CTSI study assessments (adoption, latency/workflow metrics, knowledge transfer); efficiency / ROI reporting | Product improvement |
-| **Contains user identity** | Yes | Yes (user_id) | No — fully anonymised |
-| **Can be disabled** | No — always active | Configurable | Yes — opt-in toggle in Settings |
-| **Who sees it** | Your organisation | Your organisation (`/admin/usage`) | W4H maintainers |
-| **Operator UI** | `/admin/audit-log` | `/admin/usage` (menu **Usage**) | Settings only |
+| | Audit log | Usage events |
+|---|---|---|
+| **What it records** | Who did what to which record: sign-ins, imports, exports, user and settings changes, AI queries | How the app is used: which screens and features, when, how long they took, whether they worked. **Never the study data**: no signal values, participant IDs, file contents or dataset names |
+| **Purpose** | HIPAA §164.312(b) | Measuring adoption, speed and reliability (CTSI study assessments) |
+| **Identifies the user** | Yes | Yes, locally (`user_id`) |
+| **Can be turned off** | No | No |
+| **Leaves the installation** | Never | Only when an Admin chooses **Usage export → Send to W4H team** (or downloads the file and sends it themselves) |
+| **Where to see it** | `/admin/audit-log` | **Usage** (Super admin) or **Usage export** (team Admins) |
 
-The **"Enable anonymous usage data"** toggle in **Settings → Usage Tracking** controls only whether anonymised, non-identifiable product telemetry is sent to the W4H project. It has no effect on the audit log or the local usage events table used for study metrics.
+**Sending usage to the W4H team** is always a manual step. The Admin first sees a preview of exactly what will be sent. The file is pseudonymous: each person appears as a random code, which only your own Usage page can match to a name, and page addresses are sent without their IDs. It has no emails, names, dataset names or participant data. Each export and send is recorded in the audit log (`usage.exported`, `usage.sent`).
+
+W4H has no other telemetry: no analytics service, no automatic reporting and no update check.
 
 ---
 
