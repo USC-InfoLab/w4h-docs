@@ -57,7 +57,7 @@ For technical contributors who prefer a public tracker, open an issue on the rel
 
 Found a security problem? Don't open a public issue: see [Report a bug or a vulnerability](../guide/report-a-bug.md).
 
-Prompted usability surveys (e.g. SUS) are separate and may be offered during pilot evaluation.
+Prompted usability surveys are separate and may be offered during pilot evaluation.
 
 ## How can I contribute?
 

@@ -191,7 +191,7 @@ W4H keeps two logs in your own PostgreSQL database. Neither is sent anywhere aut
 | **Leaves the installation** | Never | Only when an Admin chooses **Usage export → Send to W4H team** (or downloads the file and sends it themselves) |
 | **Where to see it** | `/admin/audit-log` | **Usage** (Super admin) or **Usage export** (team Admins) |
 
-**Sending usage to the W4H team** is always a manual step. The Admin first sees a preview of exactly what will be sent. The file is pseudonymous: each person appears as a random code, which only your own Usage page can match to a name, and page addresses are sent without their IDs. It has no emails, names, dataset names or participant data. Each export and send is recorded in the audit log (`usage.exported`, `usage.sent`).
+**Sending usage to the W4H team** is always a manual step. The Admin first sees a preview of exactly what will be sent. The file is pseudonymous: each person appears as a random code, which only your own Usage page can match to a name, page views carry only the screen name (and which Help page was opened), published catalog contributions are named, and request addresses are sent without their IDs. It has no emails, names, dataset names or participant data. Each export and send is recorded in the audit log (`usage.exported`, `usage.sent`).
 
 W4H has no other telemetry: no analytics service, no automatic reporting and no update check.
 

@@ -42,7 +42,7 @@ When a request is **verified**, W4H emails every active Super admin (best-effort
 
 `/admin/access-requests` (Super admin only) lists requests by status. **Approve** sends the requester the **Admin invitation** (ADR-007 invite flow) at the verified address and records who approved it. **That is the whole job.** The Super admin **does not create teams and does not approve teams**: they decide only who may join the platform. **Decline** (optional note, optional email) and **Mark spam** close a request.
 
-The invited account is `project_user` with `users.can_create_teams = true` and **no team membership**. After accepting the invitation the Admin lands on **Name your lab** (`/team/new`), names their own lab, and becomes its Admin; W4H creates the first team with the same name. Later they add teams from the account menu (*New team*) without anyone's approval. `can_create_teams` only lets someone create teams/labs — it grants nothing else, and until they have a lab they can do nothing else (a project needs a team). If the email already has an account, it is flagged and notified instead of re-invited.
+The invited account is `project_user` with `users.can_create_teams = true` and **no team membership**. After accepting the invitation the Admin passes through `/team/new`, which creates their lab as "<name>'s lab" (the same default as pilot setup) with a first team of the same name, and lands on home. They are its Admin and can rename it in Lab settings; the form appears, pre-filled, only if creation fails. Later they add teams from the account menu (*New team*) without anyone's approval. `can_create_teams` only lets someone create teams/labs — it grants nothing else, and until they have a lab they can do nothing else (a project needs a team). If the email already has an account, it is flagged and notified instead of re-invited.
 
 **Direct provisioning.** When a PI already knows the Super admin, the Super admin may skip the request form: **Invite User** (`/admin/users/add`) with role *Admin* and **no team** creates exactly the account an approval creates (`project_user`, `can_create_teams = true`, no membership) and sends the same Admin invitation. This is the only invite a Super admin sends without a team; Users still need a team, and the Admin invitation is audited as `user.invite_sent`. The Super admin still creates no team.
 
@@ -74,6 +74,7 @@ The invited account is `project_user` with `users.can_create_teams = true` and *
 
 | Date | Change |
 |---|---|
+| 2026-12-27 | The first lab is created on first sign-in with a default name instead of asking the Admin to name it. |
 | 2026-12-04 | [ADR-036](ADR-036-labs.md): approved Admins now name their own lab on first sign-in; W4H creates the first team with the same name. |
 | 2026-10-23 | Super admin may provision an Admin directly (Invite User, role Admin, no team) — same account shape as an approval. |
 | 2026-10-04 | Approve sends only the Admin invitation; the Super admin neither creates nor approves teams — the Admin creates their own (`/team/new`). |

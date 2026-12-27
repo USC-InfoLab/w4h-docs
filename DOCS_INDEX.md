@@ -3,7 +3,7 @@
 Structural map of `w4h-docs` for agents and humans. **Index only** — not a substitute for reading ADRs/MVP.
 
 - Regenerate: `node scripts/generate-docs-index.mjs`
-- Generated: 2026-12-19
+- Generated: 2026-12-27
 - Do not hand-edit the lists below; change docs, then re-run the script.
 
 ## Orientation
@@ -111,6 +111,8 @@ ADRs in tree: **43**. Prefer MVP + relevant ADR before inventing product rules.
 | `guide/install-on-your-computer.md` | Install W4H on your computer |
 | `guide/report-a-bug.md` | Report a bug or a vulnerability |
 | `guide/sample-packages.md` | Contributions |
+| `guide/sc-ctsi-pilot-information.md` | SC-CTSI pilot information sheet |
+| `guide/sc-ctsi-pilot-readiness.md` | SC-CTSI pilot readiness for research assistants |
 | `guide/sc-ctsi-pilot-tasks.md` | SC-CTSI pilot tasks |
 | `guide/setting-up-projects.md` | Setting Up Projects |
 | `guide/smpt-configuration.md` | SMPT Configuration |

@@ -25,7 +25,7 @@ Constraints:
 - **No shared secrets.** Each install has its own database password, `TOKEN_SECRET` and Super admin password. The images carry no credentials.
 - **Updates keep the data**, including across PostgreSQL major versions.
 - **Everything ships in the images.** Every package the app marks as runnable works without a GitHub checkout.
-- **Pilot evaluation (M8)** needs usage data from each tester, matched to scripted test times the W4H team coordinates.
+- **Pilot evaluation (M8)** needs usage data from each tester, covering each tester's whole period of use.
 
 **Responsibility for data.** Testers load their own data, run their own installation, and are responsible for PHI handling under their HIPAA training and protocol. The W4H team has no access to a tester's data unless the tester grants it under IRB approval. Nothing leaves an install unless a person there chooses to send it (§8).
 
@@ -110,16 +110,16 @@ Operations: [Pilot mail relay runbook](pilot-mail-relay-runbook.md). Tester view
 
 ### 8. Team logs (and test sessions, removed)
 
-**Test sessions.** *Removed from the interface 2026-11-29.* The first version had a **Start test** / **End test** control in the top bar. Testers found it confusing. The W4H team runs scripted tests, coordinates their start and end times with each tester, and finds them in the full usage log by timestamp (UTC). The `test_sessions` table and its API stay, unused by the interface, so the control can come back if needed. The export still includes any session rows, and there are none without the control.
+**Test sessions.** *Removed from the interface 2026-11-29.* The first version had a **Start test** / **End test** control in the top bar. Testers found it confusing. The pilot has no timed tests (2026-12-27): participants use W4H on their own, and the W4H team reads their work from the full usage log by timestamp (UTC). The `test_sessions` table and its API stay, unused by the interface, so the control can come back if needed. The export no longer includes session rows or their `task`, `end_reason` and `ended_at` columns (2026-12-27).
 
-**Team logs.** Super admins (whole platform) and Admins (their teams) can **download** usage events and test sessions as CSV or JSON, **email** the file to any address they choose, or **send** it to the W4H team (`TELEMETRY_TO`). The export is per user but pseudonymous:
+**Team logs.** Super admins (whole platform) and Admins (their teams) can **download** usage events as CSV or JSON, **email** the file to any address they choose, or **send** it to the W4H team (`TELEMETRY_TO`). The export is per user but pseudonymous:
 
 - `user_id` is replaced by `HMAC(install_id, user_id)`.
-- `metadata` is reduced to an allow-list: status, method, a route template **without IDs**, row count.
-- The header carries the random `install_id`, the W4H version and the install type.
+- `metadata` is reduced to an allow-list: status, method, a route template **without IDs**, row count, and for page views the screen name (`page`, for example `adminDatasetsEdit`, or `docs/quick-start` for a platform Help page; never the path). Contribution run events and contribution detail page views name the contribution (`contribution`) only when it is published in the catalog, so importer and analysis names are included and team drafts are not. Run events also carry counts, mode, runner, exit code and an allow-listed failure reason.
+- The JSON export’s header and the **Send** email carry the random `install_id`, the W4H version and the install type. A downloaded CSV does not.
 - No emails, names, dataset names, raw paths or participant data. The pseudonym-to-person mapping is shown only on the local Usage page.
 
-**Send to W4H team sends everything** recorded up to the moment of the preview, not a recent window (revised 2026-11-29). The W4H team lines up scripted test runs with the times it coordinates with testers, so it needs the full history each time; successive sends overlap. Exports over 2 MB are gzipped so they fit the mail relay. Downloads keep a period choice, defaulting to everything. On a pilot install, the **install owner** exports the whole installation, like the Super admin; other Admins still export their own teams.
+**Send to W4H team sends everything** recorded up to the moment of the preview, not a recent window (revised 2026-11-29). The W4H team needs the whole period of use, not just recent activity, so it gets the full history each time; successive sends overlap. Exports over 2 MB are gzipped so they fit the mail relay. Downloads keep a period choice, defaulting to everything. On a pilot install, the **install owner** exports the whole installation, like the Super admin; other Admins still export their own teams.
 
 The person previews exactly what will leave the install. Each action is audited (`usage.exported`, `usage.sent`). This is study-assessment data under D-18/D-19, not the HIPAA `audit_log`, which is never exported this way.
 

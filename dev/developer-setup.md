@@ -71,6 +71,23 @@ flowchart LR
 
 Default ports: API `2026`, Vite dev server `5173`, Docker app `127.0.0.1:5180`, Docker Jupyter `127.0.0.1:8888`.
 
+### Preview pilot mode
+
+W4H treats an install as a pilot ([ADR-031](ADR-031-builtin-database-install-mode.md)) only when the API has `W4H_INSTALL_TYPE=pilot`. The pilot Compose file sets it; a branch name does not. To preview the pilot screens locally, add this line to `w4h-api/.env` and restart the API, or start it once with `W4H_INSTALL_TYPE=pilot npm start`:
+
+```bash
+W4H_INSTALL_TYPE=pilot
+```
+
+On a development database:
+
+- Admin home shows the **Pilot** box.
+- The API refuses the database setup actions that pilot installs do not allow.
+- **Save your recovery record** and the install owner's email settings stay hidden unless the database records you as the install owner, which normally only pilot setup does.
+- **Send to W4H team** stays off unless email and `TELEMETRY_TO` are set. With both set it really sends your development usage log, so leave `TELEMETRY_TO` empty while previewing.
+
+Remove the line when you are done.
+
 ## Get a personal API key
 
 - A key is shown **once**: after creating the initial Super admin, and after accepting an invitation. Copy it then.

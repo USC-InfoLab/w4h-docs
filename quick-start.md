@@ -76,7 +76,7 @@ Open to **USC researchers** for now.
 1. On the login screen, read **How researchers join**, then click **Request access**.
 2. Enter your name, **USC email**, lab/department, and a short purpose — no patient or study data.
 3. Open the confirmation link W4H emails you (valid for 24 hours). Until you do, nobody sees your request.
-4. A person reviews it. If approved you receive an **invitation** to set your password. On your first sign-in W4H asks you to **name your lab** — you become its **Admin**, and W4H creates its first team with the same name. You can add more teams later from the account menu (**New team**); nobody approves them.
+4. A person reviews it. If approved you receive an **invitation** to set your password. On your first sign-in W4H creates your **lab**, named after you — you are its **Admin**, and it has a first team with the same name. You can add more teams later from the account menu (**New team**); nobody approves them.
 
 You will not be told whether an account already exists for an address, and a request from an address that is not on an allowed domain is rejected.
 
@@ -88,7 +88,7 @@ For local development setup (cloning repos, `npm run dev`, environment variables
 
 ## 2. Create your team and a project (Admin)
 
-**Start with a lab.** On your first sign-in W4H asks you to name your lab (research group). W4H creates its first team with the same name, and you are its Admin. Teams inside a lab own datasets and projects (for example, sites or sub-groups). Need another team for a separate study? Account menu → **New team**. Nobody approves teams; the Super admin does not create them. Then: create a project, add datasets, **invite people** (§4).
+**Start with a lab.** On your first sign-in W4H creates your lab (research group), named "<your name>'s lab", with a first team of the same name. You are its Admin and can rename it in **Lab settings**. Teams inside a lab own datasets and projects (for example, sites or sub-groups). Need another team for a separate study? Account menu → **New team**. Nobody approves teams; the Super admin does not create them. Then: create a project, add datasets, **invite people** (§4).
 
 Projects are the central unit of work — every dataset link and member assignment is scoped to a project.
 
@@ -236,7 +236,7 @@ Documentation is organized into doc types — each type is a folder in the sourc
 | Set up the database | Login page (first run) or Platform Admin → Settings → Database |
 | Request access (new PI) | Login screen → **Request access** · [Quick Start](#request-access-new-pi) |
 | Onboard a PI | Platform Admin → **Requests** → **Approve** (sends the Admin invitation; the Admin creates their own team) · [Welcome — Super admin](guide/welcome-super-admin.md) |
-| Create a team | First sign-in (**Create your team**), then **Team** dropdown → **New team** (Admin) · [Welcome — Admin](guide/welcome-admin.md) |
+| Create a team | Your first team is created for you; then **Team** dropdown → **New team** (Admin) · [Welcome — Admin](guide/welcome-admin.md) |
 | Create a project | App shell → Projects (Admin) · [Welcome — Admin](guide/welcome-admin.md) |
 | Work in a project as User | App shell → Project / Contributions · [Welcome — User](guide/welcome-user.md) |
 | Manage datasets | App shell → Datasets (Team admin) |
